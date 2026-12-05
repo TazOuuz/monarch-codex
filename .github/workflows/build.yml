@@ -41,4 +41,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           node -e "const v=require('./app/version.json');const n=(v.notes||[]).map(x=>'- '+x).join('\n');require('fs').writeFileSync('notes.md',n+'\n\n**Télécharger :** le fichier .exe ci-dessous, puis le lancer (aucune installation).\nAu premier lancement, Windows peut afficher « Windows a protégé votre PC » : Informations complémentaires › Exécuter quand même.\n')"
-          gh release create "${{ steps.v.outputs.tag }}" dist/*.exe --target "$GITHUB_SHA" --title "Monarch Codex ${{ steps.v.outputs.tag }}" --notes-file notes.md
+          gh release create "${{ steps.v.outputs.tag }}" dist/*.exe --target "$GITHUB_SHA" --title "Monarch ${{ steps.v.outputs.tag }}" --notes-file notes.md
