@@ -712,7 +712,7 @@ const drop=$('drop'),stage=$('stage'),cv=$('cv'),ctx=cv.getContext('2d'),guide=$
 const say=(t,c)=>{status.textContent=t;status.style.color=c||''};
 // préréglage mesuré sur l'interface du jeu en 1920×1080 : case de 75,5 px, zone coffre + sac, exprimés en hauteur d'écran (le jeu met l'interface à l'échelle de la hauteur)
 const DEF={cellH:75.5/1080,zone:[-370/1080,180/1080,995/1080,700/1080]};
-const isFull=im=>{const r=im.naturalWidth/im.naturalHeight;return im.naturalHeight>=600&&r>1.45&&r<2.6};
+const isFull=im=>{const r=im.naturalWidth/im.naturalHeight;return im.naturalHeight>=400&&r>1.2&&r<4};
 let hov=null,afterScan=null,custom=store.get('rr_calib5',null),calib=null,img=null,dets=[],mode='idle',drag=null,sel=null,learned=store.get('rr_learn',[]);
 thr.value=store.get('rr_thr4',12);$('thrV').textContent=thr.value;
 
@@ -943,7 +943,7 @@ function load(blob){goScanner();
   if(mode==='busy')return;
   const im=new Image();const onImg=I=>{if(!custom&&isFull(I)&&!I.__norm){const ag=autoGrid(I);if(ag){const c=document.createElement('canvas');c.width=I.naturalWidth;c.height=I.naturalHeight;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);const W=c.width,H=c.height;x.drawImage(I,W/2+ag.dx-W*ag.s/2,H/2+ag.dy-H*ag.s/2,W*ag.s,H*ag.s,0,0,W,H);AGINFO=ag;c.toBlob(b=>{const n=new Image();n.__norm=true;n.onload=()=>onImg(n);n.src=URL.createObjectURL(b)});return}AGINFO=null}proceed(I)};im.onload=()=>onImg(im);
   const proceed=im=>{img=im;VIEW=[0,0,im.naturalWidth,im.naturalHeight];cv.width=im.naturalWidth;cv.height=im.naturalHeight;drop.style.display='none';stage.classList.add('on');dets=[];sel=null;pick.innerHTML='';
-    calib=custom||(isFull(im)?DEF:null);if(!calib){startCal();guide.textContent='Capture recadrée : '+guide.textContent}else{guide.textContent=AGINFO?'Grille du jeu ajustée automatiquement (échelle '+Math.round(AGINFO.s*100)+' %).':'';mode='ready';analyse()}};
+    calib=custom||(isFull(im)?DEF:null);if(!calib){startCal();guide.textContent='Capture recadrée (pas tout l\'écran du jeu) : '+guide.textContent;guide.insertAdjacentHTML('beforeend',' <button type="button" id="calSkip" style="margin-left:8px;min-height:36px">Essayer sans tracer</button>');$('calSkip').onclick=()=>{calib=DEF;guide.textContent='';mode='ready';setView();analyse()}}else{guide.textContent=AGINFO?'Grille du jeu ajustée automatiquement (échelle '+Math.round(AGINFO.s*100)+' %).':'';mode='ready';analyse()}};
   im.onerror=()=>say('Image illisible.','var(--maybe)');im.src=URL.createObjectURL(blob);
 }
 function renderResults(){
