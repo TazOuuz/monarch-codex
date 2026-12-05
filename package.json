@@ -1,0 +1,37 @@
+{
+  "name": "monarch-codex",
+  "productName": "Monarch Codex",
+  "version": "1.16.1",
+  "description": "Monarch Codex : scanner et guide du butin Rob Run (outil non officiel du clan Monarch)",
+  "main": "main.js",
+  "private": true,
+  "author": "Clan Monarch",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "fr.monarch.codex",
+    "productName": "Monarch Codex",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "Monarch-Codex-${version}.exe"
+    }
+  }
+}

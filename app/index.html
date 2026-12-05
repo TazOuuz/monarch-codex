@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monarch Codex · Guide du butin Rob Run</title>
+<style>
+@font-face{font-family:"Anton";src:url(fonts/anton.woff) format("woff");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(fonts/fira-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(fonts/fira-SemiBold.woff) format("woff");font-weight:500 700;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(fonts/fira-ExtraBold.woff) format("woff");font-weight:800 900;font-display:swap}
+
+/* VOICE: fourgue efficace, phrases courtes, verdict immédiat.
+   IDEA: la table de tri d'un receleur — chaque objet de la capture est encadré et tamponné.
+   PICTURE: la capture elle-même, avec les cadres jaunes GARDER posés sur les icônes reconnues.
+   COLOUR+TYPE: identité du clan Monarch (nuit violette, violet vif, or du bec); surbrillances bleu/rose/blanc/orange hors couleurs de rareté; Anton + Fira Sans, embarquées (hors ligne).
+   LAYOUT: titre court, capture + recherche, verdicts, paliers débloqués, puis les 34 collections. */
+:root{color-scheme:dark;--bg:#0d0a1b;--panel:#191230;--panel2:#221a40;--line:#33295c;--ink:#efeaff;--mute:#a79dcc;--keep:#8b5cf6;--keepink:#fff;--gold:#fbbf24;--maybe:#ffa53a;--sell:#8a8c92}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(900px 520px at 12% -8%,#2b1c63 0%,transparent 62%),radial-gradient(700px 480px at 100% 0%,#1f1550 0%,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 "Fira Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Anton",Bahnschrift,Impact,sans-serif;font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:32px;margin-bottom:14px}.mute{color:var(--mute)}
+button,input,select{font:inherit;font-size:16px}
+button,select{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 14px;cursor:pointer;font-weight:600}
+button.pri{background:var(--keep);color:var(--keepink);border-color:var(--keep)}
+:focus-visible{outline:3px solid var(--keep);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ofilt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.ofilt input{flex:1 1 220px}.ofilt select{flex:0 1 auto;background:rgba(0,0,0,.35);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit}
+.ostat{font-size:13px;margin:4px 0 10px}
+.olist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.orow{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);border-left:3px solid var(--rc,#888)}
+.orow .th{width:52px;height:52px;image-rendering:auto}.orow .th.px{image-rendering:pixelated}
+.orow .nm{min-width:0}.orow .nm b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.orow .nm small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orow .rt{text-align:right;font-size:13px}.orow .rt b{display:block;font-variant-numeric:tabular-nums}
+.vp{display:inline-block;margin-top:3px;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.03em}.vp.keep{background:rgba(80,140,255,.22);color:#9cc0ff}.vp.sell{background:rgba(255,60,200,.2);color:#ff8fe0}.vp.use{background:rgba(255,255,255,.14);color:#fff}.vp.maybe{background:rgba(255,165,58,.2);color:#ffc27a}
+.rb{display:inline-block;padding:0 6px;border-radius:6px;font-size:11px;font-weight:700;color:#111;background:var(--rc)}
+.lrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}.lrow select{background:rgba(0,0,0,.35);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:inherit}.lrow input[type=range]{flex:1 1 140px}
+.lchk{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}
+.bigal{display:flex;gap:14px;align-items:center;padding:14px 16px;margin:0 0 14px;border-radius:16px;border:1px solid rgba(255,207,58,.55);background:linear-gradient(120deg,rgba(255,207,58,.22),rgba(255,160,40,.08) 60%,rgba(124,77,255,.12));box-shadow:0 0 0 1px rgba(255,207,58,.15),0 8px 30px rgba(255,190,40,.18);animation:bigp 1.6s ease-in-out 3}
+.bigal .ic{flex:none;font-size:30px!important;filter:drop-shadow(0 0 8px rgba(255,207,58,.7))}.bigal b{display:block;color:#ffd75a;font-size:16px}.bigal span{font-size:14px}
+@keyframes bigp{50%{box-shadow:0 0 0 2px rgba(255,207,58,.55),0 8px 40px rgba(255,190,40,.45)}}
+.pickbox .cand{display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 4px}.pickbox .cand img{width:36px;height:36px;object-fit:contain;border-radius:8px;background:rgba(0,0,0,.35)}
+.unkal{display:flex;gap:12px;align-items:center;padding:12px 16px;margin:0 0 14px;border-radius:16px;border:1px dashed rgba(95,242,255,.6);background:rgba(95,242,255,.07)}.unkal b{color:#5ff2ff}
+.adv{margin-top:4px}.adv summary{cursor:pointer;color:var(--mute);font-size:14px;padding:6px 0;list-style:none}.adv summary::before{content:'▸ ';}.adv[open] summary::before{content:'▾ '}.adv .advin{margin-top:8px}
+.onb,.rep{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(6,4,16,.72);backdrop-filter:blur(6px);padding:16px}.onb[hidden],.rep[hidden]{display:none}
+.onbc{max-width:520px;width:100%;padding:26px 26px 20px;border-radius:22px;text-align:center}.onbl{width:64px;height:64px;border-radius:16px;filter:drop-shadow(0 0 18px rgba(124,77,255,.6))}
+.onbc h2{margin:10px 0 8px;font-size:22px}.onbb{color:var(--ink);opacity:.9;line-height:1.55;font-size:15px;text-align:left}.onbb ul{margin:8px 0 0;padding-left:18px}.onbb li{margin:4px 0}
+.onbd{display:flex;gap:6px;justify-content:center;margin:16px 0 4px}.onbd i{width:8px;height:8px;border-radius:9px;background:rgba(255,255,255,.25)}.onbd i.on{background:var(--gold);width:22px}
+.onbr{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+#repTxt{width:100%;box-sizing:border-box;background:rgba(0,0,0,.35);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;resize:vertical}
+h1 em{font-style:normal;background:linear-gradient(90deg,#ffe28a,#f5b83d);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1,h2,.drop .big,.st b,.set header b,.stamp{font-weight:400;letter-spacing:.015em}
+h2{text-transform:uppercase;letter-spacing:.03em}
+.clan .tag{display:inline-block;font-weight:800;letter-spacing:.12em;color:#141018;background:linear-gradient(90deg,#ffe28a,#f5b83d);border-radius:4px;padding:2px 5px 1px;margin:0 2px;font-size:.92em;vertical-align:1px}
+@media(max-width:1180px){.topbar{gap:10px 12px}.topbar .disc span{display:none}.topbar .disc{padding:9px 11px}.topbar .tabs a{padding-left:9px;padding-right:9px;font-size:14px}}
+</style>
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access", "shortcuts", "notifications"]}</script>
+</head>
+<body>
+<style>
+
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:16px}.brand img{width:72px;height:72px;border-radius:18px;box-shadow:0 0 0 2px #8b5cf655,0 10px 30px #6d3df344;flex:none}
+.clan{display:block;font:800 13px/1 "Fira Sans",sans-serif;letter-spacing:.32em;color:#b9a2ff;margin-bottom:6px}
+h1{font-size:clamp(34px,5.5vw,50px);letter-spacing:.01em;background:linear-gradient(90deg,#fff 0%,#d9ccff 55%,#a98bff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+button.gold{background:var(--gold);color:#1a1200;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.drop{position:relative;border:3px dashed #4a3a86;border-radius:14px;background:var(--panel);min-height:300px;display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;transition:border-color .15s}
+.drop.over{border-color:var(--keep)}
+.drop .big{font-family:"Anton",Bahnschrift,Impact,sans-serif;font-size:32px;font-weight:900;line-height:1.05}
+.drop svg{width:84px;height:84px;margin-bottom:8px}
+.stage{display:none}.stage.on{display:block}
+.dbar[hidden]{display:none}.dbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel);border:2px solid var(--keep);border-radius:12px;padding:12px 14px;margin-bottom:12px}.dbar b{font-weight:800}.dbar kbd{font:700 14px "Fira Sans",sans-serif;background:var(--keep);color:var(--keepink);border-radius:5px;padding:2px 7px}.dbar p{margin:0;flex:1 1 240px;font-size:14px}
+.guide{background:var(--keep);color:var(--keepink);font-weight:700;border-radius:10px 10px 0 0;padding:10px 14px}
+.guide:empty{display:none}
+#cv{display:block;width:100%;height:auto;border-radius:0 0 10px 10px;cursor:crosshair;touch-action:none;background:#000}
+.guide:empty + div #cv{border-radius:10px}
+.tip{position:absolute;pointer-events:none;background:var(--panel);color:var(--ink);border:2px solid var(--keep);border-radius:8px;padding:6px 10px;font-size:14px;max-width:280px;box-shadow:0 6px 18px #0006;z-index:2}.tip b{display:block}.tip span{color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-weight:600;margin-top:8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.tools label{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.tools input[type=range]{accent-color:#8b5cf6;width:130px}
+.adv{flex:1 1 260px}.adv summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.advin{display:grid;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:4px}.advin .row{display:flex;flex-wrap:wrap;gap:8px}.advin .hint{margin:0}
+.status{margin-top:10px;min-height:24px;font-weight:600}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:0;background:var(--keep);transition:width .2s}
+#pick{margin-top:12px}
+.pickbox{background:var(--panel);border:2px solid var(--keep);border-radius:10px;padding:12px 14px;display:grid;gap:10px}
+.pickbox .row{display:flex;flex-wrap:wrap;gap:8px}
+.side{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px}
+.side label{font-weight:800;display:block;margin-bottom:6px}
+#q{width:100%;min-height:48px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px}
+#q:focus{border-color:var(--keep);outline:none}
+.hint{font-size:14px;margin:8px 0 0}
+.how{font-size:14px;margin:14px 0 0;padding-left:18px}.how li{margin:4px 0}
+
+
+.verdicts{display:grid;gap:10px}
+.v{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stamp{font-family:"Anton",Bahnschrift,Impact,sans-serif;font-weight:900;font-size:22px;letter-spacing:.02em;padding:4px 10px;border:3px solid;border-radius:6px;transform:rotate(-4deg);white-space:nowrap;text-align:center;min-width:104px}
+.s-keep{color:#fff;background:#2f7bff;border-color:#2f7bff}
+.s-maybe{color:#e07c00;border-color:#ff9a1f}
+.s-sell{color:#fff;background:#ff2bd6;border-color:#ff2bd6}
+.s-use{color:var(--ink);border-color:var(--ink)}
+.v b{display:block}.v small{color:var(--mute);display:block;font-size:14px}
+.sum{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 14px;font-weight:600}
+#results:empty{display:none}
+
+
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tier{display:flex;gap:10px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;min-height:64px}
+.tier:has(input:checked){border-color:var(--keep)}
+.tier input{width:22px;height:22px;accent-color:#8b5cf6;flex:none}
+.tier b{display:block}.tier span{font-size:14px;color:var(--mute)}
+
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.set{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.set header{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px}
+.set header b{font-family:"Anton",Bahnschrift,Impact,sans-serif;font-size:22px;font-weight:900}
+.pay{white-space:nowrap;font-weight:800;font-size:14px;background:var(--keep);color:var(--keepink);padding:1px 8px;border-radius:4px}
+.set.locked{opacity:.55}.set.done{outline:3px solid var(--keep)}
+.set label{display:flex;gap:8px;align-items:center;padding:4px 0;cursor:pointer;font-size:15px}
+.set label input{width:20px;height:20px;accent-color:#8b5cf6;flex:none}
+.prog{font-size:13px;color:var(--mute);margin-top:6px}
+
+/* --- Monarch : verre dépoli, dégradés, onglets --- */
+body{background:radial-gradient(800px 520px at 8% -6%,#3a1d8a 0%,transparent 60%),radial-gradient(700px 520px at 96% 4%,#1d2a8f 0%,transparent 58%),radial-gradient(600px 420px at 70% 105%,#4a1d6e 0%,transparent 60%),#0b0818;background-attachment:fixed}
+.glass{background:linear-gradient(140deg,rgba(255,255,255,.09),rgba(255,255,255,.025));-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.10);border-radius:20px}
+.topbar{position:sticky;top:10px;z-index:20;margin:10px max(3vw,10px) 0;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.topbar .brand img{width:44px;height:44px;border-radius:12px}
+.topbar .clan{font-size:11px;margin-bottom:3px}.topbar h1{font-size:24px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);margin-left:auto;overflow-x:auto}
+.tabs a{flex:none;color:var(--mute);text-decoration:none;font-weight:700;font-size:15px;padding:9px 14px;border-radius:10px;min-height:40px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.tabs a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.tabs a[aria-current=page]{color:#fff;background:linear-gradient(135deg,#8b5cf6,#5b3df5 60%,#3b49e6);box-shadow:0 4px 18px #6d3df366}
+.tabs .n{font-size:12px;background:rgba(255,255,255,.18);border-radius:8px;padding:1px 6px}
+main.wrap{padding:22px max(3vw,10px) 60px}
+.view[hidden]{display:none}
+.view>h2,.view .h2{font-size:34px;margin:4px 0 6px;background:linear-gradient(90deg,#fff,#cdbcff 60%,#8fa0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.card{padding:18px}.card+.card{margin-top:16px}.cols>.card{margin-top:0}
+.drop{background:linear-gradient(140deg,rgba(139,92,246,.10),rgba(59,73,230,.06));border:2px dashed rgba(167,139,250,.45);border-radius:20px}
+.drop.over{border-color:#a78bfa;background:linear-gradient(140deg,rgba(139,92,246,.22),rgba(59,73,230,.12))}
+.dbar{background:linear-gradient(140deg,rgba(255,255,255,.09),rgba(255,255,255,.025));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(251,191,36,.45);border-radius:18px}
+.v{background:linear-gradient(140deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.10);border-radius:16px}
+.set,.tier{background:linear-gradient(140deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border-color:rgba(255,255,255,.10);border-radius:16px}
+.tier:has(input:checked){border-color:#8b5cf6;box-shadow:0 0 0 1px #8b5cf6 inset}
+.pickbox{background:linear-gradient(140deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid #8b5cf6;border-radius:16px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+button,select{border-radius:12px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+button:hover{background:rgba(255,255,255,.10)}
+button.pri{background:linear-gradient(135deg,#8b5cf6,#5b3df5);border-color:transparent;color:#fff}
+button.gold{background:linear-gradient(135deg,#fcd34d,#f59e0b);border-color:transparent;color:#1a1200}
+#cv{border-radius:16px}.stage .guide{border-radius:16px 16px 0 0}
+.stage{border-radius:18px}
+.legend{margin-top:10px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.foot{color:var(--mute);font-size:13px;margin-top:26px;text-align:center}
+.advin{background:none;border:0;padding:0}
+@media(max-width:700px){.topbar{position:static}.tabs{margin-left:0;width:100%}}
+.disc{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border-radius:12px;background:linear-gradient(135deg,#6d5cff,#4a5bff);box-shadow:0 4px 18px #4a5bff55;min-height:40px;transition:transform .15s,box-shadow .15s}
+.disc:hover{transform:translateY(-1px);box-shadow:0 8px 24px #4a5bff77}
+@media(max-width:1000px){.disc span{display:none}}
+.drop{min-height:340px}
+.halo{width:96px;height:96px;margin:0 auto 14px;border-radius:26px;background:radial-gradient(circle,#8b5cf6aa,transparent 70%);display:grid;place-items:center;animation:glow 3.2s ease-in-out infinite}
+.halo img{width:76px;height:76px;border-radius:20px;box-shadow:0 10px 30px #6d3df366}
+@keyframes glow{50%{box-shadow:0 0 60px 10px #8b5cf633}}
+.steps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.steps span{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:14px;font-weight:600}
+.steps b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#3b49e6);font-size:12px;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 16px}@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st{border-radius:18px;padding:14px 16px;border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.st b{display:block;font:900 40px/1 "Anton",Bahnschrift,Impact,sans-serif}.st span{color:var(--ink);font-weight:600;font-size:14px}.st em{display:block;font-style:normal;font-weight:800;font-size:15px;margin-top:2px}
+.st-keep{background:linear-gradient(140deg,#2f7bff40,#2f7bff10)}.st-keep b{color:#7fb0ff}
+.st-maybe{background:linear-gradient(140deg,#ff9a1f33,#ff9a1f0d)}.st-maybe b{color:#ffbe6b}
+.st-use{background:linear-gradient(140deg,#ffffff22,#ffffff08)}.st-use b{color:#fff}
+.st-sell{background:linear-gradient(140deg,#ff2bd640,#ff2bd610)}.st-sell b,.st-sell em{color:#ff8ae9}
+.pbar{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#3b82f6)}
+.set.done{outline:0;box-shadow:0 0 0 2px #8b5cf6,0 0 24px #8b5cf655}
+.discard{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,rgba(109,92,255,.35),rgba(74,91,255,.15));transition:transform .15s}.discard:hover{transform:translateY(-2px)}
+.discard img{width:52px;height:52px;border-radius:14px;flex:none}.discard b{display:block;font-size:17px}.discard span{color:var(--mute);font-size:14px}.discard .go{margin-left:auto;color:#fff;font-weight:800;white-space:nowrap}
+.foot a{color:#b9a2ff}
+.toast{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;padding:12px 14px;max-width:min(460px,calc(100vw - 36px));border-color:rgba(251,191,36,.5);animation:pop .35s ease-out}
+.toast[hidden]{display:none}.toast b{display:block}.toast span{color:var(--mute);font-size:14px}.toast div{flex:1}
+@keyframes pop{from{transform:translateY(16px);opacity:0}}
+.colstats{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px;font-size:14px}.colstats b{font-size:18px;color:#cdbcff}
+.set label.it{display:grid;grid-template-columns:auto 44px minmax(0,1fr);gap:10px;align-items:center;padding:5px 0}
+.th{width:44px;height:44px;border-radius:10px;object-fit:contain;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08)}
+.th.none{display:grid;place-items:center;color:#6f6596;font-weight:800;font-size:18px;border-style:dashed}
+.nm{display:flex;flex-direction:column;line-height:1.25}.nm small{font-size:12px;color:var(--mute)}.nm small.ok{color:#8fe0b2}
+.sets{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.v:hover{border-color:rgba(167,139,250,.35)}
+button{transition:transform .12s,background .15s}button:active{transform:scale(.98)}
+/* --- reflets dorés --- */
+body{background:radial-gradient(520px 380px at 2% 98%,rgba(251,191,36,.16) 0%,transparent 65%),radial-gradient(460px 300px at 88% -4%,rgba(251,191,36,.12) 0%,transparent 60%),radial-gradient(800px 520px at 8% -6%,#3a1d8a 0%,transparent 60%),radial-gradient(700px 520px at 96% 4%,#1d2a8f 0%,transparent 58%),radial-gradient(600px 420px at 70% 105%,#4a1d6e 0%,transparent 60%),#0b0818;background-attachment:fixed}
+.glass{position:relative;box-shadow:0 12px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,236,170,.22),inset 0 -1px 0 rgba(139,92,246,.18)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,rgba(255,244,214,.10) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(251,191,36,.06) 100%)}
+.glass::after{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(251,191,36,.55),transparent)}
+.glass>*{position:relative}
+.clan{background:linear-gradient(90deg,#fde68a,#fbbf24 40%,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1,.view>h2,.view .h2{background:linear-gradient(92deg,#fff 0%,#e4dbff 45%,#b9a2ff 75%,#fcd34d 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs a[aria-current=page]{box-shadow:0 4px 18px #6d3df366,inset 0 -2px 0 #fbbf24}
+button.gold{position:relative;overflow:hidden;box-shadow:0 6px 22px rgba(245,158,11,.35)}
+button.gold::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
+button.gold:hover::after{left:120%}
+.halo{background:radial-gradient(circle,rgba(251,191,36,.35),rgba(139,92,246,.45) 45%,transparent 72%)}
+.pay{background:linear-gradient(135deg,#8b5cf6,#6d3df3);box-shadow:inset 0 1px 0 rgba(255,236,170,.35)}
+.set.done{box-shadow:0 0 0 2px #fbbf24,0 0 26px rgba(251,191,36,.35)}
+.pbar i{background:linear-gradient(90deg,#8b5cf6,#3b82f6 70%,#fbbf24)}
+.st{position:relative;overflow:hidden}.st::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,244,214,.12),transparent 40%);pointer-events:none}
+.disc{box-shadow:0 4px 18px #4a5bff55,inset 0 1px 0 rgba(255,236,170,.35)}
+.glass.toast{position:fixed}
+</style>
+<header class="topbar glass">
+  <div class="brand"><img src="logo.png" alt="Logo du clan Monarch"><div><span class="clan">CLAN MONARCH <b class="tag">MRCH</b> · ROB RUN</span><h1>Codex <em>du butin</em></h1></div></div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#scanner" data-v="scanner">Scanner</a>
+    <a href="#collections" data-v="collections">Collections</a>
+    <a href="#objets" data-v="objets">Objets</a>
+    <a href="#recherche" data-v="recherche">Recherche</a>
+    <a href="#reglages" data-v="reglages">Réglages & aide</a>
+  </nav>
+  <a class="disc" href="https://discord.gg/awCgY63xzs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.6 3.6c-.5.4-1.2 0-1.2-.6V16h0A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/><circle cx="9" cy="9.6" r="1.4" fill="#5b3df5"/><circle cx="15" cy="9.6" r="1.4" fill="#5b3df5"/></svg><span>Discord du clan</span></a>
+</header>
+<main class="wrap">
+  <section class="view" id="v-scanner" data-view="scanner">
+    <div class="dbar" id="dbar" hidden></div>
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Déposer une capture d'écran">
+      <div>
+        <div class="halo"><img src="logo.png" alt=""></div>
+        <div class="big">Prêt à trier le butin</div>
+        <p class="mute" style="margin:6px 0 14px">Colle une capture (Ctrl+V), glisse-la ici, ou clique pour choisir un fichier.</p>
+        <div class="steps"><span><b>1</b>Ouvre un coffre</span><span><b>2</b>Capture</span><span><b>3</b>Garde le bleu, vends le rose</span></div>
+      </div>
+    </div>
+    <div class="stage glass" id="stage" style="padding:12px">
+      <div class="guide" id="guide" aria-live="polite"></div>
+      <div style="position:relative"><canvas id="cv" aria-label="Capture analysée, clique sur un objet pour le vérifier"></canvas><div id="tip" class="tip" hidden></div></div>
+      <div class="legend"><span><i style="background:#2f7bff"></i>Collection</span><span><i style="background:#ff9a1f"></i>Plus tard</span><span><i style="background:#fff;outline:1px solid #888"></i>Utile</span><span><i style="background:#ff2bd6"></i>À vendre</span><span class="mute">Survole un objet pour son nom, clique pour corriger</span></div>
+      <div class="tools"><button type="button" class="pri" id="other">Autre capture</button><button type="button" id="report">Signaler un problème</button></div>
+    </div>
+    <input type="file" id="file" accept="image/*" hidden>
+    <div class="status" id="status" aria-live="polite"></div>
+    <div class="bar" id="bar" hidden><i id="barI"></i></div>
+    <div id="pick"></div>
+    <div id="results"></div>
+  </section>
+
+  <section class="view" id="v-collections" data-view="collections" hidden>
+    <h2>Collections</h2>
+    <p class="lead">Les 34 recettes de la table de collection. Décoche les paliers que ta table n'a pas encore, et coche ce que tu as en stock pour suivre l'avancement.</p>
+    <div class="glass card">
+      <h3 style="margin:0 0 10px">Mes paliers débloqués</h3>
+      <div class="tiers" id="tiers"></div>
+    </div>
+    <div class="glass card">
+      <div class="colstats" id="colStats"></div>
+      <div class="filters" id="filters"></div>
+      <div class="sets" id="sets"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-objets" data-view="objets" hidden>
+    <h2>Tous les objets</h2>
+    <p class="lead">Les objets du jeu avec leur rareté, leur prix de revente et le verdict de l'appli. Filtre et trie comme tu veux.</p>
+    <div class="glass card">
+      <div class="ofilt">
+        <input id="oq" type="search" placeholder="Chercher un objet…" autocomplete="off" aria-label="Chercher un objet">
+        <select id="oCat" aria-label="Catégorie"></select>
+        <select id="oVer" aria-label="Verdict"><option value="">Tous les verdicts</option><option value="keep">Collection</option><option value="use">Utile</option><option value="sell">À vendre</option></select>
+        <select id="oSort" aria-label="Tri"><option value="pd">Prix décroissant</option><option value="pa">Prix croissant</option><option value="rd">Rareté (haute d'abord)</option><option value="ra">Rareté (basse d'abord)</option><option value="n">Nom A→Z</option></select>
+      </div>
+      <div class="filters" id="oRar"></div>
+      <div class="ostat mute" id="oStat"></div>
+      <div class="olist" id="oList"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-recherche" data-view="recherche" hidden>
+    <h2>Recherche</h2>
+    <p class="lead">Tape le nom d'un objet (en anglais, comme dans le jeu) pour savoir s'il faut le garder, s'il est utile, ou combien il se revend.</p>
+    <div class="glass card">
+      <input id="q" type="search" placeholder="ex. Severka, Dashcam, Deity…" autocomplete="off" aria-label="Nom de l'objet">
+      <p class="hint mute">Accents et majuscules ignorés. 393 objets du jeu.</p>
+      <div id="qres"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-reglages" data-view="reglages" hidden>
+    <h2>Réglages & aide</h2>
+    <div class="cols">
+      <div class="glass card">
+        <h3 style="margin:0 0 6px">Réglages de la détection</h3>
+        <p class="hint mute" style="margin:0 0 8px">L'appli se cale toute seule sur la grille du jeu, quelle que soit ta résolution. Ces réglages ne servent qu'en cas de souci.</p>
+        <details class="adv"><summary>Réglages avancés</summary>
+        <div class="advin">
+          <label>Tolérance <input type="range" id="thr" min="6" max="24" step="1" value="12"><span id="thrV">12</span></label>
+          <p class="hint mute">12 par défaut. Plus haut : trouve plus d'objets, mais se trompe plus.</p>
+          <div class="row"><button type="button" id="recal">Ajuster la taille des cases</button><button type="button" id="reset">Revenir au préréglage</button></div>
+          <p class="hint mute">Préréglé pour une capture plein écran de l'inventaire, à n'importe quelle résolution. À n'ajuster que si les cadres tombent à côté.</p>
+          <div class="row"><button type="button" id="forget">Oublier mes corrections</button></div>
+          <p class="hint mute" id="learnInfo"></p>
+        </div></details>
+        <div class="row" style="margin-top:12px"><button type="button" id="guideAgain">Revoir le guide de démarrage</button></div>
+      </div>
+      <div class="glass card">
+        <h3 style="margin:0 0 10px">Raccourci de capture</h3>
+        <p class="hint mute" style="margin:0 0 10px">En jeu, appuie sur ce raccourci : l'app capture Rob Run et affiche le tri. Il s'active tout seul dans l'app installée.</p>
+        <div class="row" style="display:flex;flex-wrap:wrap;gap:8px"><select id="kSel" aria-label="Raccourci de capture" style="flex:1 1 200px" disabled>
+          <option value="CmdOrCtrl+Shift+S">Ctrl + Maj + S</option><option value="CmdOrCtrl+Shift+F">Ctrl + Maj + F</option><option value="CmdOrCtrl+Shift+X">Ctrl + Maj + X</option><option value="CmdOrCtrl+Shift+Q">Ctrl + Maj + Q</option><option value="CmdOrCtrl+Shift+F5">Ctrl + Maj + F5</option><option value="CmdOrCtrl+Shift+F8">Ctrl + Maj + F8</option><option value="Alt+Shift+F1">Alt + Maj + F1</option>
+        </select><button type="button" id="kRec" disabled>Autre combinaison…</button></div>
+        <p class="hint" id="kState" style="margin-top:8px">Disponible uniquement dans l'app installée (bouton « Installer l'app » dans l'onglet Scanner).</p>
+      </div>
+      <div class="glass card">
+        <h3 style="margin:0 0 10px">Alertes & sons</h3>
+        <div class="advin">
+          <label class="lrow">Alerte objet de valeur <select id="aThr" aria-label="Seuil d'alerte"><option value="0">Désactivée</option><option value="5000">dès 5 000 $</option><option value="10000">dès 10 000 $</option><option value="20000">dès 20 000 $ (tous les légendaires)</option><option value="50000">dès 50 000 $ (conseillé)</option><option value="100000">dès 100 000 $</option></select></label>
+          <p class="hint mute">Un objet qui vaut au moins ce prix (à l'unité) est entouré d'or, annoncé en haut du verdict, avec un son.</p>
+          <label class="lrow">Son de l'alerte <select id="aSnd" aria-label="Son de l'alerte"><option value="chime">Carillon</option><option value="coins">Pièces</option><option value="fanfare">Fanfare</option><option value="soft">Discret</option><option value="">Aucun son</option></select><button type="button" id="aTest">Écouter</button></label>
+          <label class="lrow">Volume <input type="range" id="aVol" min="0" max="1" step="0.05"></label>
+          <label class="lchk"><input type="checkbox" id="aDone"> Petit son quand l'analyse est terminée</label>
+          <label class="lchk"><input type="checkbox" id="aNotif"> Notification Windows après une capture par raccourci (app installée)</label>
+        </div>
+      </div>
+      <div class="glass card">
+        <h3 style="margin:0 0 6px">Version & mises à jour</h3>
+        <p class="hint" style="margin:0 0 10px">Version <b id="verNow"></b> · <span class="mute" id="verState">à jour</span></p>
+        <div class="row" style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="pri" id="reloadApp">Recharger l'application</button><button type="button" id="checkUpd">Vérifier les mises à jour</button></div>
+        <p class="hint mute" style="margin:12px 0 4px">Nouveautés de cette version</p>
+        <ul class="how mute" id="verNotes" style="margin:0"></ul>
+      </div>
+      <a class="glass card discard" href="https://discord.gg/awCgY63xzs" target="_blank" rel="noopener"><img src="logo.png" alt=""><div><b>Rejoins le Discord Monarch</b><span>Partage tes trouvailles, signale un objet mal reconnu, suis les sessions du clan.</span></div><span class="go">Rejoindre →</span></a>
+      <div class="glass card">
+        <h3 style="margin:0 0 10px">Comment ça marche</h3>
+        <ol class="how mute" style="margin:0">
+          <li>Dans l'app installée : ouvre un coffre ou ton inventaire, puis <b>Capturer le jeu</b> ou ton raccourci (<b>Ctrl+Maj+S</b> par défaut, à changer ci-contre). Rob Run est détecté tout seul. Sinon : capture plein écran et Ctrl+V dans Scanner.</li>
+          <li>Surbrillance <b style="color:#5b9bff">bleue</b> : à garder pour une collection. <b style="color:#ff9a1f">Orange</b> : pour un palier pas encore débloqué. <b>Blanche</b> : utile (arme, soin, clé, outil…). <b style="color:#ff2bd6">Rose</b> : à vendre, avec le prix. Un <b style="color:#ffd23f">halo doré</b> signale un objet de valeur (seuil réglable dans Alertes & sons).</li>
+          <li>Un cadre <b style="color:#5ff2ff">en pointillés « ? »</b> = objet présent mais pas reconnu : clique dessus, l'appli propose les plus ressemblants. Clique aussi sur un objet mal reconnu pour le corriger : l'appli retient sa vraie apparence.</li>
+          <li>Un objet mal reconnu ? <b>Signaler un problème</b> (sous la capture) envoie la capture et ce que l'appli a vu, pour qu'on corrige l'appli.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <p class="foot"><b>Outil non officiel</b>, non affilié aux créateurs de Rob Run. Il lit seulement l'image de ton écran, comme un logiciel de stream : il ne touche jamais au jeu.<br>Outil du clan Monarch · <a href="https://discord.gg/awCgY63xzs" target="_blank" rel="noopener">Discord</a> · Recettes, prix et icônes d'après les guides communautaires (MetaForge, u4n, GamingDeputy), novembre 2026. Un patch peut les changer : vérifie à la table en cas de doute.</p>
+</main>
+<div class="onb" id="onb" hidden role="dialog" aria-modal="true" aria-labelledby="onbT"><div class="onbc glass">
+  <img src="logo.png" alt="" class="onbl"><h2 id="onbT"></h2><div class="onbb" id="onbB"></div>
+  <div class="onbd" id="onbD"></div>
+  <div class="row onbr"><button type="button" id="onbSkip">Passer</button><button type="button" class="pri" id="onbNext">Suivant</button></div>
+</div></div>
+<div class="rep" id="rep" hidden role="dialog" aria-modal="true" aria-labelledby="repT"><div class="onbc glass" style="text-align:left">
+  <h2 id="repT" style="margin:0 0 6px">Signaler un problème</h2>
+  <p class="mute" style="margin:0 0 10px" id="repInfo">La capture et ce que l'appli a reconnu seront envoyés au clan pour corriger l'appli.</p>
+  <textarea id="repTxt" rows="3" placeholder="Ex. : le briquet doré en haut à droite n'est pas reconnu (facultatif)"></textarea>
+  <div class="row onbr"><button type="button" id="repX">Annuler</button><button type="button" class="pri" id="repGo">Envoyer</button></div>
+</div></div>
+<div class="toast glass" id="updToast" hidden role="status"><div><b>Mise à jour disponible</b><span id="updTxt">Une nouvelle version de l'appli est prête.</span></div><button type="button" class="gold" id="updGo">Recharger</button><button type="button" id="updX" aria-label="Plus tard">Plus tard</button></div>
+<script>
+{
+const TIERS={B:{n:'Basique',p:50000,cost:'20 000 $'},A:{n:'Additionnel',p:50000,cost:'59 000 $'},S:{n:'Spécial',p:150000,cost:'150 000 $'},U:{n:'Unique',p:500000,cost:'350 000 $'}};
+const R=(id,items,bulk)=>({id,t:id[0],items:items.map(x=>Array.isArray(x)?x:[x,1]),bulk});
+const SETS=[
+R('B1',['Black Pirate Bottle','Severka Bottle','Happy Forester Bottle'],'Alcohol'),
+R('B2',['Spark Plugs','Car Headlight','DW-04'],'Car Parts'),
+R('B3',['Field Ration','Laser Rangefinder','Binoculars'],'Carabiner Set'),
+R('B4',['Gun Cleaning Kit','Gun Grease','Basic Gunpowder Kit'],'Weapon Parts'),
+R('B5',['SUGI Earrings','PEGIUET Watch','CHIPARDI Necklace'],'Costume Jewelry'),
+R('B6',['Vial With Supplements','Vial With Vaccine','Ophthalmoscope'],'Medications'),
+R('B7',['AIR-P Laptop','G-FLOW Smartphone','AIRHEADS Headphones'],'Electronics'),
+R('A1',['Fine Wine Bottle','Diamond Breeze Bottle','Omega Bottle'],'Alcohol'),
+R('A2',['Cheap Car Stereo','Affordable Dashcam','Hanging Dice'],'Car Parts'),
+R('A3',['Camping Stove','Snap-Snap Lighter','Steel Carabiner'],'Carabiner Set'),
+R('A4',['Gyroscope','Modern Compass','Imperial Collectible Knife'],'Weapon Parts'),
+R('A5',['MAFFI Earrings','ALON GIA Ring','ALON GIA Necklace'],'Costume Jewelry'),
+R('A6',['Thermometer','Vial With Illegal Drug','Burex Condoms'],'Medications'),
+R('A7',['Key-Ten-Do Console','MS MIC Headphones','D-MAX Smartphone'],'Electronics'),
+R('S1',['CollectiToy #3 Figure','Old Huba Cigars','Mystic Card Chronicles Deck']),
+R('S2',['Eclipse Bottle','PENARAI Watch','REFIER Necklace']),
+R('S3',['Cyber Collectible Knife','Standard Gunpowder Kit','Reinforced Carabiner']),
+R('S4',['Steering Wheel','Dashcam','HUBRID Laptop']),
+R('S5',['Deity Statue','Vial With Liquid','Glucometer']),
+R('S6',['ZTX Console','DS MAX Headphones','MAFFI Ring']),
+R('S7',['DIGITAL SOUL Comic Book','LACROCAS Perfume','Zipit Condoms']),
+R('S8',['Deity Statue','Car Perfume','Racer Keychain']),
+R('S9',[['Old Pocket Bottle',4],'Premium Multitool',['RedOlive Lighter',2]]),
+R('S10',['Professional Gun Cleaning Kit','Professional Gun Grease','Ballistic Chronograph']),
+R('U1',['Nightfall Collectible Knife','SkyDragon Lighter','DUCHEE Perfume']),
+R('U2',['PD STATION Laptop','Pit Bull Bobblehead','PRIDE Ring']),
+R('U3',['High-precision Stove',"Joker's Choice Deck",'Refined Gunpowder Kit']),
+R('U4',['Premium Car Compressor','Tuver Phone','Modern Tactical Binoculars']),
+R('U5',['Krystal Authority Bottle','POLEX Watch','Playgirl Condoms']),
+R('U6',['Beat Head Headphones','Tactical Carabiner','Drone Controller']),
+R('U7',['MASK Comic Book','PENARAI Necklace','Royal Motors Emblem']),
+R('U8',['OPALINE Magazine','AMINA Earrings','Cosmetic Ampule']),
+R('U9',['Dental Loupes','Synthetic Gun Grease','Collectible Multitool']),
+R('U10',['CollectiToy x TA','Premium Dashcam','Eason McKinley Card'])];
+const BULKFR={'Alcohol':'Alcool','Car Parts':'Pièces auto','Carabiner Set':'Mousquetons','Weapon Parts':'Pièces d\'arme','Costume Jewelry':'Bijoux fantaisie','Medications':'Médicaments','Electronics':'Électronique'};
+
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>n.toLocaleString('fr-FR').replace(/ | /g,' ')+' $';
+
+// index: name -> [{set,qty}]
+const IDX=new Map();
+const add=(name,set,qty,bulk)=>{const k=norm(name);if(!IDX.has(k))IDX.set(k,{name,bulk,uses:[]});IDX.get(k).uses.push({set,qty})};
+SETS.forEach(s=>{s.items.forEach(([n,q])=>add(n,s,q,false));if(s.bulk)add(s.bulk,s,10,true)});
+const ALL=[...IDX.values()];
+
+
+const $=id=>document.getElementById(id);
+
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+let unlocked=store.get('rr_tiers',{B:true,A:true,S:true,U:true});
+let have=store.get('rr_have',{});
+let filter='all';
+
+function verdict(entry){
+  if(!entry)return{cls:'sell',label:'VENDRE',why:'Dans aucune collection : file-le au receleur.'};
+  const ok=entry.uses.filter(u=>unlocked[u.set.t]);
+  const fmt=u=>`${u.set.id} (${TIERS[u.set.t].n}, caisse ${money(TIERS[u.set.t].p)})${u.qty>1?' · ×'+u.qty:''}`;
+  if(ok.length){
+    const best=Math.max(...ok.map(u=>TIERS[u.set.t].p));
+    return{cls:'keep',label:'GARDER',why:(entry.bulk?'Matériau de lot ('+BULKFR[entry.name]+'), ×10 par recette — ':'')+'Sert pour '+ok.map(fmt).join(' + '),best};
+  }
+  return{cls:'maybe',label:'PLUS TARD',why:'Seulement pour '+entry.uses.map(fmt).join(' + ')+' — palier pas encore débloqué. Garde-le si tu comptes l\'acheter.'};
+}
+// tous les objets du jeu (MetaForge) : fiche + verdict selon la catégorie
+let META=[],BYNAME=new Map(),ALLN=[];const RARC={C:0,U:1,E:2,L:3,Ex:4};
+const RAR={C:'commun',U:'peu commun',E:'épique',L:'légendaire',Ex:'exotique','*':'toutes couleurs'};
+function catV(m){
+  if(!m)return verdict(null);
+  const p=m.p,c=m.c,pr=p?money(p):'';
+  if(/_cumulative$/.test(m.id)){const f=META.find(x=>x.id===m.id.replace('_cumulative','_full'));return{cls:'use',label:'GARDER',why:'Se remplit en jouant : garde-le jusqu\'à ce qu\'il soit plein'+(f&&f.p?', il vaudra alors '+money(f.p):'')+'.'}}
+  if(/_full$/.test(m.id))return{cls:'sell',label:'VENDRE',why:'Plein : vends-le maintenant'+(pr?' ('+pr+')':'')+'.',price:p};
+  if(m.n==='Cash')return{cls:'use',label:'GARDER',why:'Argent liquide.'};
+  if(m.n==='Lottery Ticket')return{cls:'sell',label:'VENDRE',why:'Ticket de loterie : il sert uniquement à être vendu. Gris ≈ 1 $, violet ≈ 10 000 $, doré ≈ 250 000 $. Le vert est un ticket à gratter.'};
+  if(m.n==='Poker Chips')return{cls:'use',label:'UTILE',why:'Jetons du casino de Lenny\'s Motel.'};
+  const U={weap:'Arme ('+m.t+') : à garder pour t\'équiper',ammo:'Munitions / grenade : utile en combat',armo:'Protection ou sac : utile pour toi',medi:'Soin : garde-en toujours sur toi',keys:'Clé ou outil de braquage'+(m.t&&!/^Level/.test(m.t)?' ('+m.t+')':''),'car-':'Amélioration de véhicule : à installer'};
+  if(U[c])return{cls:'use',label:'UTILE',why:U[c]+(pr?' · revente '+pr:'')+'.'};
+  if(c==='drug')return{cls:'sell',label:'VENDRE',why:'Drogue : pas de collection'+(pr?' · revente ≈ '+pr:'')+'.',price:p};
+  return{cls:'sell',label:'VENDRE',why:'Dans aucune collection'+(pr?' · revente ≈ '+pr:'')+'.',price:p};
+}
+const LT={C:['gris',1],U:['vert',null],E:['violet',10000],L:['doré',250000]};
+function vName(n){if(n==='Lottery Ticket (vert)')return{cls:'use',label:'À GRATTER',why:'Ticket vert : c\'est un ticket à gratter. Gratte-le en jeu pour découvrir ton gain plutôt que de le vendre.'};if(n.startsWith('Lottery Ticket (')){const k=Object.keys(LT).find(k=>n.includes('('+LT[k][0]+')')),p=k?LT[k][1]:null;return{cls:'sell',label:'VENDRE',why:'Ticket de loterie '+(k?LT[k][0]:'')+' : il sert uniquement à être vendu'+(p?' · revente '+money(p):' · prix pas encore connu')+'.',price:p||undefined}}const e=IDX.get(norm(n));return e?verdict(e):catV(BYNAME.get(n))}
+function row(title,v,sub){
+  return `<div class="v"><div class="stamp s-${v.cls}">${v.label}</div><div><b>${esc(title)}</b><small>${esc(v.why)}</small>${sub?`<small>${esc(sub)}</small>`:''}</div></div>`;
+}
+
+// --- recherche
+const q=$('q'),qres=$('qres');
+function search(){
+  const k=norm(q.value);
+  if(!k){qres.innerHTML='';return}
+  const names=ALLN.length?ALLN:ALL.map(e=>e.name);const hits=names.filter(n=>norm(n).includes(k)).slice(0,8);
+  qres.innerHTML='<div class="verdicts" style="margin-top:12px">'+(hits.length?hits.map(n=>{const m=BYNAME.get(n);return row(n+(m?' · '+RAR[m.r]:''),vName(n))}).join(''):row(q.value,verdict(null)))+'</div>';
+}
+q.addEventListener('input',search);
+
+// --- paliers
+const tiersEl=$('tiers');
+tiersEl.innerHTML=Object.entries(TIERS).map(([k,t])=>`<label class="tier"><input type="checkbox" data-t="${k}" ${unlocked[k]?'checked':''}><div><b>${t.n}</b><span>Caisse ${money(t.p)} · palier ${t.cost}</span></div></label>`).join('');
+tiersEl.addEventListener('change',e=>{const t=e.target.dataset.t;if(!t)return;unlocked[t]=e.target.checked;store.set('rr_tiers',unlocked);renderSets();search();if(img){draw();renderResults()}});
+
+// --- collections
+const filtersEl=$('filters'),setsEl=$('sets');
+const FILTERS=[['all','Toutes'],['B','Basiques'],['A','Additionnelles'],['S','Spéciales'],['U','Uniques']];
+function renderFilters(){filtersEl.innerHTML=FILTERS.map(([k,n])=>`<button data-f="${k}" aria-pressed="${filter===k}">${n}</button>`).join('')}
+filtersEl.addEventListener('click',e=>{const f=e.target.closest('button')?.dataset.f;if(!f)return;filter=f;renderFilters();renderSets()});
+// vignettes : découpées dans tes captures (fournies + celles de tes scans), et niveau de confiance de la reconnaissance
+let THUMBS={},LEARNED=new Set();const ICON24={},ICONURL={};const myThumbs=store.get('rr_thumbs',{});
+fetch(new URL('thumbs.json',location.href)).then(r=>r.ok?r.json():{}).then(j=>{THUMBS=j;renderSets();renderItems()}).catch(()=>{});
+const thumbOf=n=>myThumbs[n]||THUMBS[n];
+function refIcon(n){if(typeof META==='undefined'||!META.length)return '';const i=META.findIndex(m=>m.n===n);return i<0?'':iconURL(i)}
+function renderSets(){
+  const all=[...new Set(SETS.flatMap(s=>[...s.items.map(i=>i[0]),...(s.bulk?[s.bulk]:[])]))];
+  const seen=all.filter(n=>thumbOf(n)).length,lrn=all.filter(n=>LEARNED.has(n)).length,cs=$('colStats');
+  if(cs)cs.innerHTML=`<span><b>${seen}</b>/${all.length} déjà vus dans tes captures</span><span><b>${lrn}</b> appris sur l'apparence réelle</span><span class="mute">✓ appris · ◦ reconnu via la référence</span>`;
+  setsEl.innerHTML=SETS.filter(s=>filter==='all'||s.t===filter).map(s=>{
+    const lines=[...s.items,...(s.bulk?[[s.bulk,10]]:[])];
+    const got=lines.filter(([n])=>have[s.id+'|'+n]).length;
+    return `<article class="set ${unlocked[s.t]?'':'locked'} ${got===lines.length?'done':''}"><header><b>${s.id} · ${TIERS[s.t].n}</b><span class="pay">${money(TIERS[s.t].p)}</span></header>
+    ${lines.map(([n,qn])=>{const t=thumbOf(n),L=LEARNED.has(n);return `<label class="it"><input type="checkbox" data-k="${esc(s.id+'|'+n)}" ${have[s.id+'|'+n]?'checked':''}>${t?`<img class="th" src="${esc(t)}" alt="" loading="lazy">`:(refIcon(n)?`<img class="th" style="image-rendering:pixelated;opacity:.75" src="${refIcon(n)}" alt="" title="Icône de référence : pas encore vu dans tes captures">`:'<span class="th none" title="Pas encore vu dans tes captures">?</span>')}<span class="nm"><span>${esc(n)}${qn>1?' <b>×'+qn+'</b>':''}</span><small class="${L?'ok':''}">${L?'✓ appris':'◦ référence'}${s.bulk===n?' · '+BULKFR[n]:''}${t?'':' · pas encore vu'}</small></span></label>`}).join('')}
+    <div class="pbar"><i style="width:${Math.round(got/lines.length*100)}%"></i></div><div class="prog">${got}/${lines.length} en stock${unlocked[s.t]?'':' · palier verrouillé'}</div></article>`;
+  }).join('');
+}
+setsEl.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)have[k]=1;else delete have[k];store.set('rr_have',have);renderSets()});
+renderFilters();renderSets();
+
+// ================= reconnaissance d'icônes =================
+const S=24,N=S*S,SCALES=[0.6,0.75,0.9,1.1,1.25,1.4,1.6,1.85];
+const drop=$('drop'),stage=$('stage'),cv=$('cv'),ctx=cv.getContext('2d'),guide=$('guide'),file=$('file'),status=$('status'),bar=$('bar'),barI=$('barI'),pick=$('pick'),results=$('results'),thr=$('thr');
+const say=(t,c)=>{status.textContent=t;status.style.color=c||''};
+// préréglage mesuré sur l'interface du jeu en 1920×1080 : case de 75,5 px, zone coffre + sac, exprimés en hauteur d'écran (le jeu met l'interface à l'échelle de la hauteur)
+const DEF={cellH:75.5/1080,zone:[-370/1080,180/1080,995/1080,700/1080]};
+const isFull=im=>{const r=im.naturalWidth/im.naturalHeight;return im.naturalHeight>=600&&r>1.45&&r<2.6};
+let hov=null,afterScan=null,custom=store.get('rr_calib5',null),calib=null,img=null,dets=[],mode='idle',drag=null,sel=null,learned=store.get('rr_learn',[]);
+thr.value=store.get('rr_thr4',12);$('thrV').textContent=thr.value;
+
+// références : icônes MetaForge (fond transparent → masque) + apparences apprises (case entière)
+// icônes « passe-partout » qui ressemblent à beaucoup de choses dans le jeu : on exige plus de ressemblance
+const GENERIC=new Set(['Modern Compass','Gyroscope','Gun Grease','AIR-P Laptop','Laser Rangefinder','Ballistic Chronograph','PD STATION Laptop','Premium Dashcam','Blood Pressure Monitor','Reinforced Steering Rack','Steering Rack']);
+let REFS=[];const NIDS=new Map(),NID=n=>{if(!NIDS.has(n))NIDS.set(n,NIDS.size);return NIDS.get(n)};
+function buildRef(name,rgba,full,mt0){
+  const mi=[];for(let i=0;i<N;i++)if(full||rgba[i*4+3]>128)mi.push(i);
+  const n=mi.length||1,m=[0,0,0];mi.forEach(i=>{m[0]+=rgba[i*4];m[1]+=rgba[i*4+1];m[2]+=rgba[i*4+2]});m[0]/=n;m[1]/=n;m[2]/=n;
+  const rz=new Float32Array(mi.length*3);let rn=0;mi.forEach((i,j)=>{for(let c=0;c<3;c++){const v=rgba[i*4+c]-m[c];rz[j*3+c]=v;rn+=v*v}});
+  const ci=[],cwt=[],cm=[];
+  for(let k=0;k<16;k++){const cy=k>>2,cx=k&3;let cn=0,r=0,g=0,b=0;for(let y=cy*6;y<cy*6+6;y++)for(let x=cx*6;x<cx*6+6;x++){const i=y*S+x;if(full||rgba[i*4+3]>128){cn++;r+=rgba[i*4];g+=rgba[i*4+1];b+=rgba[i*4+2]}}
+    if(cn/36>=.3){ci.push(k);cwt.push(cn/36);cm.push(r/cn,g/cn,b/cn)}}
+  let ws=0,cmm=[0,0,0];cwt.forEach((w,j)=>{ws+=w;for(let c=0;c<3;c++)cmm[c]+=w*cm[j*3+c]});for(let c=0;c<3;c++)cmm[c]/=ws||1;
+  const cz=new Float32Array(cm.length);let cn2=0;cwt.forEach((w,j)=>{for(let c=0;c<3;c++){const v=cm[j*3+c]-cmm[c];cz[j*3+c]=v;cn2+=w*v*v}});
+  const mt=mt0||BYNAME.get(name);return{name,rar:mt&&mt.r==='*'?-1:(RARC[(mt||{}).r]||0),kind:IDX.has(norm(name))?0:(mt&&mt.c==='weap'?2:1),learned:!!full,pen:GENERIC.has(name)&&!full?6:0,mi:Int32Array.from(mi),m:Float32Array.from(m),rz,rn,ci:Int32Array.from(ci),cwt:Float32Array.from(cwt),cz,cn2,ws,std:Math.sqrt(rn/(n*3))};
+}
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let refsReady=fetch(new URL('icons.json',location.href)).then(r=>{if(!r.ok)throw new Error('icônes introuvables');return r.json()}).then(j=>{
+  META=j.meta;META.forEach(m=>{if(!BYNAME.has(m.n))BYNAME.set(m.n,m)});ALLN=[...BYNAME.keys()].sort((a,b)=>a.localeCompare(b));
+  j.refs.forEach(r=>{if(!r.l&&!(r.i in ICON24))ICON24[r.i]=r.d});REFS=j.refs.map(r=>{const o=buildRef(META[r.i].n,b64(r.d),r.l===1,META[r.i]);if(r.l===2){o.learned=true;o.pen=0}return o});search();REFS.forEach(r=>{if(r.learned)LEARNED.add(r.name)});renderSets();renderItems();
+  learned.forEach(l=>{if(BYNAME.has(l.n)){const rgb=b64(l.d),rgba=new Uint8Array(N*4);for(let i=0;i<N;i++){rgba[i*4]=rgb[i*3];rgba[i*4+1]=rgb[i*3+1];rgba[i*4+2]=rgb[i*3+2];rgba[i*4+3]=255}const r=buildRef(l.n,rgba,true);r.mine=true;REFS.push(r)}});
+  sendRefs();
+}).catch(e=>say('Impossible de charger les icônes de référence ('+e.message+').','var(--maybe)'));
+
+// le calcul tourne dans un worker pour ne pas figer la page
+const WSRC=`let R=[];onmessage=e=>{const m=e.data;if(m.t==='refs'){R=m.refs;return}postMessage({id:m.id,out:scan(m)})};
+function scan(m){const S=${S},N=S*S,L=m.layer,w=L.w,h=L.h,d=L.data,W1=w+1,sz=W1*(h+1);
+const IR=new Float64Array(sz),IG=new Float64Array(sz),IB=new Float64Array(sz),IQ=new Float64Array(sz);
+for(let y=0;y<h;y++){let sr=0,sg=0,sb=0,sq=0;for(let x=0;x<w;x++){const p=(y*w+x)*4,r=d[p],g=d[p+1],b=d[p+2],gr=(r+g+b)/3;sr+=r;sg+=g;sb+=b;sq+=gr*gr;const o=(y+1)*W1+x+1,u=y*W1+x+1;IR[o]=IR[u]+sr;IG[o]=IG[u]+sg;IB[o]=IB[u]+sb;IQ[o]=IQ[u]+sq}}
+const bx=(I,x,y,s)=>I[(y+s)*W1+x+s]-I[y*W1+x+s]-I[(y+s)*W1+x]+I[y*W1+x];
+const nR=R.length,CD=new Float32Array(nR),cv=new Float32Array(48),best=m.point?new Float32Array(nR).fill(1e9):null,bestBox=m.point?new Array(nR):null,out=[];
+function rarAt(x,y){const v=[0,0,0,0,0];for(let yy=y+S-1;yy>=y+S-7;yy-=2)for(let i=1;i<S;i+=3){const p=(yy*w+x+i)*4,r=d[p],g=d[p+1],b=d[p+2];if(r-g>18&&b-g>22)v[2]++;else if(r-b>45&&g-b>30)v[3]++;else if(g-r>12&&g-b>12)v[1]++}let bc=0,bv=0;for(let k=1;k<4;k++)if(v[k]>bv){bv=v[k];bc=k}return bv>=6?bc:0}
+let RC=0;function coarse(x,y){RC=rarAt(x,y);for(let k=0;k<16;k++){const X=x+(k&3)*6,Y=y+(k>>2)*6;cv[k*3]=bx(IR,X,Y,6)/36;cv[k*3+1]=bx(IG,X,Y,6)/36;cv[k*3+2]=bx(IB,X,Y,6)/36}
+ let mn=1e9;for(let ri=0;ri<nR;ri++){const f=R[ri],ci=f.ci,cw=f.cwt,cz=f.cz,nc=ci.length;let a0=0,a1=0,a2=0;
+  for(let j=0;j<nc;j++){const k=ci[j]*3,wt=cw[j];a0+=wt*cv[k];a1+=wt*cv[k+1];a2+=wt*cv[k+2]}a0/=f.ws;a1/=f.ws;a2/=f.ws;let dot=0,ww=0;
+  for(let j=0;j<nc;j++){const k=ci[j]*3,wt=cw[j],v0=cv[k]-a0,v1=cv[k+1]-a1,v2=cv[k+2]-a2;dot+=wt*(v0*cz[j*3]+v1*cz[j*3+1]+v2*cz[j*3+2]);ww+=wt*(v0*v0+v1*v1+v2*v2)}
+  const c=(1-dot/Math.sqrt(ww*f.cn2+1e-6))*50+(RC&&f.rar>=0&&f.rar!==RC?7:0);CD[ri]=c;if(c<mn)mn=c}return mn}
+function fine(x,y,cand){let bs=1e9,bi=-1,b2=1e9;
+ for(const ri of cand){const f=R[ri],mi=f.mi,rz=f.rz,n=mi.length;let s0=0,s1=0,s2=0;
+  for(let j=0;j<n;j++){const i=mi[j],p=((y+((i/S)|0))*w+x+i%S)*4;s0+=d[p];s1+=d[p+1];s2+=d[p+2]}s0/=n;s1/=n;s2/=n;let dot=0,ww=0;
+  for(let j=0;j<n;j++){const i=mi[j],p=((y+((i/S)|0))*w+x+i%S)*4,v0=d[p]-s0,v1=d[p+1]-s1,v2=d[p+2]-s2;dot+=v0*rz[j*3]+v1*rz[j*3+1]+v2*rz[j*3+2];ww+=v0*v0+v1*v1+v2*v2}
+  const ncc=dot/Math.sqrt(ww*f.rn+1e-6),md=(Math.abs(s0-f.m[0])+Math.abs(s1-f.m[1])+Math.abs(s2-f.m[2]))/3;
+  const sc=(1-ncc)*50+.08*md+(f.std<18?(18-f.std)*.6:0)-(f.learned?1.5:0)+f.pen+(RC&&f.rar>=0&&f.rar!==RC?7:0);
+  if(best){if(sc<best[ri]){best[ri]=sc;bestBox[ri]=[x,y]}}else if(sc<bs){if(bi>=0&&R[bi].nid!==f.nid)b2=bs;bs=sc;bi=ri}else if(sc<b2&&R[bi].nid!==f.nid)b2=sc}
+ return[bi,bs,b2]}
+const top=K=>{const c=[];for(let ri=0;ri<nR;ri++){if(R[ri].kind===2)continue;const v=CD[ri];if(v>m.thr*2.4)continue;if(c.length<K){c.push(ri);c.sort((a,b)=>CD[a]-CD[b])}else if(v<CD[c[K-1]]){c[K-1]=ri;c.sort((a,b)=>CD[a]-CD[b])}}return c};
+const varOk=(x,y)=>{const mean=(bx(IR,x,y,S)+bx(IG,x,y,S)+bx(IB,x,y,S))/(3*N);return bx(IQ,x,y,S)/N-mean*mean>=m.minVar};
+if(m.point){const all=[];R.forEach((f,i)=>{if(f.kind!==2)all.push(i)});const ps=m.pstep||2,pr=m.prad;for(let y=0;y+S<=h;y+=ps)for(let x=0;x+S<=w;x+=ps){if(pr!=null){if(Math.abs(x+S/2-m.point[0])>pr||Math.abs(y+S/2-m.point[1])>pr)continue}else if(m.point[0]<x||m.point[0]>x+S||m.point[1]<y||m.point[1]>y+S)continue;RC=rarAt(x,y);fine(x,y,all)}}
+else{const seen=new Uint8Array(w*h);
+ const SC=new Float32Array(w*h);const tryAt=(x,y)=>{const q=y*w+x;if(seen[q])return m.pts?SC[q]:1e9;seen[q]=1;SC[q]=1e9;coarse(x,y);const c=top(10);if(!c.length)return 1e9;const [bi,bs,b2]=fine(x,y,c);SC[q]=bs;const g=Math.min(b2,32)-bs;const K=bi>=0?R[bi].kind:0;if(bi>=0&&(R[bi].learned?bs<Math.min(m.thr,11)&&g>=4:K===1?bs<Math.min(m.thr,11)&&g>=m.gap:((bs<m.thr&&g>=m.gap)||(bs<m.thr+8&&bs-.5*g<m.thr-4))))out.push([x,y,bi,bs,g]);return bs};
+ if(m.pts){const P=m.pts,o=m.po||4,ps=m.ps||2;for(let p=0;p<P.length;p+=2){const x0=Math.round(P[p]),y0=Math.round(P[p+1]);for(let dy=-o;dy<=o;dy+=ps)for(let dx=-o;dx<=o;dx+=ps){const x=x0+dx,y=y0+dy;if(x<0||y<0||x+S>w||y+S>h||!varOk(x,y))continue;let bs=tryAt(x,y);if(bs>m.thr+16)continue;let cx=x,cy=y;for(let it=0;it<6;it++){let nx=cx,ny=cy,nb=bs;for(let yy=Math.max(0,cy-1);yy<=Math.min(h-S,cy+1);yy++)for(let xx=Math.max(0,cx-1);xx<=Math.min(w-S,cx+1);xx++){const v=tryAt(xx,yy);if(v<nb){nb=v;nx=xx;ny=yy}}if(nx===cx&&ny===cy)break;cx=nx;cy=ny;bs=nb}}}}
+ else{const st=m.stride||2,rr=m.rr||1;for(let y=0;y+S<=h;y+=st)for(let x=0;x+S<=w;x+=st){if(!varOk(x,y))continue;const bs=tryAt(x,y);if(bs>m.thr+(m.slack||16))continue;
+  for(let yy=Math.max(0,y-rr);yy<=Math.min(h-S,y+rr);yy++)for(let xx=Math.max(0,x-rr);xx<=Math.min(w-S,x+rr);xx++)tryAt(xx,yy)}}}
+return best?{best:Array.from(best),box:bestBox}:out}`;
+// plusieurs workers en parallèle (un par cœur, 4 max)
+const NW=Math.max(1,Math.min(4,(navigator.hardwareConcurrency||2)-1));let pool=null,jobId=0;const pending=new Map();
+function getPool(){if(pool)return pool;pool=[];for(let i=0;i<NW;i++){const w=new Worker(URL.createObjectURL(new Blob([WSRC],{type:'text/javascript'})));w.busy=0;w.onmessage=e=>{w.busy--;const p=pending.get(e.data.id);if(p){pending.delete(e.data.id);p(e.data.out)}};pool.push(w)}return pool}
+function sendRefs(){const refs=REFS.map(r=>({rar:r.rar,kind:r.kind,nid:NID(r.name),pen:r.pen,learned:r.learned,mi:r.mi,m:r.m,rz:r.rz,rn:r.rn,ci:r.ci,cwt:r.cwt,cz:r.cz,cn2:r.cn2,ws:r.ws,std:r.std}));getPool().forEach(w=>w.postMessage({t:'refs',refs}))}
+const run=msg=>new Promise(res=>{const id=++jobId;pending.set(id,res);const w=getPool().reduce((a,b)=>b.busy<a.busy?b:a);w.busy++;w.postMessage({...msg,id},[msg.layer.data.buffer])});
+
+function layer(rx,ry,rw,rh,box){
+  const f=S/box,w=Math.max(S,Math.round(rw*f)),h=Math.max(S,Math.round(rh*f));
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(img,rx,ry,rw,rh,0,0,w,h);
+  return{w,h,data:x.getImageData(0,0,w,h).data,k:rw/w,ox:rx,oy:ry};
+}
+const cellPx=()=>calib.cellH*img.naturalHeight;
+function zonePx(){const W=img.naturalWidth,H=img.naturalHeight,z=calib.zone;if(!z)return[0,0,W,H];let x=Math.max(0,W/2+z[0]*H),y=Math.max(0,z[1]*H);return[x,y,Math.min(W-x,Math.max(z[2]*H,cellPx()*2.2)),Math.min(H-y,Math.max(z[3]*H,cellPx()*2.2))]}
+
+async function analyse(){
+  if(!img||!calib||mode==='busy')return;
+  setView();headerCheck();
+  await refsReady;if(!REFS.length)return;
+  mode='busy';pick.innerHTML='';bar.hidden=false;dets=[];unk=[];draw();
+  const [rx,ry,rw,rh]=zonePx(),cell=cellPx(),T=+thr.value,raw=[];
+  let done=0;const step=()=>{done++;say('Recherche des icônes… '+Math.round(done/SCALES.length*100)+' %');barI.style.width=(done/SCALES.length*100)+'%'};say('Recherche des icônes…');
+  const jobs=(FAST.sc||SCALES).map(sc=>cell*sc).filter(box=>box>=12).map(box=>layer(rx,ry,Math.min(rw,img.naturalWidth-rx),Math.min(rh,img.naturalHeight-ry),box));
+  const GC=FAST.grid&&calib===DEF?gridCenters():null;
+  await Promise.all(jobs.map(L=>{const meta={ox:L.ox,oy:L.oy,k:L.k};const box=S*L.k,pts=GC?GC.flatMap(([cx,cy])=>[(cx-box/2-L.ox)/L.k,(cy-box/2-L.oy)/L.k]):null;return run({layer:L,pts,po:FAST.po,ps:FAST.ps,thr:T,stride:FAST.st,rr:FAST.rr,slack:FAST.sl,minVar:FAST.mv,gap:3}).then(out=>{step();out.forEach(([x,y,ri,sc,g])=>raw.push({x:meta.ox+x*meta.k,y:meta.oy+y*meta.k,s:S*meta.k,ref:REFS[ri],sc,g,rk:sc-g*.6}))})}));
+  raw.sort((a,b)=>a.rk-b.rk);
+  for(const r of raw){if(!dets.some(d=>near(d,r)))dets.push({...r,name:r.ref.name})}
+  if(calib===DEF){dets.forEach(snap);dets.forEach(d=>{if(d.name==='Lottery Ticket'&&d.r)d.name='Lottery Ticket ('+LT[rarOf(d.r)][0]+')'});const kept=[];for(const d of dets){if(d.out)continue;if(!kept.some(k=>ovR(k,d)>.5))kept.push(d)}dets=kept}
+  if(calib===DEF)findUnknown();else unk=[];bar.hidden=true;mode='ready';draw();renderResults();afterAnalyse();saveThumbs();if(afterScan){const f=afterScan;afterScan=null;try{f()}catch(e){}}
+  say(dets.length?'Clique sur un objet pour corriger, ou sur une icône oubliée pour l\'ajouter.':'Aucun objet de collection repéré. Monte la tolérance, recalibre, ou clique sur une icône pour l\'identifier.',dets.length?'':'var(--maybe)');
+}
+// couleur de rareté d'une case (bande du bas) : gris, vert, violet ou doré
+function rarOf(r){const P=pixels(),W=P.w,v={U:0,E:0,L:0};let n=0;for(let y=Math.round(r.y+r.h-12);y<r.y+r.h-3;y+=2)for(let x=Math.round(r.x+6);x<r.x+r.w-6;x+=3){const p=(y*W+x)*4,R=P.d[p],G=P.d[p+1],B=P.d[p+2];n++;if(R-G>18&&B-G>22)v.E++;else if(R-B>45&&G-B>30)v.L++;else if(G-R>12&&G-B>12)v.U++}const k=Object.keys(v).reduce((a,b)=>v[b]>v[a]?b:a);return v[k]>n*.25?k:'C'}
+// objets présents mais non reconnus : case au fond coloré (vert, violet, doré) qu'aucun cadre ne couvre
+let unk=[];
+function cellStd(r){const P=pixels(),W=P.w;let s=0,q=0,n=0;for(let y=Math.round(r.y+r.h*.25);y<r.y+r.h*.75;y+=2)for(let x=Math.round(r.x+r.w*.25);x<r.x+r.w*.75;x+=2){const p=(y*W+x)*4,g=(P.d[p]+P.d[p+1]+P.d[p+2])/3;s+=g;q+=g*g;n++}const m=s/n;return Math.sqrt(Math.max(0,q/n-m*m))}
+function findUnknown(){unk=[];if(!img||calib!==DEF)return;const W=img.naturalWidth,H=img.naturalHeight,c=cellPx();
+  for(const left of [true,false]){const x0=W/2+(left?GRID.x1:GRID.x2)*H,y0=(left?GY1:GRID.y)*H,NR=Math.min(9,Math.floor((878/1080*H-y0)/c+.05));
+    const G=[],SD={};for(let row=0;row<NR;row++){G[row]=[];for(let col=0;col<6;col++){const r={x:x0+col*c,y:y0+row*c,w:c,h:c},cx=r.x+c/2,cy=r.y+c/2;
+      if(dets.some(d=>inR(d,cx,cy))){G[row][col]=null;continue}const k=rarOf(r);G[row][col]=k!=='C'?k:null;if(G[row][col])SD[row*6+col]=cellStd(r)>14}}
+    const id=[];for(let row=0;row<NR;row++){id[row]=[];for(let col=0;col<6;col++)id[row][col]=G[row][col]?row*6+col:-1}
+    const find=a=>{while(par[a]!==a)a=par[a]=par[par[a]];return a},par=[...Array(NR*6).keys()];
+    for(let row=0;row<NR;row++)for(let col=0;col<6;col++){if(!G[row][col])continue;
+      if(col<5&&G[row][col+1]===G[row][col]&&merged(true,x0+(col+1)*c,y0+row*c,c))par[find(row*6+col+1)]=find(row*6+col);
+      if(row<NR-1&&G[row+1][col]===G[row][col]&&merged(false,y0+(row+1)*c,x0+col*c,c))par[find((row+1)*6+col)]=find(row*6+col)}
+    const comp=new Map();for(let row=0;row<NR;row++)for(let col=0;col<6;col++){if(!G[row][col])continue;const k=find(row*6+col),b=comp.get(k)||{c0:col,c1:col,r0:row,r1:row,rar:G[row][col],sd:false};b.sd=b.sd||SD[row*6+col];b.c0=Math.min(b.c0,col);b.c1=Math.max(b.c1,col);b.r0=Math.min(b.r0,row);b.r1=Math.max(b.r1,row);comp.set(k,b)}
+    for(const b of comp.values()){if(!b.sd||b.c1-b.c0>1||b.r1-b.r0>1)continue;unk.push({r:{x:x0+b.c0*c,y:y0+b.r0*c,w:(b.c1-b.c0+1)*c,h:(b.r1-b.r0+1)*c},rar:b.rar})}}
+}
+function gridCenters(){const W=img.naturalWidth,H=img.naturalHeight,c=cellPx(),out=[];for(const left of [true,false]){const x0=W/2+(left?GRID.x1:GRID.x2)*H,y0=(left?GY1:GRID.y)*H;const NR=Math.min(9,Math.floor((878/1080*H-y0)/c+.05));for(let col=0;col<6;col++)for(let row=0;row<NR;row++)for(const [w,h] of [[1,1],[2,1],[1,2],[2,2]]){if(col+w>6||row+h>NR)continue;out.push([x0+(col+w/2)*c,y0+(row+h/2)*c])}}return out}
+// calage sur la grille du jeu (préréglage plein écran) : chaque objet occupe 1 ou 2 cases en largeur et en hauteur
+window.FAST={st:2,rr:1,sl:16,mv:90,sc:null,grid:1,po:2,ps:2};const FAST=window.FAST;
+const GRID={x1:-0.325,x2:0.1444,y:0.1787,split:0.12};let GY1=GRID.y;
+// coffre de véhicule : une barre d'onglets « TRUNK / CARGO » (vert-jaune) occupe le haut du panneau de gauche, la grille commence plus bas
+function headerCheck(){GY1=GRID.y;if(!img||calib!==DEF)return;const P=pixels(),W=P.w,H=P.h;let r=0,g=0,b=0,n=0;for(let y=Math.round(205/1080*H);y<250/1080*H;y+=3)for(let x=Math.round(W/2-345/1080*H);x<W/2-200/1080*H;x+=4){const p=(y*W+x)*4;r+=P.d[p];g+=P.d[p+1];b+=P.d[p+2];n++}r/=n;g/=n;b/=n;if(g>150&&g-b>90&&r>110)GY1=265/1080}
+let PIX=null;
+function pixels(){if(PIX&&PIX.img===img)return PIX;const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);PIX={img,w:c.width,h:c.height,d:x.getImageData(0,0,c.width,c.height).data};return PIX}
+function avg3(P,x,y){x=Math.round(x);y=Math.round(y);let r=0,g=0,b=0,n=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const xx=x+i,yy=y+j;if(xx<0||yy<0||xx>=P.w||yy>=P.h)continue;const p=(yy*P.w+xx)*4;r+=P.d[p];g+=P.d[p+1];b+=P.d[p+2];n++}return n?[r/n,g/n,b/n]:[0,0,0]}
+const dif=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2]);
+// deux cases d'un même objet : la couleur est continue près des bords ; deux objets distincts : il y a un interstice
+function merged(vert,o,a0,c){const P=pixels(),k=c*.12;let mm=1e9;for(const f of[.07,.93]){let m=0;const t=a0+f*c;const I1=vert?avg3(P,o-k,t):avg3(P,t,o-k),I2=vert?avg3(P,o+k,t):avg3(P,t,o+k),I=[(I1[0]+I2[0])/2,(I1[1]+I2[1])/2,(I1[2]+I2[2])/2];
+  // l'interstice entre deux objets ne fait que 2-3 px : on cherche la colonne (ou ligne) la plus différente autour de la jonction
+  for(let dd=-4;dd<=4;dd++){const B=vert?avg1(P,o+dd,t):avg1h(P,t,o+dd);m=Math.max(m,dif(B,I))}mm=Math.min(mm,m)}return mm<14}
+function avg1(P,x,y){x=Math.round(x);y=Math.round(y);let r=0,g=0,b=0,n=0;for(let j=-1;j<=1;j++){const yy=y+j;if(x<0||yy<0||x>=P.w||yy>=P.h)continue;const p=(yy*P.w+x)*4;r+=P.d[p];g+=P.d[p+1];b+=P.d[p+2];n++}return n?[r/n,g/n,b/n]:[0,0,0]}
+function avg1h(P,x,y){x=Math.round(x);y=Math.round(y);let r=0,g=0,b=0,n=0;for(let i=-1;i<=1;i++){const xx=x+i;if(xx<0||y<0||xx>=P.w||y>=P.h)continue;const p=(y*P.w+xx)*4;r+=P.d[p];g+=P.d[p+1];b+=P.d[p+2];n++}return n?[r/n,g/n,b/n]:[0,0,0]}
+function snap(d){
+  if(!img||calib!==DEF)return;const W=img.naturalWidth,H=img.naturalHeight,c=cellPx(),cx=d.x+d.s/2,cy=d.y+d.s/2;
+  const left=cx<W/2+GRID.split*H,x0=W/2+(left?GRID.x1:GRID.x2)*H,y0=(left?GY1:GRID.y)*H;
+  const col=Math.floor((cx-x0)/c),row=Math.floor((cy-y0)/c);
+  if(col<0||col>5||row<0||row>8){d.out=true;return}
+  let L=col,R=col+1,T=row,B=row+1;
+  const ov=c*.28,rE=d.x+d.s-(x0+(col+1)*c),lE=x0+col*c-d.x,bE=d.y+d.s-(y0+(row+1)*c),tE=y0+row*c-d.y;
+  if(col<5&&rE>ov&&rE>=lE&&merged(true,x0+(col+1)*c,y0+row*c,c))R=col+2;else if(col>0&&lE>ov&&merged(true,x0+col*c,y0+row*c,c))L=col-1;
+  if(row<8&&bE>ov&&bE>=tE&&merged(false,y0+(row+1)*c,x0+col*c,c))B=row+2;else if(row>0&&tE>ov&&merged(false,y0+row*c,x0+col*c,c))T=row-1;
+  d.r={x:x0+L*c,y:y0+T*c,w:(R-L)*c,h:(B-T)*c};
+}
+const RB=d=>d.r||{x:d.x,y:d.y,w:d.s,h:d.s};
+const inR=(d,x,y)=>{const r=RB(d);return x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h};
+function ovR(a,b){const A=RB(a),B=RB(b),ix=Math.max(0,Math.min(A.x+A.w,B.x+B.w)-Math.max(A.x,B.x)),iy=Math.max(0,Math.min(A.y+A.h,B.y+B.h)-Math.max(A.y,B.y));return ix*iy/Math.min(A.w*A.h,B.w*B.h)}
+const near=(a,b)=>Math.hypot(a.x+a.s/2-b.x-b.s/2,a.y+a.s/2-b.y-b.s/2)<Math.min(a.s,b.s)*.55&&overlap(a,b)>.25;
+function saveThumbs(){try{const P=document.createElement('canvas'),x=P.getContext('2d');let n=0;for(const d of dets){if(d.sc>9)continue;const q=RB(d),k=Math.min(112/q.w,112/q.h);P.width=Math.round(q.w*k);P.height=Math.round(q.h*k);x.drawImage(img,q.x,q.y,q.w,q.h,0,0,P.width,P.height);myThumbs[d.name]=P.toDataURL('image/webp',.78);n++}
+  const keys=Object.keys(myThumbs);if(keys.length>220)keys.slice(0,keys.length-220).forEach(k=>delete myThumbs[k]);if(n){store.set('rr_thumbs',myThumbs);renderSets()}}catch(e){}}
+function overlap(a,b){const ix=Math.max(0,Math.min(a.x+a.s,b.x+b.s)-Math.max(a.x,b.x)),iy=Math.max(0,Math.min(a.y+a.s,b.y+b.s)-Math.max(a.y,b.y)),i=ix*iy;return i/Math.min(a.s*a.s,b.s*b.s)}
+
+async function identifyAt(px,py,u){
+  await refsReady;if(mode==='busy')return;
+  mode='busy';say('Identification…');
+  const cell=cellPx(),agg=new Map();
+  await Promise.all(SCALES.map(async sc=>{const box=cell*sc,pad=box*1.1,rx=Math.max(0,px-pad),ry=Math.max(0,py-pad),rw=Math.min(img.naturalWidth-rx,pad*2),rh=Math.min(img.naturalHeight-ry,pad*2);
+    if(rw<box||rh<box)return;const L=layer(rx,ry,rw,rh,box);
+    const out=await run({layer:L,thr:99,stride:1,minVar:0,point:[(px-rx)/L.k,(py-ry)/L.k],pstep:u?1:2,prad:u?3:null});
+    out.best.forEach((s,ri)=>{if(!out.box[ri])return;const n=REFS[ri].name,c=agg.get(n);if(!c||s<c.sc)agg.set(n,{sc:s,x:L.ox+out.box[ri][0]*L.k,y:L.oy+out.box[ri][1]*L.k,s:S*L.k,ref:REFS[ri]})})}));
+  mode='ready';say('');
+  const RK={U:1,E:2,L:3},want=u?RK[u.rar]:0;const top=[...agg.entries()].filter(([n,c])=>!want||c.ref.rar<0||c.ref.rar===want).sort((a,b)=>a[1].sc-b[1].sc).slice(0,5);
+  showPick(null,top.map(([name,c])=>({name,...c})),px,py,u);
+}
+
+// apprentissage : on mémorise l'apparence réelle de la case dans le jeu
+function learn(name,box){
+  const c=document.createElement('canvas');c.width=S;c.height=S;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(img,box.x,box.y,box.s,box.s,0,0,S,S);
+  const d=x.getImageData(0,0,S,S).data,rgb=new Uint8Array(N*3);for(let i=0;i<N;i++){rgb[i*3]=d[i*4];rgb[i*3+1]=d[i*4+1];rgb[i*3+2]=d[i*4+2]}
+  let s='';rgb.forEach(v=>s+=String.fromCharCode(v));
+  learned.push({n:name,d:btoa(s)});if(learned.length>300)learned.shift();
+  if(!store.set('rr_learn',learned))say('Mémoire du navigateur pleine : apprentissage non sauvegardé.','var(--maybe)');
+  const r=buildRef(name,d,true);r.mine=true;REFS.push(r);LEARNED.add(name);sendRefs();learnInfo();
+}
+function showPick(det,cands,px,py,u){
+  const opts='<option value="">Choisir l\'objet…</option>'+(ALLN.length?ALLN:ALL.map(e=>e.name).sort()).map(n=>`<option>${esc(n)}</option>`).join('');
+  pick.innerHTML=`<div class="pickbox">${det?`<div><b>${esc(det.name)}</b> <span class="mute">(ressemblance ${Math.max(0,Math.round(100-det.sc*2))} %)</span></div>`:(u?'<b>Objet non reconnu : c\'est lequel ?</b> <span class="mute">Les plus ressemblants de la même rareté :</span>':'<b>C\'est lequel ?</b>')}
+  ${cands&&cands.length?'<div class="row">'+cands.map((c,i)=>{const t=thumbOf(c.name)||refIcon(c.name);return `<button type="button" class="cand" data-c="${i}">${t?`<img src="${t}" alt="">`:''}<span>${esc(c.name)}</span></button>`}).join('')+'</div>':''}
+  <div class="row"><select id="pickSel" aria-label="Choisir l'objet">${opts}</select><button type="button" class="pri" id="pickOk">${det?'Corriger':'Ajouter'}</button>${det?'<button type="button" id="pickDel">Ce n\'est pas un objet de collection</button>':''}<button type="button" id="pickX">Fermer</button></div>${u?'<p class="hint mute" style="margin:8px 0 0">Pas dans la liste ? C\'est peut-être un objet récent : utilise « Signaler un problème » sous la capture pour qu\'on l\'ajoute.</p>':''}</div>`;
+  const cell=cellPx(),fallback={x:px-cell*.45,y:py-cell*.45,s:cell*.9};
+  const choose=(name,box)=>{if(det){det.name=name;det.sc=0;learn(name,det)}else{const b=box||fallback;const nd={x:b.x,y:b.y,s:b.s,name,sc:0};if(u){nd.r=u.r;unk=unk.filter(z=>z!==u)}else snap(nd);dets.push(nd);learn(name,b)}sel=null;pick.innerHTML='';draw();renderResults()};
+  pick.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=cands[+b.dataset.c];choose(c.name,c)});
+  $('pickOk').onclick=()=>{const v=$('pickSel').value;if(v)choose(v,det?null:(cands&&cands[0])||null)};
+  $('pickX').onclick=()=>{pick.innerHTML='';sel=null;draw()};
+  if(det)$('pickDel').onclick=()=>{dets=dets.filter(d=>d!==det);pick.innerHTML='';sel=null;draw();renderResults()};
+}
+
+// dessin
+const COL={keep:'#2f7bff',maybe:'#ff9a1f',use:'#ffffff',sell:'#ff2bd6'};
+function draw(){
+  if(!img)return;ctx.setTransform(1,0,0,1,-VIEW[0],-VIEW[1]);ctx.clearRect(VIEW[0],VIEW[1],VIEW[2],VIEW[3]);ctx.drawImage(img,0,0);
+  const lw=Math.max(2,img.naturalWidth/640);
+  if((dets.length||unk.length)&&mode==='ready'){
+    // surbrillance : le reste est assombri, chaque objet reconnu garde sa luminosité avec une teinte de sa catégorie
+    ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(VIEW[0],VIEW[1],VIEW[2],VIEW[3]);
+    for(const d of dets){const v=vName(d.name),c=COL[v.cls],q=RB(d),p=d.r?-lw*.8:d.s*.04,x=q.x-p,y=q.y-p,w=q.w+2*p,h=q.h+2*p;
+      ctx.drawImage(img,x,y,w,h,x,y,w,h);
+      ctx.globalAlpha=v.cls==='use'?.12:.24;ctx.fillStyle=c;ctx.fillRect(x,y,w,h);ctx.globalAlpha=1;
+      ctx.lineWidth=d===sel||d===hov?lw*2.6:lw*1.8;ctx.strokeStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,lw*3);ctx.stroke()
+      if(d.big){const g=lw*2.2;ctx.save();ctx.shadowColor='rgba(255,200,40,.95)';ctx.shadowBlur=lw*8;ctx.lineWidth=lw*1.6;ctx.strokeStyle='#ffd23f';ctx.beginPath();ctx.roundRect(x-g,y-g,w+2*g,h+2*g,lw*4);ctx.stroke();ctx.restore()}}
+    for(const u of unk){const q=u.r,x=q.x+lw,y=q.y+lw,w=q.w-2*lw,h=q.h-2*lw;ctx.drawImage(img,x,y,w,h,x,y,w,h);ctx.save();ctx.setLineDash([lw*3,lw*2]);ctx.lineWidth=u===sel?lw*2.6:lw*1.8;ctx.strokeStyle='#5ff2ff';ctx.beginPath();ctx.roundRect(x,y,w,h,lw*3);ctx.stroke();ctx.setLineDash([]);const R=Math.min(w,h)*.2;ctx.fillStyle='rgba(8,30,40,.85)';ctx.beginPath();ctx.arc(x+w-R*1.1,y+R*1.1,R,0,7);ctx.fill();ctx.fillStyle='#5ff2ff';ctx.font=`bold ${R*1.5}px system-ui,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',x+w-R*1.1,y+R*1.15);ctx.restore()}
+  }else if(calib&&calib.zone&&mode!=='calCell'){const [x,y,w,h]=zonePx();ctx.setLineDash([lw*4,lw*3]);ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=lw;ctx.strokeRect(x,y,w,h);ctx.setLineDash([])}
+  if(drag&&drag.moved){ctx.setLineDash([lw*3,lw*2]);ctx.strokeStyle='#fff';ctx.lineWidth=lw*1.5;const r=rect(drag);ctx.strokeRect(r.x,r.y,r.w,r.h);ctx.setLineDash([])}
+}
+const rect=d=>({x:Math.min(d.x0,d.x1),y:Math.min(d.y0,d.y1),w:Math.abs(d.x1-d.x0),h:Math.abs(d.y1-d.y0)});
+let VIEW=[0,0,0,0];
+function setView(){if(!img)return;const full=[0,0,img.naturalWidth,img.naturalHeight];VIEW=calib&&calib.zone&&(mode==='ready'||mode==='busy'||mode==='idle')?zonePx().map(Math.round):full;cv.width=VIEW[2];cv.height=VIEW[3]}
+const pt=e=>{const b=cv.getBoundingClientRect();return[VIEW[0]+(e.clientX-b.left)*cv.width/b.width,VIEW[1]+(e.clientY-b.top)*cv.height/b.height]};
+const tip=$('tip');
+cv.addEventListener('pointerleave',()=>{tip.hidden=true;if(hov){hov=null;draw()}});
+cv.addEventListener('mousemove',e=>{if(!img||mode!=='ready'||drag)return;const[x,y]=pt(e);const h=dets.filter(t=>inR(t,x,y)).sort((a,b)=>RB(a).w*RB(a).h-RB(b).w*RB(b).h)[0]||null;
+  if(h!==hov){hov=h;draw()}
+  if(!h){tip.hidden=true;return}
+  const v=vName(h.name);tip.innerHTML='';const b=document.createElement('b');b.textContent=h.name;const sp=document.createElement('span');sp.textContent=v.label+' · '+v.why;tip.append(b,sp);tip.style.borderColor=COL[v.cls];
+  const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;tip.hidden=false;tip.style.left=Math.min(px+14,r.width-tip.offsetWidth-4)+'px';tip.style.top=(py+18+tip.offsetHeight>r.height?py-tip.offsetHeight-10:py+18)+'px'});
+cv.addEventListener('pointerdown',e=>{if(!img||mode==='busy')return;const[x,y]=pt(e);drag={x0:x,y0:y,x1:x,y1:y,moved:false};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=pt(e);drag.x1=x;drag.y1=y;if(Math.hypot(x-drag.x0,y-drag.y0)>8)drag.moved=true;if(drag.moved&&(mode==='calCell'||mode==='calZone'))draw()});
+cv.addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=null;const r=rect(d);
+  if(mode==='calCell'){if(!d.moved||r.w<10)return draw();calib={cellH:Math.max(r.w,r.h)/img.naturalHeight,zone:null};mode='calZone';guide.textContent='2/2 · Trace la zone de ton inventaire (ou coffre). Ça accélère et évite les erreurs.';guide.insertAdjacentHTML('beforeend',' <button type="button" id="allImg" style="margin-left:8px;min-height:36px">Toute l\'image</button>');$('allImg').onclick=()=>finishCal(null);draw();return}
+  if(mode==='calZone'){if(!d.moved||r.w<20)return draw();const W=img.naturalWidth,H=img.naturalHeight;finishCal([(r.x-W/2)/H,r.y/H,r.w/H,r.h/H]);return}
+  if(mode!=='ready')return;
+  const [x,y]=[d.x0,d.y0],hit=dets.filter(t=>inR(t,x,y)).sort((a,b)=>RB(a).w*RB(a).h-RB(b).w*RB(b).h)[0];
+  const u=!hit&&unk.find(u=>x>=u.r.x&&x<=u.r.x+u.r.w&&y>=u.r.y&&y<=u.r.y+u.r.h);
+  if(hit){sel=hit;draw();showPick(hit,null,x,y)}else if(u){sel=u;draw();identifyAt(u.r.x+u.r.w/2,u.r.y+u.r.h/2,u)}else{sel=null;draw();identifyAt(x,y)}
+});
+function finishCal(zone){calib.zone=zone;custom=calib;store.set('rr_calib5',custom);guide.textContent='';mode='ready';analyse()}
+function startCal(){mode='calCell';setView();dets=[];pick.innerHTML='';results.innerHTML='';guide.textContent='1/2 · Trace un carré autour d\'UNE case de ton inventaire (glisser avec la souris).';say('');draw()}
+
+// calage automatique : si la grille par défaut ne colle pas (écran 16:10, échelle d'interface, fenêtre), on cherche l'échelle qui fait tomber les lignes de la grille du jeu au bon endroit
+let AGINFO=null;
+function autoGrid(im){try{const W=im.naturalWidth,H=im.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const D=x.getImageData(0,0,W,H).data;
+  const g=(X,Y)=>{const p=(Y*W+X)*4;return(D[p]+D[p+1]+D[p+2])/3};
+  const p=new Float32Array(W);let n=0;for(let Y=Math.round(H*.25);Y<H*.8;Y+=2){n++;for(let X=3;X<W-3;X++)p[X]+=Math.abs(g(X,Y)-(g(X-3,Y)+g(X+3,Y))/2)}let pm=0;for(let X=0;X<W;X++){p[X]/=n;pm+=p[X]}pm/=W;
+  const mx=(a,v)=>{const i=Math.round(v);return i>=2&&i<a.length-2?Math.max(a[i-1],a[i],a[i+1]):-1};
+  const sx=(s,dx)=>{const cc=DEF.cellH*H*s;let t=0;for(const k0 of [GRID.x1,GRID.x2]){const x0=W/2+k0*H*s+dx;for(let k=0;k<7;k++){const v=mx(p,x0+k*cc);if(v<0)return 0;t+=v}}return t/14/(pm+1e-6)};
+  let bs=1,bv=0;for(let s=.7;s<=1.3001;s+=.005){const v=sx(s,0);if(v>bv){bv=v;bs=s}}const d0=sx(1,0);if(bv<d0*1.2)return null;
+  let bdx=0,bvx=bv,bs2=bs;for(let s2=bs-.02;s2<=bs+.0201;s2+=.0025)for(let dx=-Math.round(W*.03);dx<=W*.03;dx++){const v=sx(s2,dx);if(v>bvx){bvx=v;bdx=dx;bs2=s2}}if(bvx<bv*1.1){bdx=0}else bs=bs2;
+  const bdy=0;
+  return{s:bs,dx:bdx,dy:bdy}}catch(e){return null}}
+function load(blob){goScanner();
+  if(!blob||!blob.type.startsWith('image/')){say('Ce fichier n\'est pas une image.','var(--maybe)');return}
+  if(mode==='busy')return;
+  const im=new Image();const onImg=I=>{if(!custom&&isFull(I)&&!I.__norm){const ag=autoGrid(I);if(ag){const c=document.createElement('canvas');c.width=I.naturalWidth;c.height=I.naturalHeight;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);const W=c.width,H=c.height;x.drawImage(I,W/2+ag.dx-W*ag.s/2,H/2+ag.dy-H*ag.s/2,W*ag.s,H*ag.s,0,0,W,H);AGINFO=ag;c.toBlob(b=>{const n=new Image();n.__norm=true;n.onload=()=>onImg(n);n.src=URL.createObjectURL(b)});return}AGINFO=null}proceed(I)};im.onload=()=>onImg(im);
+  const proceed=im=>{img=im;VIEW=[0,0,im.naturalWidth,im.naturalHeight];cv.width=im.naturalWidth;cv.height=im.naturalHeight;drop.style.display='none';stage.classList.add('on');dets=[];sel=null;pick.innerHTML='';
+    calib=custom||(isFull(im)?DEF:null);if(!calib){startCal();guide.textContent='Capture recadrée : '+guide.textContent}else{guide.textContent=AGINFO?'Grille du jeu ajustée automatiquement (échelle '+Math.round(AGINFO.s*100)+' %).':'';mode='ready';analyse()}};
+  im.onerror=()=>say('Image illisible.','var(--maybe)');im.src=URL.createObjectURL(blob);
+}
+function renderResults(){
+  if(!dets.length){results.innerHTML='';return}
+  const agg=new Map();dets.forEach(d=>agg.set(d.name,(agg.get(d.name)||0)+1));
+  let tot=0;const rows=[...agg].map(([n,c])=>{const v=vName(n);if(v.cls==='sell'&&v.price)tot+=v.price*c;return{v,html:row(n+(c>1?' ×'+c:''),v,v.cls==='sell'&&v.price&&c>1?'Total : '+money(v.price*c):'')}});
+  const order={keep:0,maybe:1,use:2,sell:3};rows.sort((a,b)=>order[a.v.cls]-order[b.v.cls]||(b.v.best||0)-(a.v.best||0));
+  const c=k=>rows.filter(r=>r.v.cls===k).length;
+  results.innerHTML=`<div class="wrap"><h2 class="h2">Verdict</h2><div class="stats"><div class="st st-keep"><b>${c('keep')}</b><span>à garder</span></div><div class="st st-maybe"><b>${c('maybe')}</b><span>plus tard</span></div><div class="st st-use"><b>${c('use')}</b><span>utiles</span></div><div class="st st-sell"><b>${c('sell')}</b><span>à vendre${tot?'<em>≈ '+money(tot)+'</em>':''}</span></div></div><div class="verdicts">${rows.map(r=>r.html).join('')}</div></div>`;
+}
+
+drop.addEventListener('click',()=>file.click());
+drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click()}});
+file.addEventListener('change',()=>{if(file.files[0])load(file.files[0]);file.value=''});
+['dragenter','dragover'].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+document.addEventListener('drop',e=>{const f=e.dataTransfer?.files[0];if(f)load(f)});
+document.addEventListener('paste',e=>{const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith('image/'));if(it){e.preventDefault();load(it.getAsFile())}});
+$('recal').onclick=()=>{if(img)startCal();else say('Colle d\'abord une capture.')};
+$('reset').onclick=()=>{custom=null;try{localStorage.removeItem('rr_calib5')}catch(e){}if(img){calib=isFull(img)?DEF:null;if(calib){guide.textContent='';mode='ready';analyse()}else startCal()}say('Préréglage rétabli.')};
+$('forget').onclick=()=>{learned=[];store.set('rr_learn',learned);REFS=REFS.filter(r=>!r.mine);sendRefs();learnInfo();say('Corrections oubliées.')};
+function learnInfo(){$('learnInfo').textContent=learned.length?learned.length+' correction(s) enregistrée(s) dans ce navigateur.':'Aucune correction enregistrée pour l\'instant.'}learnInfo();$('other').onclick=()=>file.click();
+thr.addEventListener('input',()=>{$('thrV').textContent=thr.value});
+thr.addEventListener('change',()=>{store.set('rr_thr4',+thr.value);analyse()});
+
+
+
+// ================= alertes : objet de valeur, sons, notifications =================
+const AL=Object.assign({thr:50000,snd:'chime',vol:.6,done:false,notif:true},store.get('rr_alert',{}));
+const saveAL=()=>store.set('rr_alert',AL);
+function valOf(n){if(n.startsWith('Lottery Ticket (')){const k=Object.keys(LT).find(k=>n.includes('('+LT[k][0]+')'));return k&&LT[k][1]||0}const m=BYNAME.get(n);return m&&m.p||0}
+let AC=null;const actx=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}};
+document.addEventListener('pointerdown',()=>actx(),{once:true});
+function tone(a,f,t0,d,type,g){const o=a.createOscillator(),v=a.createGain();o.type=type||'sine';o.frequency.value=f;v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g*AL.vol,t0+.012);v.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(v).connect(a.destination);o.start(t0);o.stop(t0+d+.05)}
+function play(kind){const a=actx();if(!a||!kind||AL.vol<=0)return;const t=a.currentTime+.02;
+  if(kind==='chime'){[1318.5,1568,2093].forEach((f,i)=>{tone(a,f,t+i*.13,1.2,'sine',.35);tone(a,f*2,t+i*.13,.5,'sine',.06)})}
+  else if(kind==='coins'){for(let i=0;i<6;i++){const f=2400+Math.random()*1400;tone(a,f,t+i*.07,.18,'triangle',.22);tone(a,f*1.5,t+i*.07+.02,.12,'sine',.08)}}
+  else if(kind==='fanfare'){[[523.3,0],[659.3,.12],[784,.24],[1046.5,.38]].forEach(([f,dt],i)=>{tone(a,f,t+dt,i===3?.9:.2,'sawtooth',.09);tone(a,f,t+dt,i===3?.9:.2,'sine',.2)})}
+  else if(kind==='soft'){tone(a,880,t,.5,'sine',.25);tone(a,1320,t+.1,.6,'sine',.15)}
+  else if(kind==='done'){tone(a,660,t,.18,'sine',.18);tone(a,990,t+.09,.25,'sine',.14)}}
+function bigOnes(){if(!AL.thr)return[];const m=new Map();dets.forEach(d=>{const v=valOf(d.name);d.big=v>=AL.thr;if(d.big)m.set(d.name,{v,c:(m.get(d.name)?.c||0)+1})});return[...m].sort((a,b)=>b[1].v-a[1].v)}
+function afterAnalyse(){const big=bigOnes();if(unk.length){const w=results.querySelector('.wrap')||results;const el=document.createElement('div');el.className='unkal';el.innerHTML=`<span style="font-size:24px">❓</span><div><b>${unk.length} objet${unk.length>1?'s':''} non reconnu${unk.length>1?'s':''}</b><br><span class="mute">Clique sur les cadres en pointillés « ? » : l'appli propose les objets les plus ressemblants et retient ton choix.</span></div>`;w.insertBefore(el,w.children[1]||null)}if(big.length){play(AL.snd);const el=document.createElement('div');el.className='bigal';el.innerHTML=`<span class="ic">💰</span><div><b>${big.length>1?big.length+' objets de valeur repérés':'Objet de valeur repéré'}</b><span>${big.slice(0,6).map(([n,o])=>esc(n)+(o.c>1?' ×'+o.c:'')+' · '+money(o.v)).join(' &nbsp;·&nbsp; ')}${big.length>6?' &nbsp;· et '+(big.length-6)+' autres':''}</span></div>`;const w=results.querySelector('.wrap');if(w)w.insertBefore(el,w.children[1]||null)}else if(AL.done&&dets.length)play('done');draw();return big}
+function bigText(){const big=dets.filter(d=>d.big);if(!big.length)return'';const top=big.reduce((a,b)=>valOf(b.name)>valOf(a.name)?b:a);return '💰 '+top.name+' ('+money(valOf(top.name))+')'+(big.length>1?' +'+(big.length-1):'')+' · '}
+{const t=$('aThr'),sn=$('aSnd'),vo=$('aVol'),dn=$('aDone'),nt=$('aNotif');t.value=String(AL.thr);if(t.value==='')t.value='50000';sn.value=AL.snd;vo.value=AL.vol;dn.checked=AL.done;nt.checked=AL.notif;
+ t.onchange=()=>{AL.thr=+t.value;saveAL();if(dets.length){renderResults();afterAnalyse()}};sn.onchange=()=>{AL.snd=sn.value;saveAL();play(AL.snd)};vo.oninput=()=>{AL.vol=+vo.value;saveAL()};vo.onchange=()=>play(AL.snd||'soft');
+ dn.onchange=()=>{AL.done=dn.checked;saveAL()};nt.onchange=()=>{AL.notif=nt.checked;saveAL()};$('aTest').onclick=()=>play(AL.snd||'soft')}
+
+
+// ================= guide de démarrage =================
+{const P=[
+ ['Bienvenue dans le Codex du butin','L\'appli regarde ton coffre ou ton inventaire et te dit, objet par objet, quoi <b>garder</b> pour la table de collection et quoi <b>vendre</b>.<ul><li>Elle lit seulement l\'image de ton écran : elle ne touche jamais au jeu.</li><li>Tout se passe sur ton PC, sans compte ni connexion.</li></ul>'],
+ ['1 · Ouvre un coffre en jeu','Ouvre un coffre de véhicule, une caisse ou ton inventaire, <b>en plein écran</b>. L\'appli trouve toute seule la grille, quelle que soit ta résolution.'],
+ ['2 · Capture','<ul><li>Appuie sur <b>Ctrl + Maj + S</b> en jeu : l\'appli capture Rob Run et affiche le tri (raccourci modifiable dans Réglages).</li><li>Ou fais une capture d\'écran (Impr. écran), puis <b>Ctrl + V</b> dans l\'onglet Scanner.</li></ul>'],
+ ['3 · Lis les couleurs','<ul><li><span class="sw" style="background:#2f7bff"></span><b>Bleu</b> : à garder pour une collection</li><li><span class="sw" style="background:#ff9a1f"></span><b>Orange</b> : pour un palier pas encore débloqué</li><li><span class="sw" style="background:#fff"></span><b>Blanc</b> : utile (arme, soin, outil, clé…)</li><li><span class="sw" style="background:#ff2bd6"></span><b>Rose</b> : à vendre, avec le prix</li><li><span class="sw" style="background:#ffd23f"></span><b>Halo doré</b> : objet de grande valeur</li><li><span class="sw" style="border:2px dashed #5ff2ff"></span><b>« ? »</b> : objet pas reconnu, clique dessus pour l\'identifier</li></ul>']];
+ const o=$('onb');let i=0;const show=()=>{$('onbT').textContent=P[i][0];$('onbB').innerHTML=P[i][1];$('onbD').innerHTML=P.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');$('onbNext').textContent=i===P.length-1?'C\'est parti !':'Suivant';$('onbSkip').style.visibility=i===P.length-1?'hidden':'visible'};
+ const close=()=>{o.hidden=true;store.set('rr_onb',1)};window.openGuide=()=>{i=0;show();o.hidden=false;$('onbNext').focus()};
+ $('onbNext').onclick=()=>{if(i<P.length-1){i++;show()}else close()};$('onbSkip').onclick=close;o.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ $('guideAgain').onclick=()=>openGuide();if(!store.get('rr_onb',0))setTimeout(openGuide,400)}
+
+// ================= signaler un problème =================
+// WEBHOOK : lien d'un webhook Discord du clan (salon #bugs). Vide = la capture est enregistrée sur le PC.
+const WEBHOOK='';
+{const rep=$('rep');
+ $('report').onclick=()=>{if(!img)return;$('repInfo').textContent=WEBHOOK?'La capture et ce que l\'appli a reconnu seront envoyés dans le salon #bugs du Discord Monarch.':(window.__dsk&&window.__dsk.fs?'La capture et ce que l\'appli a reconnu seront rangés dans Téléchargements › robrun-captures.':'La capture et ce que l\'appli a reconnu seront téléchargés : poste-les ensuite sur le Discord du clan.');rep.hidden=false;$('repTxt').focus()};
+ $('repX').onclick=()=>rep.hidden=true;rep.addEventListener('keydown',e=>{if(e.key==='Escape')rep.hidden=true});
+ $('repGo').onclick=async()=>{const note=$('repTxt').value.trim(),info={version:APP_VERSION,note,size:img.naturalWidth+'×'+img.naturalHeight,grille:AGINFO,objets:dets.map(d=>({n:d.name,sc:+(+d.sc).toFixed(1),r:d.r?[Math.round(d.r.x),Math.round(d.r.y),Math.round(d.r.w),Math.round(d.r.h)]:null})),inconnus:unk.map(u=>[Math.round(u.r.x),Math.round(u.r.y),u.rar])};
+  const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);const png=await new Promise(r=>c.toBlob(r,'image/png'));
+  const n=new Date(),p=v=>String(v).padStart(2,'0'),stamp=`${n.getFullYear()}${p(n.getMonth()+1)}${p(n.getDate())}-${p(n.getHours())}${p(n.getMinutes())}${p(n.getSeconds())}`;
+  $('repGo').disabled=true;
+  try{
+   if(WEBHOOK){const fd=new FormData();fd.append('payload_json',JSON.stringify({content:`**Signalement** · v${APP_VERSION} · ${dets.length} objets, ${unk.length} non reconnus${note?'\n> '+note.replace(/\n/g,'\n> '):''}`.slice(0,1900)}));fd.append('files[0]',png,`capture-${stamp}.png`);fd.append('files[1]',new Blob([JSON.stringify(info,null,1)],{type:'application/json'}),`detections-${stamp}.json`);const r=await fetch(WEBHOOK,{method:'POST',body:fd});if(!r.ok)throw new Error('Discord a répondu '+r.status);say('Merci ! Le signalement est envoyé au clan.')}
+   else if(window.__dsk&&window.__dsk.fs){const D=window.__dsk,dir='~/Downloads/robrun-captures';await D.fs.mkdir(dir,{recursive:true});await D.fs.writeFile(dir+`/capture-${stamp}.png`,new Uint8Array(await png.arrayBuffer()));await D.fs.writeFile(dir+`/capture-${stamp}.json`,new TextEncoder().encode(JSON.stringify(info,null,1)));say('Signalement enregistré dans Téléchargements › robrun-captures (capture-'+stamp+'). Merci !')}
+   else{const dl=(b,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};dl(png,`capture-${stamp}.png`);dl(new Blob([JSON.stringify(info,null,1)],{type:'application/json'}),`capture-${stamp}.json`);say('Capture téléchargée : poste-la sur le Discord du clan avec ton message. Merci !')}
+   rep.hidden=true;$('repTxt').value=''}catch(e){say('Envoi impossible : '+e.message,'var(--maybe)')}finally{$('repGo').disabled=false}}}
+
+// ================= onglet Objets : tout le jeu, filtrable =================
+const RARN={C:'Commun',U:'Peu commun',E:'Épique',L:'Légendaire',Ex:'Exotique','*':'Toutes couleurs'},RARCOL={C:'#b9bcc4',U:'#5fd068',E:'#b77bff',L:'#ffcf3a',Ex:'#ff5a5a','*':'#e8e8e8'},RORD={C:0,U:1,E:2,L:3,Ex:4,'*':1};
+let oRar='';
+function iconURL(i){if(ICONURL[i])return ICONURL[i];const d=ICON24[i];if(!d)return '';const c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),im=x.createImageData(S,S);im.data.set(b64(d));x.putImageData(im,0,0);return ICONURL[i]=c.toDataURL()}
+function objVerdict(m){const e=IDX.get(norm(m.n));if(e)return verdict(e);return catV(m)}
+function renderItems(){
+  const L=$('oList');if(!L||!META.length)return;
+  const cats=[...new Set(META.map(m=>m.t||'Autre'))].sort((a,b)=>a.localeCompare(b)),cs=$('oCat');
+  if(cs.options.length<2)cs.innerHTML='<option value="">Toutes les catégories</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');
+  const rr=$('oRar');if(!rr.childElementCount){rr.innerHTML=[['','Toutes raretés'],...['C','U','E','L','Ex'].map(r=>[r,RARN[r]])].map(([k,l])=>`<button type="button" data-r="${k}" aria-pressed="${k===oRar}">${l}</button>`).join('');rr.onclick=e=>{const b=e.target.closest('button');if(!b)return;oRar=b.dataset.r;rr.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderItems()}}
+  const q=norm($('oq').value||''),cat=cs.value,ver=$('oVer').value,so=$('oSort').value;
+  let rows=META.map((m,i)=>({m,i,v:objVerdict(m)})).filter(o=>(!q||norm(o.m.n).includes(q))&&(!cat||(o.m.t||'Autre')===cat)&&(!oRar||o.m.r===oRar)&&(!ver||o.v.cls===ver||(ver==='keep'&&o.v.cls==='maybe')));
+  const P=o=>o.m.p||0,R=o=>RORD[o.m.r]??0;
+  rows.sort(so==='pa'?(a,b)=>P(a)-P(b):so==='rd'?(a,b)=>R(b)-R(a)||P(b)-P(a):so==='ra'?(a,b)=>R(a)-R(b)||P(a)-P(b):so==='n'?(a,b)=>a.m.n.localeCompare(b.m.n):(a,b)=>P(b)-P(a));
+  const VL={keep:'COLLECTION',maybe:'PLUS TARD',use:'UTILE',sell:'VENDRE'};
+  $('oStat').textContent=rows.length+' objet'+(rows.length>1?'s':'')+' sur '+META.length+(rows.length?' · valeur cumulée '+money(rows.reduce((t,o)=>t+P(o),0)):'');
+  L.innerHTML=rows.map(({m,i,v})=>{const t=thumbOf(m.n),u=t||iconURL(i),lv=/^Level/.test(m.t||'')?' · '+m.t:'',ful=/_full$/.test(m.id)?' (plein)':/_cumulative$/.test(m.id)?' (en cours)':'';
+    return `<div class="orow" style="--rc:${RARCOL[m.r]||'#888'}" title="${esc(v.why||'')}">${u?`<img class="th${t?'':' px'}" src="${u}" alt="" loading="lazy">`:'<span class="th none">?</span>'}<span class="nm"><b>${esc(m.n)}${ful}</b><small><span class="rb">${RARN[m.r]||m.r}</span> ${esc((m.t||'')+(lv&&!m.t?lv:''))}</small></span><span class="rt"><b>${m.p?money(m.p):'—'}</b><span class="vp ${v.cls}">${VL[v.cls]||v.label}</span></span></div>`}).join('')||'<p class="mute">Aucun objet ne correspond.</p>';
+}
+['oq','oCat','oVer','oSort'].forEach(id=>{const el=$(id);el.addEventListener(id==='oq'?'input':'change',renderItems)});
+
+// ================= onglets (chaque section a son lien #scanner, #collections…) =================
+const VIEWS=['scanner','collections','objets','recherche','reglages'];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'scanner';
+  document.querySelectorAll('.view').forEach(el=>el.hidden=el.dataset.view!==v);
+  document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='recherche')setTimeout(()=>q.focus(),50);if(v==='objets')renderItems()}
+window.addEventListener('hashchange',route);route();
+function goScanner(){if(location.hash&&location.hash!=='#scanner'){location.hash='scanner'}}
+// ================= version & mises à jour =================
+const APP_VERSION='1.16.1';
+$('verNow').textContent=APP_VERSION;
+fetch(new URL('version.json',location.href)).then(r=>r.json()).then(j=>{if(j.v===APP_VERSION)$('verNotes').innerHTML=(j.notes||[]).map(n=>`<li>${esc(n)}</li>`).join('')}).catch(()=>{});
+let updShown=false;
+async function checkUpdate(manual){
+  try{const r=await fetch(new URL('version.json',location.href).href+'?t='+Date.now(),{cache:'no-store'});const j=await r.json();
+    if(j.v&&j.v!==APP_VERSION){$('verState').textContent='version '+j.v+' disponible';$('updTxt').textContent='Version '+j.v+' : '+((j.notes||[])[0]||'améliorations')+'.';if(!updShown||manual){$('updToast').hidden=false;updShown=true}}
+    else if(manual){$('verState').textContent='à jour ✓'}}
+  catch(e){if(manual)$('verState').textContent='vérification impossible pour le moment'}
+}
+$('reloadApp').onclick=()=>location.reload();
+$('updGo').onclick=()=>location.reload();
+$('updX').onclick=()=>{$('updToast').hidden=true};
+$('checkUpd').onclick=()=>checkUpdate(true);
+setInterval(()=>checkUpdate(false),5*60*1000);
+window.addEventListener('focus',()=>checkUpdate(false));
+// ================= application de bureau : capture par raccourci =================
+let KEY=store.get('rr_key2','CmdOrCtrl+Shift+S');const dbar=$('dbar');
+const prettyKey=k=>k.replace('CmdOrCtrl','Ctrl').replace(/Shift/g,'Maj').split('+').join(' + ');
+function summary(){const c={keep:0,maybe:0,use:0,sell:0};let tot=0;dets.forEach(d=>{const v=vName(d.name);c[v.cls]++;if(v.cls==='sell'&&v.price)tot+=v.price});
+  return c.keep+' à garder'+(c.maybe?', '+c.maybe+' plus tard':'')+', '+c.use+' utiles, '+c.sell+' à vendre'+(tot?' (≈ '+money(tot)+')':'')+'.'}
+function appIcon(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#15171c';x.beginPath();x.roundRect(0,0,256,256,48);x.fill();
+  x.fillStyle='#8a6a3a';x.fillRect(44,92,168,120);x.fillStyle='#a8824a';x.fillRect(44,92,168,30);x.fillStyle='#ffd400';x.fillRect(114,92,28,120);
+  x.strokeStyle='#ffd400';x.lineWidth=14;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(128,28);x.lineTo(128,74);x.moveTo(106,54);x.lineTo(128,76);x.lineTo(150,54);x.stroke();return c.toDataURL('image/png')}
+(async()=>{
+  const desktop=window.claude&&window.claude.use?await window.claude.use('desktop'):null;window.__dsk=desktop;
+  if(!desktop)return;
+  if(!desktop.fs){
+    let st='unavailable';try{st=await desktop.install.state()}catch(e){}
+    if(st!=='available'&&st!=='installed')return;
+    dbar.hidden=false;
+    dbar.innerHTML=`<p><b>Encore plus simple :</b> installe l'app, puis appuie sur <kbd id="kKey">${prettyKey(KEY)}</kbd> en jeu, inventaire ouvert. Elle capture l'écran et trie toute seule.</p><button type="button" class="pri" id="dInst"></button>`;
+    const b=$('dInst');b.textContent=st==='installed'&&desktop.install.open?'Ouvrir l\'app':'Installer l\'app';
+    b.onclick=async()=>{try{const r=st==='installed'&&desktop.install.open?await desktop.install.open():await desktop.install.request();if(r==='installed'){st='installed';b.textContent=desktop.install.open?'Ouvrir l\'app':'Installée'}}catch(e){say('Installation impossible : '+e.message,'var(--maybe)')}};
+    return;
+  }
+  fetch(new URL('icon256.png',location.href)).then(r=>r.blob()).then(b=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)})).then(u=>desktop.app.dock.setIcon(u)).catch(()=>desktop.app.dock.setIcon(appIcon()).catch(()=>{}));
+  const plat=await desktop.os.platform().catch(()=>'');
+  dbar.hidden=false;
+  dbar.innerHTML=`<p>Ouvre ton inventaire ou un coffre en jeu, puis clique sur <b>Capturer le jeu</b> ou appuie sur <kbd id="kKey">${prettyKey(KEY)}</kbd>. <span class="mute" id="dState"></span></p>
+    <div class="row" style="display:flex;flex-wrap:wrap;gap:8px;width:100%"><select id="dSrc" aria-label="Fenêtre à capturer" style="flex:1 1 220px"><option value="">Écran entier</option></select><button type="button" id="dRef" title="Actualiser la liste des fenêtres" aria-label="Actualiser la liste des fenêtres">↻</button><button type="button" class="gold" id="dGo">Capturer le jeu</button></div>`;
+  const askAccess=async()=>{const el=$('dState');let st='prompt';try{st=await desktop.permissions.state('full-access')}catch(_){}
+    el.textContent='';const t=document.createElement('span');t.textContent=st==='denied'?'L\'accès complet a été refusé : sans lui, l\'appli ne peut pas capturer Rob Run. ':'L\'appli a besoin de l\'accès complet pour capturer la fenêtre de Rob Run (elle ne touche jamais au jeu). ';const b=document.createElement('button');b.type='button';b.className='gold';b.style.marginLeft='6px';b.textContent=st==='denied'?'Ouvrir les autorisations':'Autoriser';
+    b.onclick=async()=>{try{if(st==='denied')await desktop.permissions.manage();else await desktop.permissions.request(['full-access','shortcuts','notifications'])}catch(_){}const n=await desktop.permissions.state('full-access').catch(()=>'');if(n==='granted'){el.textContent='Accès autorisé, Rob Run sera détecté tout seul.';listWindows().then(watch)}else askAccess()};el.append(t,b)};
+  const dState=$('dState'),dSrc=$('dSrc'),kSel=$('kSel'),kRec=$('kRec'),kState=$('kState');let keyOn=false,userPicked=false;
+  let busyCap=false,tmp='',psPath='',lastPng='';
+  const PS=`param([string]$Mode='list',[int]$ProcId=0,[string]$Out='')
+$ErrorActionPreference='Stop'
+if($Out){$Out=[System.IO.Path]::GetFullPath($Out)}
+Add-Type -AssemblyName System.Drawing,System.Windows.Forms
+Add-Type -TypeDefinition @'
+using System;using System.Runtime.InteropServices;
+public class RRW{
+[DllImport("user32.dll")]public static extern bool SetProcessDPIAware();
+[DllImport("user32.dll")]public static extern bool GetWindowRect(IntPtr h,out RECT r);
+[DllImport("user32.dll")]public static extern bool GetClientRect(IntPtr h,out RECT r);
+[DllImport("user32.dll")]public static extern bool ClientToScreen(IntPtr h,ref POINT p);
+[DllImport("user32.dll")]public static extern bool PrintWindow(IntPtr h,IntPtr dc,uint f);
+[DllImport("user32.dll")]public static extern bool IsIconic(IntPtr h);
+public struct RECT{public int L,T,R,B;}
+public struct POINT{public int X,Y;}
+}
+'@
+[RRW]::SetProcessDPIAware()|Out-Null
+if($Mode -eq 'list'){Get-Process|Where-Object{$_.MainWindowHandle -ne 0 -and $_.MainWindowTitle}|ForEach-Object{"$($_.Id)\`t$($_.ProcessName)\`t$($_.MainWindowTitle)"};exit 0}
+function IsBlack($b){$m=0;for($i=1;$i -lt 12;$i++){for($j=1;$j -lt 12;$j++){$c=$b.GetPixel([int]($b.Width*$i/12),[int]($b.Height*$j/12));$v=$c.R+$c.G+$c.B;if($v -gt $m){$m=$v}}};return $m -lt 24}
+if($ProcId -eq 0){$s=[System.Windows.Forms.Screen]::FromPoint([System.Windows.Forms.Cursor]::Position).Bounds;$bmp=New-Object System.Drawing.Bitmap $s.Width,$s.Height;$g=[System.Drawing.Graphics]::FromImage($bmp);$g.CopyFromScreen($s.X,$s.Y,0,0,$s.Size);$bmp.Save($Out,[System.Drawing.Imaging.ImageFormat]::Png);"OK|screen|$Out|$(Test-Path $Out)";exit 0}
+$h=(Get-Process -Id $ProcId).MainWindowHandle
+if([RRW]::IsIconic($h)){Write-Error 'MINIMIZED';exit 3}
+$wr=New-Object RRW+RECT;$cr=New-Object RRW+RECT;[RRW]::GetWindowRect($h,[ref]$wr)|Out-Null;[RRW]::GetClientRect($h,[ref]$cr)|Out-Null
+$p=New-Object RRW+POINT;[RRW]::ClientToScreen($h,[ref]$p)|Out-Null
+$ww=$wr.R-$wr.L;$wh=$wr.B-$wr.T;$cw=$cr.R;$ch=$cr.B
+$bmp=New-Object System.Drawing.Bitmap $ww,$wh;$g=[System.Drawing.Graphics]::FromImage($bmp);$dc=$g.GetHdc();[RRW]::PrintWindow($h,$dc,2)|Out-Null;$g.ReleaseHdc($dc);$g.Dispose()
+$ox=[Math]::Max(0,$p.X-$wr.L);$oy=[Math]::Max(0,$p.Y-$wr.T);$cw=[Math]::Min($cw,$ww-$ox);$ch=[Math]::Min($ch,$wh-$oy)
+$img=$bmp.Clone((New-Object System.Drawing.Rectangle $ox,$oy,$cw,$ch),$bmp.PixelFormat)
+if(IsBlack $img){$img=New-Object System.Drawing.Bitmap $cw,$ch;$g=[System.Drawing.Graphics]::FromImage($img);$g.CopyFromScreen($p.X,$p.Y,0,0,(New-Object System.Drawing.Size $cw,$ch));$g.Dispose();$mode='screen-region'}else{$mode='window'}
+$img.Save($Out,[System.Drawing.Imaging.ImageFormat]::Png);"OK|$mode|$Out|$(Test-Path $Out)|$cw x $ch"`;
+  async function ensurePS(){if(psPath)return;tmp=(await desktop.os.tmpdir()).replace(/[\\/]+$/,'');const sep=plat==='win32'?'\\':'/';psPath=tmp+sep+'robrun-capture.ps1';await desktop.fs.writeFile(psPath,PS,'utf8')}
+  const runPS=async args=>{await ensurePS();const r=await desktop.childProcess.exec(`powershell -NoProfile -ExecutionPolicy Bypass -File "${psPath}" ${args}`,{timeout:25000});if(r.code!==0)throw new Error((r.stderr||'').includes('MINIMIZED')?'la fenêtre du jeu est réduite : remets-la à l\'écran':(r.stderr||'code '+r.code).slice(0,200));return r.stdout.trim()};
+  async function listWindows(silent){
+    if(plat!=='win32'){dSrc.disabled=true;$('dRef').hidden=true;return}
+    try{
+      const out=await runPS('-Mode list'),want=store.get('rr_src','');
+      const SELF=/claude|tri du butin|tri butin|monarch/i;
+      const wins=out.split(/\r?\n/).map(l=>l.split('\t')).filter(a=>a.length>=3&&a[1]!=='ApplicationFrameHost'&&!SELF.test(a[1])&&!SELF.test(a[2]));
+      dSrc.innerHTML='<option value="">Écran entier</option>'+wins.map(([id,pn,t])=>`<option value="${esc(id)}" data-p="${esc(pn)}">${esc(t.slice(0,60))} (${esc(pn)})</option>`).join('');
+      const isGame=o=>o.dataset.p&&(/^rob ?run/i.test(o.dataset.p)||/^\s*rob ?run\s*\(/i.test(o.textContent));
+      const pick=[...dSrc.options].find(isGame)||[...dSrc.options].find(o=>o.dataset.p&&/rob ?run/i.test(o.textContent))||(want?[...dSrc.options].find(o=>o.dataset.p===want):null);
+      if(pick)dSrc.value=pick.value;
+      const found=!!(pick&&/rob ?run/i.test(pick.textContent));if(!silent||found)dState.textContent=found?'Rob Run détecté.':'En attente de Rob Run… (détection automatique)';return found;
+    }catch(e){if(/EPERM|full-access/.test(e.message))askAccess();else if(!silent)dState.textContent='Liste des fenêtres indisponible : '+e.message;return false}
+  }
+  // détection automatique : tant que Rob Run n'est pas trouvé (ou a été fermé), on regarde toutes les 10 s
+  let watching=false;function watch(){if(watching)return;watching=true;setInterval(async()=>{if(busyCap||mode==='busy')return;try{if(await desktop.permissions.state('full-access')!=='granted')return}catch(_){return}const sel=dSrc.selectedOptions[0];if(sel&&/rob ?run/i.test(sel.textContent))return;if(userPicked&&dSrc.value)return;await listWindows(true)},10000)}
+  dSrc.onchange=()=>{const o=dSrc.selectedOptions[0];userPicked=true;store.set('rr_src',o&&o.dataset.p||'')};
+  $('dRef').onclick=()=>{userPicked=false;listWindows().then(watch)};
+  async function capture(){
+    if(busyCap)return;busyCap=true;say('Capture…');
+    try{
+      await ensurePS();let png=tmp+(plat==='win32'?'\\':'/')+'robrun-capture.png',info='';
+      if(plat==='win32'){
+        let id=dSrc.value;
+        if(id){try{info=await runPS(`-Mode cap -ProcId ${+id} -Out "${png}"`)}catch(e){if(/Cannot find a process|introuvable/i.test(e.message)){await listWindows();id=dSrc.value;if(!id)throw new Error('jeu introuvable, relance-le');info=await runPS(`-Mode cap -ProcId ${+id} -Out "${png}"`)}else throw e}}
+        else{await desktop.window.hide().catch(()=>{});await new Promise(r=>setTimeout(r,350));info=await runPS(`-Mode cap -ProcId 0 -Out "${png}"`)}
+        const okLine=info.split(/\r?\n/).reverse().find(l=>l.startsWith('OK|'));if(okLine)png=okLine.split('|')[2]||png;else throw new Error('PowerShell n\'a pas confirmé la capture. Sortie : '+(info||'(vide)').slice(0,200));
+      }else if(plat==='darwin'){const r=await desktop.childProcess.exec(`screencapture -x "${png}"`,{timeout:20000});if(r.code!==0)throw new Error(r.stderr.slice(0,200))}
+      else throw new Error('capture non prise en charge sur ce système');
+      lastPng=png;let bytes;try{bytes=await desktop.fs.readFile(png)}catch(e){throw new Error('image introuvable à '+png+' ('+e.message+'). Infos : '+info.slice(0,160))}
+      
+      afterScan=async()=>{if(AL.notif)try{await desktop.notification.show({title:bigText()?'Objet de valeur !':'Codex Monarch',body:bigText()+'Rob Run : '+summary()})}catch(e){}try{await desktop.window.show()}catch(e){}};
+      load(new Blob([bytes],{type:'image/png'}));
+    }catch(e){if(/EPERM|full-access/.test(e.message)){say('Capture impossible : l\'accès complet n\'est pas autorisé. Clique sur le bouton doré ci-dessus.','var(--maybe)');askAccess()}else say('Capture impossible : '+e.message,'var(--maybe)');desktop.window.show().catch(()=>{})}
+    finally{busyCap=false}
+  }
+  const onKey=()=>{say('Raccourci reçu : capture en cours…');capture()};
+  const showKey=()=>{const kk=$('kKey');if(kk)kk.textContent=prettyKey(KEY);if(![...kSel.options].some(o=>o.value===KEY)){const o=document.createElement('option');o.value=KEY;o.textContent=prettyKey(KEY)+' (perso)';kSel.appendChild(o)}kSel.value=KEY};
+  async function enableKey(){
+    try{await desktop.globalShortcut.unregisterAll().catch(()=>{});const ok=await desktop.globalShortcut.register(KEY,onKey);keyOn=!!ok;
+      kState.textContent=ok?'✓ '+prettyKey(KEY)+' est actif. Appuie dessus en jeu : « Raccourci reçu » s\'affiche dans l\'app.':'Ce raccourci est déjà pris par une autre app : choisis-en un autre.';kState.style.color=ok?'#7ee2a8':'var(--maybe)';return ok}
+    catch(e){keyOn=false;kState.textContent=e.message.startsWith('EPERM')?'Raccourci refusé : autorise « Raccourcis » dans les permissions de l\'app.':'Raccourci indisponible : '+e.message;kState.style.color='var(--maybe)';return false}
+  }
+  async function setKey(acc){const old=KEY;KEY=acc;if(await enableKey()){store.set('rr_key2',KEY);showKey()}else{KEY=old;showKey();enableKey()}}
+  kSel.disabled=false;kRec.disabled=false;showKey();kState.textContent='Choisis ton raccourci ou clique sur « Capturer le jeu » une première fois pour l\'activer.';
+  kSel.onchange=()=>setKey(kSel.value);
+  let rec=null;const stop=()=>{window.removeEventListener('keydown',rec,true);rec=null;kRec.textContent='Autre combinaison…'};
+  kRec.onclick=()=>{if(rec){stop();return}kRec.textContent='Appuie sur ta combinaison… (Échap : annuler)';
+    rec=e=>{e.preventDefault();if(e.key==='Escape'){stop();return}if(['Control','Shift','Alt','Meta'].includes(e.key))return;
+      const k=e.code.startsWith('Key')?e.code.slice(3):e.code.startsWith('Digit')?e.code.slice(5):/^F\d{1,2}$/.test(e.code)?e.code:null;
+      if(!k){kState.textContent='Choisis une lettre, un chiffre ou F1 à F12.';return}
+      if(e.ctrlKey&&e.altKey){kState.textContent='Windows refuse Ctrl + Alt : utilise Ctrl + Maj ou Alt + Maj.';return}
+      const mods=[e.ctrlKey&&'CmdOrCtrl',e.altKey&&'Alt',e.shiftKey&&'Shift'].filter(Boolean);
+      if(mods.length<2){kState.textContent='Il faut deux touches de modification : Ctrl + Maj + touche (ou Alt + Maj + touche).';return}
+      stop();setKey([...mods,k].join('+'))};
+    window.addEventListener('keydown',rec,true)};
+  $('dGo').onclick=()=>{if(!keyOn)enableKey();capture().then(()=>{listWindows(true).then(watch)})};
+  try{const st=await desktop.permissions.state('full-access');if(st==='granted'){listWindows().then(watch)}else if(st==='denied')askAccess();else{dState.textContent='Clique sur « Capturer le jeu » une première fois pour autoriser l\'app (accès complet) : Rob Run sera ensuite détecté tout seul.'}}catch(e){}
+  try{const st=await desktop.permissions.state('shortcuts');if(st==='granted')enableKey();}catch(e){}
+})();
+}
+</script>
+</body>
+</html>
