@@ -42,6 +42,7 @@ button.pri{background:var(--keep);color:var(--keepink);border-color:var(--keep)}
 .bigal{display:flex;gap:14px;align-items:center;padding:14px 16px;margin:0 0 14px;border-radius:16px;border:1px solid rgba(255,207,58,.55);background:linear-gradient(120deg,rgba(255,207,58,.22),rgba(255,160,40,.08) 60%,rgba(124,77,255,.12));box-shadow:0 0 0 1px rgba(255,207,58,.15),0 8px 30px rgba(255,190,40,.18);animation:bigp 1.6s ease-in-out 3}
 .bigal .ic{flex:none;font-size:30px!important;filter:drop-shadow(0 0 8px rgba(255,207,58,.7))}.bigal b{display:block;color:#ffd75a;font-size:16px}.bigal span{font-size:14px}
 @keyframes bigp{50%{box-shadow:0 0 0 2px rgba(255,207,58,.55),0 8px 40px rgba(255,190,40,.45)}}
+.pnew{margin-top:10px}.pnew summary{cursor:pointer;font-size:14px;color:var(--mute,#aaa)}.pnew input{flex:1 1 200px;min-width:0}.pnew select{min-height:38px}
 .pickbox .cand{display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 4px}.pickbox .cand img{width:36px;height:36px;object-fit:contain;border-radius:8px;background:rgba(0,0,0,.35)}
 .unkal{display:flex;gap:12px;align-items:center;padding:12px 16px;margin:0 0 14px;border-radius:16px;border:1px dashed rgba(95,242,255,.6);background:rgba(95,242,255,.07)}.unkal b{color:#5ff2ff}
 .adv{margin-top:4px}.adv summary{cursor:pointer;color:var(--mute);font-size:14px;padding:6px 0;list-style:none}.adv summary::before{content:'▸ ';}.adv[open] summary::before{content:'▾ '}.adv .advin{margin-top:8px}
@@ -281,17 +282,32 @@ kbd{font:700 13px var(--fb);color:var(--mute);border:1px solid var(--bd);border-
 .gsum .r{margin-left:auto;font-size:14px;color:var(--mute)}
 .gtools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
 .lrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 0;font-size:13px}.lrow>label{color:var(--mute,#aaa);min-width:84px}.lrow select{flex:1;min-width:0;min-height:34px;font-size:13px}.lups label{display:flex;align-items:center;gap:6px;min-width:0}.lnote{margin:6px 0 0;font-size:13px;color:var(--mute,#aaa)}.ltype{min-height:34px;font-size:13px;max-width:130px}
-.lcard{align-items:flex-start}.labinfo{margin-top:18px;padding:18px;border-radius:var(--rad)}.labinfo h3{margin:0 0 10px}.labinfo p{font-size:14px;line-height:1.5}.ltab{display:grid;gap:2px;font-size:14px;overflow-x:auto}.ltab>div{display:grid;grid-template-columns:minmax(150px,1.6fr) repeat(3,minmax(80px,1fr)) minmax(100px,1fr);gap:8px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.03)}.ltab .lh{font-weight:700;background:none}.r-u{color:var(--plv)}.r-e{color:var(--plp)}.r-l{color:var(--plg)}.labinfo .kv2 input{width:90px;margin-left:8px}
+#lGrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}.lcard{align-items:flex-start}.lcard .ringv{flex:none}.lcard .gb{flex:1;min-width:0}.lrow .ldur{width:80px}.lrow .mute{font-size:12.5px}.labinfo{margin-top:18px;padding:18px;border-radius:var(--rad)}.labinfo h3{margin:0 0 10px}.labinfo p{font-size:14px;line-height:1.5}.ltab{display:grid;gap:2px;font-size:14px;overflow-x:auto}.ltab>div{display:grid;grid-template-columns:minmax(150px,1.6fr) repeat(3,minmax(80px,1fr)) minmax(100px,1fr);gap:8px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.03)}.ltab .lh{font-weight:700;background:none}.r-u{color:var(--plv)}.r-e{color:var(--plp)}.r-l{color:var(--plg)}.labinfo .kv2 input{width:90px;margin-left:8px}
 .ttools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}.ttools input[type=search]{flex:1 1 220px;min-width:0}.tbud{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}.tbud input{width:130px;background:rgba(0,0,0,.3);color:var(--ink);border:1px solid var(--bd);border-radius:12px;padding:9px 12px;font:600 15px var(--fb)}.tonly{margin:0}
-.tbr{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.tbr button{min-height:36px;border-radius:999px;font-size:14px;position:relative;padding:0 14px}.tbr button small{opacity:.7;font-weight:400;margin-left:4px}html body .tbr button[aria-selected=true]{background:#fff;color:#0b0716;border-color:#fff}.tdot{position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--gold2);box-shadow:0 0 8px var(--gold2)}
+#tSum{display:flex;align-items:center;gap:18px}.tsx{display:flex;flex-direction:column;gap:2px}.tsx .r{margin:0}
+.tring{flex:none;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--ok,#4ade80) calc(var(--p)*1%),rgba(255,255,255,.08) 0);display:grid;place-items:center}.tring i{width:50px;height:50px;border-radius:50%;background:var(--surf,#120e22);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px}
+.tbr{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:0 0 12px}
+html body .tbr .tbc{display:flex;align-items:center;gap:10px;text-align:left;min-height:64px;padding:10px 12px;border-radius:14px;background:var(--surf);border:1px solid var(--bd);color:var(--ink);position:relative}
+html body .tbr .tbc:hover{border-color:color-mix(in srgb,var(--acc,#8b5cf6) 60%,transparent)}
+html body .tbr .tbc[aria-selected=true]{border-color:var(--acc,#8b5cf6);background:color-mix(in srgb,var(--acc,#8b5cf6) 16%,var(--surf,#120e22));box-shadow:0 0 0 1px var(--acc,#8b5cf6),0 6px 24px color-mix(in srgb,var(--acc,#8b5cf6) 25%,transparent)}
+.tbi{font-size:24px;flex:none}.tbt{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}.tbt b{font-size:14px}.tbt small{font-size:11.5px;color:var(--mute,#aaa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbar{display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}.tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok,#4ade80),#a7f3d0);border-radius:9px}
+.tdot{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--gold2,#ffc93c);color:#1b1300;font-style:normal;font-weight:800;font-size:11px;display:grid;place-items:center;box-shadow:0 0 10px var(--gold2,#ffc93c)}
+.tgoals{margin:0 0 12px;padding:14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--gold2,#ffc93c) 45%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--gold2,#ffc93c) 12%,transparent),transparent 60%)}
+.tgh{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin:0 0 10px}.tgh>b{color:var(--gold2,#ffc93c);font-size:15px}.tgh span{font-size:14px}.tok{color:var(--ok,#4ade80);font-weight:700}
+.tgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.tgc{position:relative;padding:10px 12px;border-radius:12px;background:var(--surf);border:1px solid var(--bd);display:flex;flex-direction:column;gap:5px}.tgc.ok{border-color:var(--ok,#4ade80)}.tgc small{font-size:12px;color:var(--mute,#aaa);line-height:1.4}.tgc small b{color:var(--ink)}.tgb{font-size:11.5px;color:var(--mute,#aaa)}
+html body .tgx{position:absolute;top:6px;right:6px;width:24px;height:24px;min-height:0;padding:0;border-radius:50%!important;font-size:15px;line-height:1}
 .tleg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:0 0 10px}.tleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}.tleg .d{background:var(--ok,#4ade80)}.tleg .a{background:var(--acc,#8b5cf6)}.tleg .b{background:var(--gold2,#ffc93c)}.tleg .l{background:#3a3550}
-.tlist{display:flex;flex-direction:column;gap:6px}.tn{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-left:calc(var(--d)*22px);border-radius:12px;background:var(--surf);border:1px solid var(--bd);border-left:4px solid #3a3550;position:relative}
-.tn::before{content:"";position:absolute;left:-14px;top:50%;width:10px;border-top:1px solid #3a3550;display:var(--cn,block)}.tn[style*="--d:0"]::before{display:none}
-.tn.s-d{border-left-color:var(--ok,#4ade80)}.tn.s-a{border-left-color:var(--acc,#8b5cf6)}.tn.s-b{border-left-color:var(--gold2,#ffc93c);box-shadow:0 0 0 1px color-mix(in srgb,var(--gold2,#ffc93c) 35%,transparent)}.tn.s-l,.tn.s-p{opacity:.62}.tn.s-p{opacity:.8}
-.tck{flex:none;width:30px;height:30px;min-height:0;padding:0;border-radius:8px!important;font-weight:800;font-size:16px;line-height:1;display:grid;place-items:center}.tck[aria-pressed=true]{background:var(--ok,#4ade80)!important;color:#06210f!important;border-color:var(--ok,#4ade80)!important}
-.tb{flex:1;min-width:0}.tb b{display:block;overflow-wrap:anywhere}.tmeta{font-size:12.5px;color:var(--mute,#aaa)}.tjail{color:#ff9db0}
-.tp{display:flex;gap:16px;flex:none;text-align:right;font-weight:700;font-size:14px}.tp span{display:flex;flex-direction:column;min-width:82px}.tp small{font-weight:400;font-size:11px;color:var(--mute,#aaa);text-transform:uppercase;letter-spacing:.04em}.tpath{color:var(--gold2,#ffc93c)}
-@media(max-width:760px){.tn{flex-wrap:wrap;margin-left:calc(var(--d)*10px)}.tp{width:100%;justify-content:flex-start;text-align:left}}.tsrc{margin-top:14px}
+.tlist{display:flex;flex-direction:column;gap:6px}.tg{display:flex;flex-direction:column;gap:6px}.tkids{display:flex;flex-direction:column;gap:6px;margin-left:16px;padding-left:16px;border-left:2px solid rgba(255,255,255,.09)}.tkids>.tg>.tn::before{content:"";position:absolute;left:-18px;top:50%;width:16px;border-top:2px solid rgba(255,255,255,.09)}
+.tn{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 14px;border-radius:12px;background:var(--surf);border:1px solid var(--bd);border-left:4px solid #3a3550;position:relative;transition:border-color .15s,box-shadow .15s}
+.tn.s-d{border-left-color:var(--ok,#4ade80);background:color-mix(in srgb,var(--ok,#4ade80) 6%,var(--surf,#120e22))}.tn.s-a{border-left-color:var(--acc,#8b5cf6)}.tn.s-b{border-left-color:var(--gold2,#ffc93c);box-shadow:0 0 0 1px color-mix(in srgb,var(--gold2,#ffc93c) 35%,transparent)}.tn.s-l .tb,.tn.s-l .tp{opacity:.55}.tn.s-p .tb,.tn.s-p .tp{opacity:.8}
+.tn.goal{box-shadow:0 0 0 2px var(--gold2,#ffc93c),0 0 22px color-mix(in srgb,var(--gold2,#ffc93c) 30%,transparent)}.tn.onp{outline:1px dashed color-mix(in srgb,var(--gold2,#ffc93c) 70%,transparent);outline-offset:2px}.tonp{color:var(--gold2,#ffc93c);font-size:11.5px}
+html body .tck{flex:none;width:30px;height:30px;min-height:0;padding:0;border-radius:8px!important;font-weight:800;font-size:16px;line-height:1;display:grid;place-items:center}html body .tck[aria-pressed=true]{background:var(--ok,#4ade80);color:#06210f;border-color:var(--ok,#4ade80)}
+.tb{flex:1;min-width:0}.tb b{display:block;overflow-wrap:anywhere}.tmeta{font-size:12.5px;color:var(--mute,#aaa);display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px}.tjail{color:#ff9db0}
+.tt{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(255,255,255,.08);color:#cfcadf}.t1 .tt{background:color-mix(in srgb,var(--plv,#4ade80) 22%,transparent);color:var(--plv,#4ade80)}.t2 .tt{background:color-mix(in srgb,var(--plp,#a78bfa) 22%,transparent);color:var(--plp,#a78bfa)}.t3 .tt{background:color-mix(in srgb,var(--plg,#ffc93c) 22%,transparent);color:var(--plg,#ffc93c)}
+.tp{display:grid;grid-template-columns:repeat(3,92px);gap:10px;flex:none;text-align:right;font-weight:700;font-size:14px}.tp span{display:flex;flex-direction:column}.tp small{font-weight:400;font-size:11px;color:var(--mute,#aaa);text-transform:uppercase;letter-spacing:.04em}.tpath{color:var(--gold2,#ffc93c)}
+html body .tstar{flex:none;width:30px;height:30px;min-height:0;padding:0;border-radius:50%!important;background:none;border:1px solid transparent;font-size:18px;line-height:1;color:var(--gold2,#ffc93c);display:grid;place-items:center}html body .tstar:hover{border-color:color-mix(in srgb,var(--gold2,#ffc93c) 50%,transparent)}
+@media(max-width:820px){.tn{flex-wrap:wrap}.tp{width:100%;grid-template-columns:repeat(3,1fr);text-align:left}.tkids{margin-left:6px;padding-left:10px}}.tsrc{margin-top:14px}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .gcard{padding:16px;border-radius:calc(var(--rad) + 2px);background:var(--surf);border:1px solid var(--bd);display:flex;gap:16px;align-items:center}
 .gcard.rdy{border-color:color-mix(in srgb,var(--plg) 60%,transparent);box-shadow:0 0 26px color-mix(in srgb,var(--plg) 16%,transparent)}
@@ -462,7 +478,7 @@ html[data-theme=banniere] .drop{background:#1a1a1d;border-radius:3px}
       <p class="mute lp">Congeler vaut toujours le coup : des cristaux durs se revendent 3 fois le prix du concentré. Les écraser à la table peut rapporter un peu plus, au prix de temps en plus : environ 44 à 52 sachets par plateau vert (44 000 à 52 000 $ au lieu de 30 000 $) et 25 sachets par plateau violet (50 000 $ au lieu de 45 000 $), d'après des vidéos de joueurs. À vérifier en jeu. La notoriété augmente tous ces prix.</p>
       <details class="adv" style="margin-top:12px"><summary>Réglages du labo</summary>
         <div class="kv2"><label>Temps de congélation de base (min) <input type="number" id="lfz" min="0.5" max="600" step="0.5"></label></div>
-        <p class="mute">Réacteur : 4 cycles de 15 min (niveau I), 6 cycles d'environ 9 min (II), 8 cycles d'environ 5,5 min (III). Congélateur : 4, 6 ou 8 places, Évaporateur amélioré −11,7 %, Réfrigérant de qualité −13 %. Le temps de congélation de base n'est pas publié clairement (6 min selon un guide) : corrige-le si tu le connais. Chiffres des guides MetaForge et Timesaver, novembre 2026.</p>
+        <p class="mute">Réacteur : 4 cycles de 15 min (niveau I), 6 cycles d'environ 9 min (II), 8 cycles d'environ 5,5 min (III). Congélateur : 4, 6 ou 8 places, Évaporateur amélioré −11,7 %, Réfrigérant de qualité −13 %. Le temps de congélation de base n'est pas publié clairement (6 min selon un guide) : corrige-le directement sur la carte du congélateur, ou ici. Pareil pour la durée d'un cycle du réacteur. Chiffres des guides MetaForge et Timesaver, novembre 2026.</p>
       </details>
     </div>
   </section>
@@ -472,10 +488,11 @@ html[data-theme=banniere] .drop{background:#1a1a1d;border-radius:3px}
     <div class="ttools">
       <label class="tbud">Mon budget <input type="text" inputmode="numeric" id="tBud" placeholder="ex. 500 000" autocomplete="off"> $</label>
       <label class="sr" for="tQ">Chercher un déblocage</label><input type="search" id="tQ" placeholder="Chercher un déblocage…" autocomplete="off">
-      <label class="lchk tonly"><input type="checkbox" id="tOnly"> Seulement ce que je peux débloquer</label>
+      <label class="lchk tonly"><input type="checkbox" id="tOnly"> Seulement ce que je peux débloquer (toutes branches, du moins cher au plus cher)</label>
     </div>
+    <div class="tgoals" id="tGoals" hidden></div>
     <div class="tbr" id="tBr" role="tablist" aria-label="Branches de l'arbre"></div>
-    <div class="tleg mute"><span><i class="d"></i>Débloqué</span><span><i class="a"></i>Disponible</span><span><i class="b"></i>Dans ton budget</span><span><i class="l"></i>Bloqué</span></div>
+    <div class="tleg mute"><span><i class="d"></i>Débloqué</span><span><i class="a"></i>Disponible</span><span><i class="b"></i>Dans ton budget</span><span><i class="l"></i>Bloqué</span><span>☆ Viser un déblocage : l'appli calcule le chemin</span></div>
     <div class="tlist" id="tList"></div>
     <p class="hint mute tsrc">Recherche = prix du plan, à payer une fois sur le Trade Laptop. Achat = prix de l'objet au Laptop. « Chemin » = ce qu'il te reste à rechercher pour y arriver. Chiffres du wiki ROB RUN et de robrungame.com (via Timesaver), novembre 2026 : le développeur ne les publie pas, un patch peut les changer.</p>
   </section>
@@ -702,7 +719,8 @@ function catV(m){
   return{cls:'sell',label:'VENDRE',why:'Dans aucune collection'+(pr?' · revente ≈ '+pr:'')+'.',price:p};
 }
 const LT={C:['gris',1],U:['vert',null],E:['violet',10000],L:['doré',250000]};
-function vName(n){if(n==='Lottery Ticket (vert)')return{cls:'use',label:'À GRATTER',why:'Ticket vert : c\'est un ticket à gratter. Gratte-le en jeu pour découvrir ton gain plutôt que de le vendre.'};if(n.startsWith('Lottery Ticket (')){const k=Object.keys(LT).find(k=>n.includes('('+LT[k][0]+')')),p=k?LT[k][1]:null;return{cls:'sell',label:'VENDRE',why:'Ticket de loterie '+(k?LT[k][0]:'')+' : il sert uniquement à être vendu'+(p?' · revente '+money(p):' · prix pas encore connu')+'.',price:p||undefined}}const e=IDX.get(norm(n));return e?verdict(e):catV(BYNAME.get(n))}
+let MYN=store.get('rr_myn',{});const CUSTV={use:{cls:'use',label:'UTILE',why:'Objet que tu as nommé toi-même : à garder.'},sell:{cls:'sell',label:'VENDRE',why:'Objet que tu as nommé toi-même : à vendre.'},keep:{cls:'keep',label:'PRÉCIEUX',why:'Objet que tu as nommé toi-même : précieux, à garder.'}};
+function vName(n){if(MYN[n]&&!IDX.get(norm(n))&&!BYNAME.get(n))return CUSTV[MYN[n]]||CUSTV.use;if(n==='Lottery Ticket (vert)')return{cls:'use',label:'À GRATTER',why:'Ticket vert : c\'est un ticket à gratter. Gratte-le en jeu pour découvrir ton gain plutôt que de le vendre.'};if(n.startsWith('Lottery Ticket (')){const k=Object.keys(LT).find(k=>n.includes('('+LT[k][0]+')')),p=k?LT[k][1]:null;return{cls:'sell',label:'VENDRE',why:'Ticket de loterie '+(k?LT[k][0]:'')+' : il sert uniquement à être vendu'+(p?' · revente '+money(p):' · prix pas encore connu')+'.',price:p||undefined}}const e=IDX.get(norm(n));return e?verdict(e):catV(BYNAME.get(n))}
 function row(title,v,sub){
   return `<div class="v"><div class="stamp s-${v.cls}">${v.label}</div><div><b>${esc(title)}</b><small>${esc(v.why)}</small>${sub?`<small>${esc(sub)}</small>`:''}</div></div>`;
 }
@@ -918,12 +936,15 @@ function showPick(det,cands,px,py,u){
   const opts='<option value="">Choisir l\'objet…</option>'+(ALLN.length?ALLN:ALL.map(e=>e.name).sort()).map(n=>`<option>${esc(n)}</option>`).join('');
   pick.innerHTML=`<div class="pickbox">${det?`<div><b>${esc(det.name)}</b> <span class="mute">(ressemblance ${Math.max(0,Math.round(100-det.sc*2))} %)</span></div>`:(u?'<b>Objet non reconnu : c\'est lequel ?</b> <span class="mute">Les plus ressemblants de la même rareté :</span>':'<b>C\'est lequel ?</b>')}
   ${cands&&cands.length?'<div class="row">'+cands.map((c,i)=>{const t=thumbOf(c.name)||refIcon(c.name);return `<button type="button" class="cand" data-c="${i}">${t?`<img src="${t}" alt="">`:''}<span>${esc(c.name)}</span></button>`}).join('')+'</div>':''}
-  <div class="row"><select id="pickSel" aria-label="Choisir l'objet">${opts}</select><button type="button" class="pri" id="pickOk">${det?'Corriger':'Ajouter'}</button>${det?'<button type="button" id="pickDel">Ce n\'est pas un objet de collection</button>':''}<button type="button" id="pickX">Fermer</button></div>${u?'<p class="hint mute" style="margin:8px 0 0">Pas dans la liste ? C\'est peut-être un objet récent : utilise « Signaler un problème » sous la capture pour qu\'on l\'ajoute.</p>':''}</div>`;
+  <div class="row"><select id="pickSel" aria-label="Choisir l'objet">${opts}</select><button type="button" class="pri" id="pickOk">${det?'Corriger':'Ajouter'}</button>${det?'<button type="button" id="pickDel">Ce n\'est pas un objet de collection</button>':''}<button type="button" id="pickX">Fermer</button></div>
+  <details class="pnew"${u?' open':''}><summary>Pas dans la liste ? Nomme-le toi-même</summary><div class="row"><label class="sr" for="pickNew">Nom de l'objet</label><input id="pickNew" type="text" maxlength="40" placeholder="Nom en jeu (ex. Car Manual)" autocomplete="off"><label class="sr" for="pickNewV">Verdict</label><select id="pickNewV"><option value="use">Utile</option><option value="sell">À vendre</option><option value="keep">Précieux</option></select><button type="button" class="pri" id="pickNewOk">Nommer</button></div><p class="hint mute" style="margin:6px 0 0">L'appli retient son apparence et le reconnaîtra au prochain scan. Pour que tout le clan l'ait, envoie aussi « Signaler un problème ».</p></details></div>`;
   const cell=cellPx(),fallback={x:px-cell*.45,y:py-cell*.45,s:cell*.9};
   const choose=(name,box)=>{if(det){det.name=name;det.sc=0;learn(name,det)}else{const b=box||fallback;const nd={x:b.x,y:b.y,s:b.s,name,sc:0};if(u){nd.r=u.r;unk=unk.filter(z=>z!==u)}else snap(nd);dets.push(nd);learn(name,b)}sel=null;pick.innerHTML='';draw();renderResults()};
   pick.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=cands[+b.dataset.c];choose(c.name,c)});
   $('pickOk').onclick=()=>{const v=$('pickSel').value;if(v)choose(v,det?null:(cands&&cands[0])||null)};
   $('pickX').onclick=()=>{pick.innerHTML='';sel=null;draw()};
+  $('pickNewOk').onclick=()=>{const n=$('pickNew').value.trim().replace(/\s+/g,' ');if(!n)return $('pickNew').focus();if(!IDX.get(norm(n))&&!BYNAME.get(n)){MYN[n]=$('pickNewV').value;store.set('rr_myn',MYN);if(!ALLN.includes(n))ALLN.push(n)}choose(n,det?null:(cands&&cands[0])||null);say('« '+n+' » retenu : l\'appli le reconnaîtra au prochain scan.','var(--ok)')};
+  $('pickNew').addEventListener('keydown',e=>{if(e.key==='Enter')$('pickNewOk').click()});
   if(det)$('pickDel').onclick=()=>{dets=dets.filter(d=>d!==det);pick.innerHTML='';sel=null;draw();renderResults()};
 }
 
@@ -1137,18 +1158,19 @@ $('gN').addEventListener('change',()=>{G.n=+$('gN').value;saveG();renderGrow();r
 
 // ================= Monarch 2 : laboratoire (chiffres MetaForge / Timesaver, nov. 2026) =================
 const RT=[{c:4,s:900},{c:6,s:530},{c:8,s:337}],FZ_PL=[4,6,8],FZ_UP=[11.7,13],FZ_UPN=['Évaporateur amélioré','Réfrigérant de qualité'];
-let LP=store.get('mc_labp',null);if(!LP||typeof LP.frz!=='number')LP={frz:6};const saveLP=()=>store.set('mc_labp',LP);
+let LP=store.get('mc_labp',null);if(!LP||typeof LP.frz!=='number')LP={frz:6};if(!Array.isArray(LP.rc))LP.rc=RT.map(r=>Math.round(r.s/6)/10);const saveLP=()=>store.set('mc_labp',LP);
 let LB=store.get('mc_lab',null);if(!LB||!Array.isArray(LB.p))LB={p:[{name:'Réacteur',type:'reac',tier:0,ups:[0,0],dur:60,at:null,done:false},{name:'Congélateur',type:'frz',tier:0,ups:[0,0],dur:6,at:null,done:false}]};
 LB.p.forEach(p=>{if(!p.type)p.type='free';if(p.tier==null)p.tier=0;if(!Array.isArray(p.ups))p.ups=[0,0]});
 const saveL=()=>store.set('mc_lab',LB);
-const lDur=p=>p.type==='reac'?RT[p.tier].c*RT[p.tier].s/60:p.type==='frz'?Math.max(.5,LP.frz*(1-(p.ups[0]?FZ_UP[0]:0)/100-(p.ups[1]?FZ_UP[1]:0)/100)):p.dur;
+const cyc=t=>(LP.rc[t]>0?LP.rc[t]:RT[t].s/60);const lDur=p=>p.type==='reac'?RT[p.tier].c*cyc(p.tier):p.type==='frz'?Math.max(.5,LP.frz*(1-(p.ups[0]?FZ_UP[0]:0)/100-(p.ups[1]?FZ_UP[1]:0)/100)):p.dur;
 const lLeft=p=>p.at?p.at+lDur(p)*60000-Date.now():null;
 const TIERN=['I','II','III'];
 function labCtl(p,i){
-  if(p.type==='reac'){const r=RT[p.tier],cyc=p.at?Math.min(r.c,Math.floor((Date.now()-p.at)/(r.s*1000))):0;
-    return `<div class="lrow"><label for="lt${i}">Réacteur</label><select class="ltier" id="lt${i}" data-i="${i}">${TIERN.map((n,k)=>`<option value="${k}"${k===p.tier?' selected':''}>${n} · ${RT[k].c} cycles de ${fmtDur(RT[k].s*1000)}</option>`).join('')}</select></div>
-      <p class="lnote">${p.at?`<b>${cyc}/${r.c}</b> concentrés prêts (un par cycle)`:`${r.c} concentrés par tournée, rareté au hasard`}</p>`}
+  if(p.type==='reac'){const r=RT[p.tier],cy=p.at?Math.min(r.c,Math.floor((Date.now()-p.at)/(cyc(p.tier)*60000))):0;
+    return `<div class="lrow"><label for="lt${i}">Réacteur</label><select class="ltier" id="lt${i}" data-i="${i}">${TIERN.map((n,k)=>`<option value="${k}"${k===p.tier?' selected':''}>${n} · ${RT[k].c} cycles</option>`).join('')}</select></div>
+      <div class="lrow"><label for="lc${i}">Un cycle</label><input class="ldur lrc" id="lc${i}" type="number" min="0.5" max="600" step="0.5" data-i="${i}" value="${cyc(p.tier)}"> min</div><p class="lnote">${p.at?`<b>${cy}/${r.c}</b> concentrés prêts (un par cycle)`:`${r.c} concentrés par tournée, rareté au hasard`}</p>`}
   if(p.type==='frz')return `<div class="lrow"><label for="lt${i}">Congélateur</label><select class="ltier" id="lt${i}" data-i="${i}">${TIERN.map((n,k)=>`<option value="${k}"${k===p.tier?' selected':''}>${n} · ${FZ_PL[k]} places</option>`).join('')}</select></div>
+      <div class="lrow"><label for="lb${i}">Temps de base</label><input class="ldur lfzb" id="lb${i}" type="number" min="0.5" max="600" step="0.5" data-i="${i}" value="${LP.frz}"> min <span class="mute">→ ${String(Math.round(lDur(p)*10)/10).replace('.',',')} min avec tes améliorations</span></div>
       <div class="lrow lups">${FZ_UPN.map((n,k)=>`<label><input type="checkbox" class="lup" data-i="${i}" data-k="${k}"${p.ups[k]?' checked':''}> ${n} (−${String(FZ_UP[k]).replace('.',',')} %)</label>`).join('')}</div>`;
   return `<div class="lrow"><label for="ld${i}">Durée (min)</label><input class="ldur" id="ld${i}" type="number" min="1" max="10000" data-i="${i}" value="${p.dur}"></div>`}
 function renderLab(){const grid=$('lGrid');if(!grid)return;
@@ -1165,10 +1187,12 @@ $('lGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-a]
   saveL();renderLab();renderHome()});
 $('lGrid').addEventListener('change',e=>{const el=e.target,i=+el.dataset.i,p=LB.p[i];if(!p)return;
   if(el.classList.contains('lname'))p.name=el.value.trim()||'Poste '+(i+1);
-  if(el.classList.contains('ldur'))p.dur=Math.max(1,Math.min(10000,+el.value||1));
+  if(el.classList.contains('ldur')&&!el.classList.contains('lrc')&&!el.classList.contains('lfzb'))p.dur=Math.max(1,Math.min(10000,+el.value||1));
   if(el.classList.contains('ltype')){const old=p.type;p.type=el.value;if(/^(Poste \d+|Réacteur|Congélateur)$/.test(p.name))p.name=p.type==='reac'?'Réacteur':p.type==='frz'?'Congélateur':'Poste '+(i+1);if(old!==p.type){p.at=null;p.done=false}}
   if(el.classList.contains('ltier'))p.tier=Math.max(0,Math.min(2,+el.value||0));
   if(el.classList.contains('lup'))p.ups[+el.dataset.k]=el.checked?1:0;
+  if(el.classList.contains('lrc')){LP.rc[p.tier]=Math.max(.5,Math.min(600,+el.value||RT[p.tier].s/60));saveLP()}
+  if(el.classList.contains('lfzb')){LP.frz=Math.max(.5,Math.min(600,+el.value||6));saveLP();const fz=$('lfz');if(fz)fz.value=LP.frz}
   saveL();renderLab();renderHome()});
 $('lAdd').onclick=()=>{if(LB.p.length>=8)return;LB.p.push({name:'Poste '+(LB.p.length+1),type:'free',tier:0,ups:[0,0],dur:60,at:null,done:false});saveL();renderLab()};
 {const fz=$('lfz');if(fz){fz.value=LP.frz;fz.addEventListener('change',()=>{LP.frz=Math.max(.5,Math.min(600,+fz.value||6));fz.value=LP.frz;saveLP();renderLab();renderHome()})}}
@@ -1184,25 +1208,37 @@ const tAnc=o=>{const a=[];let p=o.pre&&TN.get(o.pre);while(p){a.push(p);p=p.pre&
 const tPath=o=>[o,...tAnc(o)].filter(x=>!TD.has(x.n)).reduce((t,x)=>t+x.res,0);
 const tAvail=o=>!TD.has(o.n)&&(!o.pre||TD.has(o.pre));
 const tBud=()=>{const v=+String($('tBud').value||'').replace(/[^0-9]/g,'');return v>0?v:0};
+let TG=new Set(store.get('mc_treeg',[]));const saveTG=()=>store.set('mc_treeg',[...TG]);
+const TIC={Weapons:'🔫',Vehicles:'🚗',Documents:'📜',Production:'🧪',Furnishings:'🪑',Construction:'🏗️',Gear:'🎒',Gadgets:'🛠️'};
+const TTN=['Niv. 0','Niv. 1','Niv. 2','Niv. 3'];
 function tState(o,bud){if(TD.has(o.n))return'd';if(tAvail(o))return bud&&o.res<=bud?'b':'a';return bud&&tPath(o)<=bud?'p':'l'}
+function tGoalPath(){const need=new Set();TG.forEach(n=>{const o=TN.get(n);if(o)[o,...tAnc(o)].forEach(x=>{if(!TD.has(x.n))need.add(x.n)})});return need}
 function renderTree(){if(!$('tList'))return;const bud=tBud(),q=norm($('tQ').value||''),only=$('tOnly').checked;
-  const all=[...TN.values()],done=all.filter(o=>TD.has(o.n)),left=all.filter(o=>!TD.has(o.n)).reduce((t,o)=>t+o.res,0),av=all.filter(tAvail),afford=bud?av.filter(o=>o.res<=bud):[];
-  $('tSum').innerHTML=`<span class="k">ARBRE</span><span class="big">${done.length} / ${all.length} débloqués</span><span class="r">reste ${money(left)} de recherche${bud?` · <b style="color:var(--gold2)">${afford.length}</b> déblocage${afford.length>1?'s':''} possible${afford.length>1?'s':''} avec ${money(bud)}`:` · ${av.length} disponibles maintenant`}</span>`;
-  $('tBr').innerHTML=Object.keys(TBR).map(b=>{const n=all.filter(o=>o.b===b),d=n.filter(o=>TD.has(o.n)).length,af=bud?n.filter(o=>tAvail(o)&&o.res<=bud).length:0;return `<button type="button" role="tab" aria-selected="${b===TB&&!q}" data-b="${b}">${TBR[b]} <small>${d}/${n.length}</small>${af?`<i class="tdot" title="${af} dans ton budget"></i>`:''}</button>`}).join('');
-  let list=[];const walk=(o,dep)=>{list.push([o,dep]);o.kids.forEach(k=>walk(k,dep+1))};
-  if(q)all.filter(o=>norm(o.n).includes(q)||norm(TBR[o.b]).includes(q)).forEach(o=>list.push([o,0]));
-  else all.filter(o=>o.b===TB&&(!o.pre||!TN.has(o.pre))).forEach(o=>walk(o,0));
-  if(only)list=list.filter(([o])=>tAvail(o)&&(!bud||o.res<=bud));
-  $('tList').innerHTML=list.length?list.map(([o,dep])=>{const st=tState(o,bud),pth=st==='l'||st==='p'?tPath(o):0;
-    return `<div class="tn s-${st}" style="--d:${Math.min(dep,6)}"><button type="button" class="tck" data-n="${esc(o.n)}" aria-pressed="${TD.has(o.n)}" aria-label="${TD.has(o.n)?'Retirer':'Marquer'} ${esc(o.n)} ${TD.has(o.n)?'des déblocages':'comme débloqué'}">${TD.has(o.n)?'✓':''}</button>
-      <div class="tb"><b>${esc(o.n)}</b><span class="tmeta">${q?TBR[o.b]+' · ':''}Niv. ${o.tier}${o.pre&&!q?'':o.pre?' · après '+esc(o.pre):''}${o.jail?` · <span class="tjail" title="Peine de prison demandée pour ce déblocage">⛓ ${o.jail} ans</span>`:''}</span></div>
-      <div class="tp"><span><small>Recherche</small>${o.res?money(o.res):'gratuit'}</span><span><small>Achat</small>${o.buy!=null?money(o.buy):'—'}</span>${pth?`<span class="tpath"><small>Chemin</small>${money(pth)}</span>`:''}</div></div>`}).join(''):'<p class="mute">Rien à afficher avec ces filtres.</p>'}
-$('tList').addEventListener('click',e=>{const b=e.target.closest('.tck');if(!b)return;const o=TN.get(b.dataset.n);if(!o)return;
+  const all=[...TN.values()],done=all.filter(o=>TD.has(o.n)),left=all.filter(o=>!TD.has(o.n)).reduce((t,o)=>t+o.res,0),av=all.filter(tAvail),afford=bud?av.filter(o=>o.res<=bud):[],gp=tGoalPath();
+  const pct=Math.round(done.length/all.length*100);
+  $('tSum').innerHTML=`<div class="tring" style="--p:${pct}" aria-hidden="true"><i>${pct}%</i></div><div class="tsx"><span class="k">ARBRE DE COMPÉTENCES</span><span class="big">${done.length} / ${all.length} débloqués</span><span class="r">reste ${money(left)} de recherche${bud?` · <b style="color:var(--gold2)">${afford.length}</b> déblocage${afford.length>1?'s':''} possible${afford.length>1?'s':''} avec ${money(bud)}`:` · ${av.length} disponibles maintenant`}</span></div>`;
+  // objectifs
+  const goals=[...TG].map(n=>TN.get(n)).filter(Boolean);
+  if(goals.length){const tot=[...gp].reduce((t,n)=>t+TN.get(n).res,0);
+    $('tGoals').hidden=false;$('tGoals').innerHTML=`<div class="tgh"><b>★ Mes objectifs</b><span>${gp.size?`il reste ${gp.size} recherche${gp.size>1?'s':''} · <b>${money(tot)}</b>${bud?(bud>=tot?' · <span class="tok">ton budget suffit</span>':` · il te manque <b>${money(tot-bud)}</b>`):''}`:'<span class="tok">tous atteints !</span>'}</span></div><div class="tgl">${goals.map(o=>{const ch=[...tAnc(o).reverse(),o],dn=ch.filter(x=>TD.has(x.n)).length,nx=ch.find(x=>!TD.has(x.n));return `<div class="tgc ${nx?'':'ok'}"><button type="button" class="tgx" data-g="${esc(o.n)}" aria-label="Retirer l'objectif ${esc(o.n)}">×</button><span class="tgb">${TIC[o.b]} ${TBR[o.b]}</span><b>${esc(o.n)}</b><div class="tbar"><i style="width:${Math.round(dn/ch.length*100)}%"></i></div><small>${nx?`${dn}/${ch.length} étapes · chemin ${money(tPath(o))}<br>Prochaine : <b>${esc(nx.n)}</b> (${money(nx.res)})`:'Atteint ✓'}</small></div>`}).join('')}</div>`}else{$('tGoals').hidden=true;$('tGoals').innerHTML=''}
+  // branches
+  $('tBr').innerHTML=Object.keys(TBR).map(b=>{const n=all.filter(o=>o.b===b),d=n.filter(o=>TD.has(o.n)).length,lf=n.filter(o=>!TD.has(o.n)).reduce((t,o)=>t+o.res,0),af=bud?n.filter(o=>tAvail(o)&&o.res<=bud).length:0;return `<button type="button" role="tab" class="tbc" aria-selected="${b===TB&&!q}" data-b="${b}"><span class="tbi" aria-hidden="true">${TIC[b]}</span><span class="tbt"><b>${TBR[b]}</b><small>${d}/${n.length} · reste ${lf>=1e6?String(Math.round(lf/1e5)/10).replace('.',',')+' M $':money(lf)}</small><span class="tbar"><i style="width:${Math.round(d/n.length*100)}%"></i></span></span>${af?`<i class="tdot" title="${af} dans ton budget">${af}</i>`:''}</button>`}).join('');
+  const card=(o,dep,flat)=>{const st=tState(o,bud),pth=st==='l'||st==='p'?tPath(o):0,isG=TG.has(o.n),onP=gp.has(o.n)&&!isG;
+    return `<div class="tn s-${st} t${o.tier}${isG?' goal':''}${onP?' onp':''}"><button type="button" class="tck" data-n="${esc(o.n)}" aria-pressed="${TD.has(o.n)}" aria-label="${TD.has(o.n)?'Retirer':'Marquer'} ${esc(o.n)} ${TD.has(o.n)?'des déblocages':'comme débloqué'}">${TD.has(o.n)?'✓':''}</button>
+      <div class="tb"><b>${esc(o.n)}</b><span class="tmeta"><span class="tt">${TTN[o.tier]}</span>${flat?' '+TIC[o.b]+' '+TBR[o.b]+(o.pre?' · après '+esc(o.pre):''):''}${o.jail?` <span class="tjail" title="Peine de prison demandée pour ce déblocage">⛓ ${o.jail} ans</span>`:''}${onP?' <span class="tonp">sur le chemin de ton objectif</span>':''}</span></div>
+      <div class="tp"><span><small>Recherche</small>${o.res?money(o.res):'gratuit'}</span><span><small>Achat</small>${o.buy!=null?money(o.buy):'—'}</span><span class="tpath">${pth?`<small>Chemin</small>${money(pth)}`:''}</span></div>
+      ${TD.has(o.n)?'<span class="tstar"></span>':`<button type="button" class="tstar" data-g="${esc(o.n)}" aria-pressed="${isG}" title="${isG?'Retirer des objectifs':'Viser ce déblocage'}" aria-label="${isG?'Retirer':'Ajouter'} ${esc(o.n)} ${isG?'des':'aux'} objectifs">${isG?'★':'☆'}</button>`}</div>`};
+  let html='';
+  if(q||only){let l=q?all.filter(o=>norm(o.n).includes(q)||norm(TBR[o.b]).includes(q)):all.filter(o=>o.b===TB);if(only)l=l.filter(o=>tAvail(o)&&(!bud||o.res<=bud));if(only&&!q)l=all.filter(o=>tAvail(o)&&(!bud||o.res<=bud)).sort((a,b)=>a.res-b.res);html=l.map(o=>card(o,0,true)).join('')}
+  else{const grp=o=>`<div class="tg">${card(o)}${o.kids.length?`<div class="tkids">${o.kids.map(grp).join('')}</div>`:''}</div>`;html=all.filter(o=>o.b===TB&&(!o.pre||!TN.has(o.pre))).map(grp).join('')}
+  $('tList').innerHTML=html||'<p class="mute">Rien à afficher avec ces filtres.</p>'}
+$('tList').addEventListener('click',e=>{const g=e.target.closest('.tstar[data-g]');if(g){const n=g.dataset.g;TG.has(n)?TG.delete(n):TG.add(n);saveTG();renderTree();return}const b=e.target.closest('.tck');if(!b)return;const o=TN.get(b.dataset.n);if(!o)return;
   if(TD.has(o.n)){const rm=x=>{TD.delete(x.n);x.kids.forEach(rm)};rm(o)}else{TD.add(o.n);tAnc(o).forEach(a=>TD.add(a.n))}
   saveT();renderTree()});
 $('tBr').addEventListener('click',e=>{const b=e.target.closest('button[data-b]');if(!b)return;TB=b.dataset.b;store.set('mc_treeb',TB);$('tQ').value='';renderTree()});
 {const bi=$('tBud');bi.value=store.get('mc_treebud','')||'';bi.addEventListener('input',()=>{const v=tBud();store.set('mc_treebud',v?v.toLocaleString('fr-FR'):'');renderTree()});bi.addEventListener('blur',()=>{const v=tBud();bi.value=v?v.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' '):''})}
 $('tQ').addEventListener('input',renderTree);$('tOnly').addEventListener('change',renderTree);
+$('tGoals').addEventListener('click',e=>{const x=e.target.closest('.tgx');if(!x)return;TG.delete(x.dataset.g);saveTG();renderTree()});
 
 // ================= Monarch 2 : serveur et wipe =================
 {const si=$('srvIn');si.value=G.server||'';si.addEventListener('change',()=>{G.server=si.value.trim();saveG()});
@@ -1210,7 +1246,7 @@ $('tQ').addEventListener('input',renderTree);$('tOnly').addEventListener('change
  dlg.innerHTML='<div class="onbc glass cfm" style="text-align:left"><h2 id="wipeT" style="margin:0 0 8px">Nouveau serveur (wipe)</h2><p class="mute">Tu changes de serveur ou le serveur a été remis à zéro ? L\'appli efface :</p><ul class="mute" style="margin:0 0 10px;padding-left:18px"><li>les tables de culture (plantes, améliorations, timers) ;</li><li>les postes du laboratoire en cours ;</li><li>le n° de serveur.</li></ul><label class="lchk"><input type="checkbox" id="wipeHave" checked> Vider aussi mon suivi des collections (objets cochés)</label><label class="lchk"><input type="checkbox" id="wipeTree" checked> Vider aussi mon arbre (déblocages cochés)</label><p class="hint mute">Tes réglages, ton raccourci et tes corrections d\'objets sont gardés.</p><div class="row onbr"><button type="button" id="wipeX">Annuler</button><button type="button" class="pri" id="wipeGo">Tout remettre à zéro</button></div></div>';
  document.body.appendChild(dlg);
  $('wipeBtn').onclick=()=>{dlg.hidden=false;$('wipeX').focus()};$('wipeX').onclick=()=>dlg.hidden=true;dlg.addEventListener('keydown',e=>{if(e.key==='Escape')dlg.hidden=true});
- $('wipeGo').onclick=()=>{G={n:G.n||6,server:'',tables:Array.from({length:NT},blankTable)};saveG();LB.p.forEach(p=>{p.at=null;p.done=false});saveL();if($('wipeHave').checked){have={};store.set('rr_have',have);renderSets()}if($('wipeTree').checked){TD=new Set();saveT();renderTree()}si.value='';dlg.hidden=true;renderGrow();renderLab();renderHome();say('Nouveau serveur : tout est remis à zéro. Indique ton n° de serveur en haut à droite.','var(--ok)');si.focus()}}
+ $('wipeGo').onclick=()=>{G={n:G.n||6,server:'',tables:Array.from({length:NT},blankTable)};saveG();LB.p.forEach(p=>{p.at=null;p.done=false});saveL();if($('wipeHave').checked){have={};store.set('rr_have',have);renderSets()}if($('wipeTree').checked){TD=new Set();saveT();TG=new Set();saveTG();renderTree()}si.value='';dlg.hidden=true;renderGrow();renderLab();renderHome();say('Nouveau serveur : tout est remis à zéro. Indique ton n° de serveur en haut à droite.','var(--ok)');si.focus()}}
 
 // ================= Monarch 2 : accueil =================
 function saveLastScan(){const c={keep:0,use:0,sell:0,maybe:0};let val=0;dets.forEach(d=>{const v=vName(d.name);c[v.cls]=(c[v.cls]||0)+1;if(v.cls==='sell')val+=valOf(d.name)});store.set('mc_lastscan',{t:Date.now(),n:dets.length,keep:c.keep+c.maybe,use:c.use,sell:c.sell,val})}
