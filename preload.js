@@ -21,6 +21,7 @@ const desktop = {
     unregisterAll: async () => { for (const k in cbs) delete cbs[k]; return ipcRenderer.invoke('shortcut', 'unregisterAll'); }
   },
   notification: { show: o => ipcRenderer.invoke('notify', o) },
+  update: { check: () => ipcRenderer.invoke('upd', 'check'), apply: () => ipcRenderer.invoke('upd', 'apply') },
   window: { show: () => ipcRenderer.invoke('win', 'show'), hide: () => ipcRenderer.invoke('win', 'hide') }
 };
 contextBridge.exposeInMainWorld('claude', { use: async name => (name === 'desktop' ? desktop : null) });

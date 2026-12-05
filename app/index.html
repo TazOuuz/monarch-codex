@@ -1187,18 +1187,29 @@ function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'accueil';
 window.addEventListener('hashchange',route);route();
 function goScanner(){if(location.hash!=='#scanner'){location.hash='scanner'}}
 // ================= version & mises à jour =================
-const APP_VERSION='2.1.0';
-$('verNow').textContent=APP_VERSION;
-fetch(new URL('version.json',location.href)).then(r=>r.json()).then(j=>{if(j.v===APP_VERSION)$('verNotes').innerHTML=(j.notes||[]).map(n=>`<li>${esc(n)}</li>`).join('')}).catch(()=>{});
-let updShown=false;
+let APP_VERSION='';
+const vgt=(a,b)=>{const p=x=>String(x||'0').replace(/^v/,'').split('.').map(n=>parseInt(n,10)||0),x=p(a),y=p(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
+const verP=fetch(new URL('version.json',location.href)).then(r=>r.json()).then(j=>{APP_VERSION=j.v;$('verNow').textContent=j.v;$('verNotes').innerHTML=(j.notes||[]).map(n=>`<li>${esc(n)}</li>`).join('')}).catch(()=>{});
+const deskUpd=async()=>{try{if(!window.__exe||!window.claude)return null;const d=await window.claude.use('desktop');return d&&d.update?d.update:null}catch(e){return null}};
+let updShown=false,updMode='reload';
 async function checkUpdate(manual){
-  try{const r=await fetch(new URL('version.json',location.href).href+'?t='+Date.now(),{cache:'no-store'});const j=await r.json();
-    if(j.v&&j.v!==APP_VERSION){$('verState').textContent='version '+j.v+' disponible';$('updTxt').textContent='Version '+j.v+' : '+((j.notes||[])[0]||'améliorations')+'.';if(!updShown||manual){$('updToast').hidden=false;updShown=true}}
+  try{await verP;const U=await deskUpd();
+    if(U){const c=await U.check();
+      if(c.needExe){updMode='exe';$('verState').textContent='nouveau programme '+c.remote+' à télécharger';$('updTxt').textContent='Version '+c.remote+' : cette mise à jour demande de télécharger le nouveau fichier .exe.';$('updGo').textContent='Télécharger';if(!updShown||manual){$('updToast').hidden=false;updShown=true}return}
+      if(c.newer){updMode='apply';$('verState').textContent='version '+c.remote+' disponible';$('updTxt').textContent='Version '+c.remote+' : '+((c.notes||[])[0]||'améliorations')+'.';$('updGo').textContent='Mettre à jour';if(!updShown||manual){$('updToast').hidden=false;updShown=true}}
+      else if(manual)$('verState').textContent='à jour ✓';return}
+    const r=await fetch(new URL('version.json',location.href).href+'?t='+Date.now(),{cache:'no-store'});const j=await r.json();
+    if(j.v&&APP_VERSION&&vgt(j.v,APP_VERSION)){updMode='reload';$('verState').textContent='version '+j.v+' disponible';$('updTxt').textContent='Version '+j.v+' : '+((j.notes||[])[0]||'améliorations')+'.';if(!updShown||manual){$('updToast').hidden=false;updShown=true}}
     else if(manual){$('verState').textContent='à jour ✓'}}
-  catch(e){if(manual)$('verState').textContent='vérification impossible pour le moment'}
-}
+  catch(e){if(manual)$('verState').textContent='vérification impossible pour le moment'} }
+async function doUpdate(){
+  if(updMode==='exe'){window.open('https://github.com/TazOuuz/monarch-codex/releases/latest','_blank');return}
+  if(updMode==='apply'){const U=await deskUpd();if(U){const b=$('updGo');b.disabled=true;b.textContent='Téléchargement…';$('verState').textContent='téléchargement de la mise à jour…';
+    try{const r=await U.apply();if(r&&r.ok){location.reload();return}if(r&&r.needExe){updMode='exe';b.disabled=false;b.textContent='Télécharger';return}}catch(e){}
+    b.disabled=false;b.textContent='Réessayer';$('verState').textContent='mise à jour impossible pour le moment';return}}
+  location.reload()}
 $('reloadApp').onclick=()=>location.reload();
-$('updGo').onclick=()=>location.reload();
+$('updGo').onclick=doUpdate;
 $('updX').onclick=()=>{$('updToast').hidden=true};
 $('checkUpd').onclick=()=>checkUpdate(true);
 setInterval(()=>checkUpdate(false),5*60*1000);

@@ -1,4 +1,4 @@
-// Monarch Codex : programme Windows (Electron).
+// Monarch : programme Windows (Electron).
 // L'appli elle-même est dans app/ (le même index.html que la version Claude).
 // Ce fichier lui donne ce que l'app Claude lui fournissait : fichiers, capture (PowerShell), raccourci global, notifications.
 // Elle ne lit que l'image de l'écran : aucun accès au jeu.
@@ -9,15 +9,50 @@ const os = require('os');
 const { exec } = require('child_process');
 const { pathToFileURL } = require('url');
 
-// Adresse en ligne de l'appli (ex. une page GitHub) : si elle répond, les joueurs ont toujours la dernière version
-// sans réinstaller. Vide = on utilise la copie intégrée au programme.
+// Mises à jour sans réinstaller : la page (app/) est retéléchargée depuis GitHub quand une version plus récente
+// est publiée, et rangée dans le dossier de données. Le .exe n'est à remplacer que si version.json le demande (champ "exe").
 const REMOTE = '';
+const RAW = 'https://raw.githubusercontent.com/TazOuuz/monarch-codex/main/app/';
 
 // Garde le même dossier de données qu'avant le changement de nom (réglages, corrections, timers).
 app.setPath('userData', path.join(app.getPath('appData'), 'Monarch Codex'));
 
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
 const APP_DIR = path.join(__dirname, 'app');
+const UPD_DIR = path.join(app.getPath('userData'), 'app-maj');
+const pv = s => String(s || '0').replace(/^v/, '').split('.').map(n => parseInt(n, 10) || 0);
+const vgt = (a, b) => { const x = pv(a), y = pv(b); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
+const readV = async dir => { try { return JSON.parse(await fsp.readFile(path.join(dir, 'version.json'), 'utf8')); } catch (e) { return null; } };
+let useUpd = false;
+async function localVersion() {
+  const b = await readV(APP_DIR), u = await readV(UPD_DIR);
+  useUpd = !!(u && b && vgt(u.v, b.v));
+  return useUpd ? u : b;
+}
+async function remoteVersion() {
+  const r = await net.fetch(RAW + 'version.json?t=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+// télécharge la nouvelle page dans un dossier temporaire, puis remplace l'ancienne d'un coup
+async function applyUpdate(rv) {
+  const files = Array.isArray(rv.files) && rv.files.length ? rv.files : ['index.html', 'icons.json', 'thumbs.json'];
+  const tmp = UPD_DIR + '.tmp';
+  await fsp.rm(tmp, { recursive: true, force: true });
+  for (const f of files) {
+    if (f.includes('..') || path.isAbsolute(f)) continue;
+    const r = await net.fetch(RAW + f + '?v=' + encodeURIComponent(rv.v), { cache: 'no-store' });
+    if (!r.ok) throw new Error(f + ' : HTTP ' + r.status);
+    const out = path.join(tmp, f);
+    await fsp.mkdir(path.dirname(out), { recursive: true });
+    await fsp.writeFile(out, Buffer.from(await r.arrayBuffer()));
+  }
+  await fsp.writeFile(path.join(tmp, 'version.json'), JSON.stringify(rv));
+  await fsp.rm(UPD_DIR, { recursive: true, force: true });
+  await fsp.rename(tmp, UPD_DIR);
+  useUpd = true;
+}
+const exeTooOld = rv => !!(rv && rv.exe && vgt(rv.exe, app.getVersion()));
 const home = p => (p.startsWith('~/') || p.startsWith('~\\')) ? path.join(os.homedir(), p.slice(2)) : (path.isAbsolute(p) ? p : path.join(os.homedir(), p));
 let win;
 
@@ -35,36 +70,55 @@ async function createWindow() {
   // liens externes (Discord…) dans le navigateur
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('app://') && !(REMOTE && url.startsWith(REMOTE))) { e.preventDefault(); if (/^https:\/\//.test(url)) shell.openExternal(url); } });
+  // au lancement : si une version plus récente est publiée, on la récupère avant d'ouvrir (4 s max, sinon plus tard)
+  const lv = await localVersion();
+  try {
+    const rv = await Promise.race([remoteVersion(), new Promise((_, no) => setTimeout(() => no(new Error('lent')), 4000))]);
+    if (rv && rv.v && lv && vgt(rv.v, lv.v) && !exeTooOld(rv)) await Promise.race([applyUpdate(rv), new Promise((_, no) => setTimeout(() => no(new Error('lent')), 20000))]);
+  } catch (e) {}
   let url = 'app://local/index.html';
   if (REMOTE) { try { const r = await net.fetch(REMOTE + 'version.json', { cache: 'no-store' }); if (r.ok) url = REMOTE + 'index.html'; } catch (e) {} }
   await win.loadURL(url);
   setTimeout(checkUpdate, 4000);
 }
 
-// ---- nouvelle version publiée sur GitHub ? (une vérification par lancement) ----
-const RELEASES = 'https://api.github.com/repos/TazOuuz/monarch-codex/releases/latest';
-const newer = (a, b) => { const p = s => String(s).replace(/^v/, '').split('.').map(n => parseInt(n, 10) || 0); const x = p(a), y = p(b); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
+// ---- nouveau .exe nécessaire ? (seulement si version.json le demande avec "exe") ----
 async function checkUpdate() {
   try {
-    const r = await net.fetch(RELEASES, { headers: { 'Accept': 'application/vnd.github+json', 'User-Agent': 'Monarch' } });
-    if (!r.ok) return;
-    const rel = await r.json();
-    if (!rel || !rel.tag_name || !newer(rel.tag_name, app.getVersion())) return;
-    const exe = (rel.assets || []).find(a => /\.exe$/i.test(a.name));
+    const rv = await remoteVersion();
+    if (!exeTooOld(rv)) return;
     const { response } = await dialog.showMessageBox(win, {
       type: 'info', title: 'Monarch', buttons: ['Télécharger', 'Plus tard'], defaultId: 0, cancelId: 1,
-      message: 'Nouvelle version disponible : ' + rel.tag_name,
-      detail: 'Tu as la version ' + app.getVersion() + '. Télécharge la nouvelle, lance-la, puis supprime l\'ancien fichier .exe.\nTes réglages et tes corrections sont gardés.'
+      message: 'Nouvelle version du programme : ' + rv.v,
+      detail: 'Cette mise à jour demande de remplacer le fichier .exe (tu as la version ' + app.getVersion() + '). Télécharge la nouvelle, lance-la, puis supprime l\'ancien fichier.\nTes réglages, tes timers et tes corrections sont gardés.'
     });
-    if (response === 0) shell.openExternal(exe ? exe.browser_download_url : rel.html_url);
+    if (response === 0) shell.openExternal('https://github.com/TazOuuz/monarch-codex/releases/latest');
   } catch (e) {}
 }
+ipcMain.handle('upd', async (e, op) => {
+  const lv = await localVersion();
+  if (op === 'check') {
+    const rv = await remoteVersion();
+    return { local: lv && lv.v, remote: rv.v, notes: rv.notes || [], exe: app.getVersion(), needExe: exeTooOld(rv), newer: !!(lv && vgt(rv.v, lv.v)) };
+  }
+  if (op === 'apply') {
+    const rv = await remoteVersion();
+    if (exeTooOld(rv)) return { ok: false, needExe: true, remote: rv.v };
+    if (lv && !vgt(rv.v, lv.v)) return { ok: true, same: true, remote: rv.v };
+    await applyUpdate(rv);
+    return { ok: true, remote: rv.v };
+  }
+});
 
 app.whenReady().then(() => {
   protocol.handle('app', req => {
     const rel = decodeURIComponent(new URL(req.url).pathname).replace(/^\/+/, '') || 'index.html';
     const file = path.normalize(path.join(APP_DIR, rel));
     if (!file.startsWith(APP_DIR)) return new Response('', { status: 403 });
+    if (useUpd) {
+      const uf = path.normalize(path.join(UPD_DIR, rel));
+      if (uf.startsWith(UPD_DIR)) return fsp.access(uf).then(() => net.fetch(pathToFileURL(uf).toString()), () => net.fetch(pathToFileURL(file).toString()));
+    }
     return net.fetch(pathToFileURL(file).toString());
   });
   createWindow();
