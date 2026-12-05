@@ -25,7 +25,7 @@ Au premier lancement, Windows peut afficher « Windows a protégé votre PC » (
 
 - `app/` : l'appli (une page web autonome, la même que la version Claude).
 - `main.js`, `preload.js` : le programme Windows (Electron).
-- Nouvelle version : mettre à jour `app/`, changer `version` dans `package.json`, puis créer un tag `vX.Y.Z`. GitHub fabrique le `.exe` et publie la version tout seul (onglet Actions).
+- Nouvelle version : mettre à jour `app/`, changer `version` dans `package.json`, puis envoyer sur `main`. GitHub fabrique le `.exe` et publie la version tout seul (onglet Actions).
 - Fabriquer sur son PC : `Creer le programme.bat` (Node.js requis).
 
 Polices : Anton et Fira Sans, licence SIL Open Font (voir `app/fonts`).
