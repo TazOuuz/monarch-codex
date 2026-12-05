@@ -1,1 +1,1 @@
-{"v":"1.16.2","notes":["Programme Windows : prévient au lancement quand une nouvelle version est publiée, avec un bouton pour la télécharger","Téléchargement officiel : github.com/TazOuuz/monarch-codex/releases/latest"]}
+{"v":"1.16.3","notes":["« Signaler un problème » envoie maintenant la capture directement dans #codex-bugs sur le Discord Monarch","Si Discord est injoignable, le signalement est gardé sur le PC (Téléchargements › robrun-captures)"]}
