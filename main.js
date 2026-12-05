@@ -2,7 +2,7 @@
 // L'appli elle-même est dans app/ (le même index.html que la version Claude).
 // Ce fichier lui donne ce que l'app Claude lui fournissait : fichiers, capture (PowerShell), raccourci global, notifications.
 // Elle ne lit que l'image de l'écran : aucun accès au jeu.
-const { app, BrowserWindow, ipcMain, globalShortcut, Notification, shell, protocol, net, nativeImage } = require('electron');
+const { app, BrowserWindow, ipcMain, globalShortcut, Notification, shell, protocol, net, nativeImage, dialog } = require('electron');
 const path = require('path');
 const fsp = require('fs/promises');
 const os = require('os');
@@ -35,6 +35,26 @@ async function createWindow() {
   let url = 'app://local/index.html';
   if (REMOTE) { try { const r = await net.fetch(REMOTE + 'version.json', { cache: 'no-store' }); if (r.ok) url = REMOTE + 'index.html'; } catch (e) {} }
   await win.loadURL(url);
+  setTimeout(checkUpdate, 4000);
+}
+
+// ---- nouvelle version publiée sur GitHub ? (une vérification par lancement) ----
+const RELEASES = 'https://api.github.com/repos/TazOuuz/monarch-codex/releases/latest';
+const newer = (a, b) => { const p = s => String(s).replace(/^v/, '').split('.').map(n => parseInt(n, 10) || 0); const x = p(a), y = p(b); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
+async function checkUpdate() {
+  try {
+    const r = await net.fetch(RELEASES, { headers: { 'Accept': 'application/vnd.github+json', 'User-Agent': 'Monarch-Codex' } });
+    if (!r.ok) return;
+    const rel = await r.json();
+    if (!rel || !rel.tag_name || !newer(rel.tag_name, app.getVersion())) return;
+    const exe = (rel.assets || []).find(a => /\.exe$/i.test(a.name));
+    const { response } = await dialog.showMessageBox(win, {
+      type: 'info', title: 'Monarch Codex', buttons: ['Télécharger', 'Plus tard'], defaultId: 0, cancelId: 1,
+      message: 'Nouvelle version disponible : ' + rel.tag_name,
+      detail: 'Tu as la version ' + app.getVersion() + '. Télécharge la nouvelle, lance-la, puis supprime l\'ancien fichier .exe.\nTes réglages et tes corrections sont gardés.'
+    });
+    if (response === 0) shell.openExternal(exe ? exe.browser_download_url : rel.html_url);
+  } catch (e) {}
 }
 
 app.whenReady().then(() => {

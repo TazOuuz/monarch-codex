@@ -834,7 +834,7 @@ function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'scanner';
 window.addEventListener('hashchange',route);route();
 function goScanner(){if(location.hash&&location.hash!=='#scanner'){location.hash='scanner'}}
 // ================= version & mises à jour =================
-const APP_VERSION='1.16.1';
+const APP_VERSION='1.16.2';
 $('verNow').textContent=APP_VERSION;
 fetch(new URL('version.json',location.href)).then(r=>r.json()).then(j=>{if(j.v===APP_VERSION)$('verNotes').innerHTML=(j.notes||[]).map(n=>`<li>${esc(n)}</li>`).join('')}).catch(()=>{});
 let updShown=false;
