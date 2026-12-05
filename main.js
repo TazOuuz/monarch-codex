@@ -13,6 +13,9 @@ const { pathToFileURL } = require('url');
 // sans réinstaller. Vide = on utilise la copie intégrée au programme.
 const REMOTE = '';
 
+// Garde le même dossier de données qu'avant le changement de nom (réglages, corrections, timers).
+app.setPath('userData', path.join(app.getPath('appData'), 'Monarch Codex'));
+
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
 const APP_DIR = path.join(__dirname, 'app');
 const home = p => (p.startsWith('~/') || p.startsWith('~\\')) ? path.join(os.homedir(), p.slice(2)) : (path.isAbsolute(p) ? p : path.join(os.homedir(), p));
@@ -24,7 +27,7 @@ app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(
 async function createWindow() {
   win = new BrowserWindow({
     width: 1280, height: 900, minWidth: 720, minHeight: 600,
-    backgroundColor: '#0b0716', title: 'Monarch Codex',
+    backgroundColor: '#0b0716', title: 'Monarch',
     icon: nativeImage.createFromPath(path.join(APP_DIR, 'icon256.png')),
     autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: false }
@@ -43,13 +46,13 @@ const RELEASES = 'https://api.github.com/repos/TazOuuz/monarch-codex/releases/la
 const newer = (a, b) => { const p = s => String(s).replace(/^v/, '').split('.').map(n => parseInt(n, 10) || 0); const x = p(a), y = p(b); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
 async function checkUpdate() {
   try {
-    const r = await net.fetch(RELEASES, { headers: { 'Accept': 'application/vnd.github+json', 'User-Agent': 'Monarch-Codex' } });
+    const r = await net.fetch(RELEASES, { headers: { 'Accept': 'application/vnd.github+json', 'User-Agent': 'Monarch' } });
     if (!r.ok) return;
     const rel = await r.json();
     if (!rel || !rel.tag_name || !newer(rel.tag_name, app.getVersion())) return;
     const exe = (rel.assets || []).find(a => /\.exe$/i.test(a.name));
     const { response } = await dialog.showMessageBox(win, {
-      type: 'info', title: 'Monarch Codex', buttons: ['Télécharger', 'Plus tard'], defaultId: 0, cancelId: 1,
+      type: 'info', title: 'Monarch', buttons: ['Télécharger', 'Plus tard'], defaultId: 0, cancelId: 1,
       message: 'Nouvelle version disponible : ' + rel.tag_name,
       detail: 'Tu as la version ' + app.getVersion() + '. Télécharge la nouvelle, lance-la, puis supprime l\'ancien fichier .exe.\nTes réglages et tes corrections sont gardés.'
     });
@@ -91,7 +94,7 @@ ipcMain.handle('shortcut', (e, op, acc) => {
   if (op === 'unregister') return globalShortcut.unregister(acc);
   if (op === 'unregisterAll') return globalShortcut.unregisterAll();
 });
-ipcMain.handle('notify', (e, o) => { if (Notification.isSupported()) new Notification({ title: (o && o.title) || 'Monarch Codex', body: (o && o.body) || '' }).show(); });
+ipcMain.handle('notify', (e, o) => { if (Notification.isSupported()) new Notification({ title: (o && o.title) || 'Monarch', body: (o && o.body) || '' }).show(); });
 ipcMain.handle('win', (e, op) => {
   if (!win) return;
   if (op === 'show') { if (win.isMinimized()) win.restore(); win.show(); win.focus(); }

@@ -1,8 +1,8 @@
 {
-  "name": "monarch-codex",
-  "productName": "Monarch Codex",
-  "version": "1.16.3",
-  "description": "Monarch Codex : scanner et guide du butin Rob Run (outil non officiel du clan Monarch)",
+  "name": "monarch",
+  "productName": "Monarch",
+  "version": "2.0.0",
+  "description": "Monarch : les outils du clan Monarch (Rob Run et plus). Outil non officiel.",
   "main": "main.js",
   "private": true,
   "author": "Clan Monarch",
@@ -16,7 +16,7 @@
   },
   "build": {
     "appId": "fr.monarch.codex",
-    "productName": "Monarch Codex",
+    "productName": "Monarch",
     "files": [
       "main.js",
       "preload.js",
@@ -31,7 +31,7 @@
       "icon": "build/icon.png"
     },
     "portable": {
-      "artifactName": "Monarch-Codex-${version}.exe"
+      "artifactName": "Monarch-${version}.exe"
     }
   }
 }

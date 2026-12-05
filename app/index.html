@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Monarch Codex · Guide du butin Rob Run</title>
+<title>Monarch · Outils du clan</title>
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("mc_theme"))||"neon"}catch(e){document.documentElement.dataset.theme="neon"}</script>
 <style>
 @font-face{font-family:"Anton";src:url(fonts/anton.woff) format("woff");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Fira Sans";src:url(fonts/fira-Regular.woff) format("woff");font-weight:400;font-display:swap}
@@ -215,19 +216,225 @@ button.gold:hover::after{left:120%}
 .st{position:relative;overflow:hidden}.st::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,244,214,.12),transparent 40%);pointer-events:none}
 .disc{box-shadow:0 4px 18px #4a5bff55,inset 0 1px 0 rgba(255,236,170,.35)}
 .glass.toast{position:fixed}
+@font-face{font-family:"Inter";src:url(fonts/inter-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-SemiBold.woff) format("woff");font-weight:500 700;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-ExtraBold.woff) format("woff");font-weight:800 900;font-display:swap}
+/* ===== Monarch 2 : coquille commune (barre de jeux, en-tête de jeu, accueil, culture) ===== */
+:root{--surf:linear-gradient(140deg,rgba(255,255,255,.08),rgba(255,255,255,.02));--bd:rgba(255,255,255,.12);--acc:#8b5cf6;--accI:#fff;--gold2:#fbbf24;--fh:"Anton",Bahnschrift,Impact,sans-serif;--fb:"Fira Sans","Segoe UI",system-ui,sans-serif;--rad:18px;--railbg:rgba(255,255,255,.04);--ok:#5fd068;--plv:#5fd068;--plp:#b77bff;--plg:#ffcf3a}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rail{position:fixed;left:0;top:0;bottom:0;width:76px;z-index:30;display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 0;background:var(--railbg);border-right:1px solid var(--bd);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.rl{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;color:var(--mute);text-decoration:none;transition:transform .15s,box-shadow .15s,color .15s}
+.rl:hover{color:var(--ink);transform:translateY(-1px)}
+.rl.home img{width:44px;height:44px;border-radius:14px}
+.rl.game{background:linear-gradient(135deg,#ff6a3d,#ffc43a);color:#2a1200;font:800 15px var(--fb)}
+.rl[aria-current=page]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold2),0 0 22px color-mix(in srgb,var(--gold2) 50%,transparent);color:var(--ink)}
+.rl.home[aria-current=page]{box-shadow:0 0 0 2px var(--acc),0 0 22px color-mix(in srgb,var(--acc) 70%,transparent)}
+.rl.soon{border:1px dashed var(--bd);font-size:20px;cursor:default}
+.rsep{width:30px;height:1px;background:var(--bd)}
+.rbot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.rl.ic{width:44px;height:44px;border-radius:14px}.rl.dsc{color:#8c95ff}
+body{padding-left:76px}
+.gamebar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:14px max(3vw,14px);background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.gamebar[hidden]{display:none}
+.gt{font-size:30px!important;margin:0}
+.gamebar .tabs{margin-left:0}
+.srv{margin-left:auto;display:flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid var(--bd)}
+.sdot{width:8px;height:8px;border-radius:9px;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.srv input{width:130px;background:none;border:0;color:var(--ink);font:700 14px var(--fb);min-height:36px}
+.srv input:focus{outline:none}.srv:focus-within{box-shadow:0 0 0 2px var(--acc)}
+.srv button{min-height:34px;border-radius:999px;padding:0 12px;font-size:13px;color:#ffb3c7;background:rgba(255,80,120,.12);border:1px solid rgba(255,120,150,.4)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:14px;font-weight:800;text-decoration:none;cursor:pointer}
+.homegrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px}@media(max-width:980px){.homegrid{grid-template-columns:minmax(0,1fr)}}
+.homeL{display:flex;flex-direction:column;gap:20px}
+.hero{position:relative;overflow:hidden;min-height:320px;border-radius:calc(var(--rad) + 8px);padding:30px 34px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;background:radial-gradient(520px 300px at 80% 20%,color-mix(in srgb,var(--acc) 55%,transparent),transparent 65%),radial-gradient(400px 260px at 15% 0%,rgba(255,106,61,.32),transparent 70%),linear-gradient(180deg,#14102a,#0b0916);border:1px solid var(--bd)}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--acc) 12%,transparent) 0 1px,transparent 1px 48px),repeating-linear-gradient(0deg,color-mix(in srgb,var(--acc) 12%,transparent) 0 1px,transparent 1px 48px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%,transparent);mask-image:linear-gradient(180deg,transparent,#000 40%,transparent);pointer-events:none}
+.hero>*{position:relative}
+.kick{font:800 12px var(--fb);letter-spacing:.2em;color:color-mix(in srgb,var(--acc) 45%,#fff)}
+.heroT{font-family:var(--fh)!important;font-size:clamp(52px,7vw,80px)!important;line-height:.92!important;margin:0!important;background:none!important;-webkit-text-fill-color:currentColor;color:#fff!important;text-shadow:0 0 40px color-mix(in srgb,var(--acc) 80%,transparent)}
+.heroP{margin:0;color:#d4cbf3;font-size:17px}
+.heroA{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hb{background:#fff;color:#0b0716;border-radius:999px;box-shadow:0 0 30px rgba(255,255,255,.3)}
+kbd{font:700 13px var(--fb);color:var(--mute);border:1px solid var(--bd);border-radius:8px;padding:6px 10px;background:rgba(0,0,0,.25)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media(max-width:820px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{display:flex;align-items:center;gap:16px;padding:18px;border-radius:calc(var(--rad) + 2px);background:var(--surf);border:1px solid var(--bd);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--acc) 60%,transparent)}
+.tile b{display:block;font-size:16px}.tile span{font-size:13px;color:var(--mute)}
+.tile.rdy{border-color:color-mix(in srgb,var(--plg) 60%,transparent);box-shadow:0 0 24px color-mix(in srgb,var(--plg) 18%,transparent)}
+.ringv{--p:0;--c:var(--ok);width:76px;height:76px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),rgba(255,255,255,.08) 0);box-shadow:0 0 16px color-mix(in srgb,var(--c) 35%,transparent)}
+.ringv>i{width:62px;height:62px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:800 14px var(--fb);font-style:normal;font-variant-numeric:tabular-nums}
+.scanN{display:flex;gap:14px;font:800 26px var(--fb);font-variant-numeric:tabular-nums}.tile .scanN span{font-size:26px;color:inherit;line-height:1.1}
+.clanbox{border-radius:calc(var(--rad) + 8px);background:var(--surf);border:1px solid var(--bd);padding:22px;display:flex;flex-direction:column;gap:14px}
+.cbH{display:flex;align-items:center;gap:12px}.cbH img{width:46px;height:46px;border-radius:14px}.cbH b{display:block;font-size:18px}
+.ctag{font:800 12px var(--fb);letter-spacing:.14em;color:var(--gold2)}
+.mini{margin:6px 0 0;font:800 12px var(--fb)!important;letter-spacing:.18em;color:var(--mute);text-transform:none}
+.news{padding:13px 14px;border-radius:var(--rad);background:rgba(255,255,255,.04);font-size:14px;line-height:1.45;color:#d4cbf3}
+.dbtn{margin-top:auto;background:linear-gradient(90deg,#6d5cff,var(--acc));color:#fff;border-radius:999px;box-shadow:0 0 24px color-mix(in srgb,var(--acc) 45%,transparent)}
+.clanpage{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}@media(max-width:820px){.clanpage{grid-template-columns:minmax(0,1fr)}}
+.banner{height:420px;background:#141416;clip-path:polygon(0 0,100% 0,100% 86%,50% 100%,0 86%);display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:60px}
+.banner .ring{width:140px;height:140px;border-radius:50%;border:5px solid #f2c14e;display:grid;place-items:center}.banner img{width:110px;height:110px;border-radius:50%}
+.banner b{font:400 34px var(--fh);letter-spacing:.12em;color:#fff}.banner span{font:800 14px var(--fb);letter-spacing:.3em;color:#f2c14e}
+.kv{list-style:none;margin:0;padding:0;display:grid;gap:8px}.kv li{display:flex;justify-content:space-between;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.04)}.kv span{color:var(--mute)}
+.gsum{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;padding:18px 24px;border-radius:calc(var(--rad) + 4px);background:linear-gradient(90deg,color-mix(in srgb,var(--ok) 16%,transparent),color-mix(in srgb,var(--acc) 10%,transparent));border:1px solid var(--bd);margin-bottom:14px}
+.gsum .k{font:800 12px var(--fb);letter-spacing:.18em;color:color-mix(in srgb,var(--ok) 60%,#fff)}
+.gsum .big{font:800 28px var(--fb);font-variant-numeric:tabular-nums}
+.gsum .r{margin-left:auto;font-size:14px;color:var(--mute)}
+.gtools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.gcard{padding:16px;border-radius:calc(var(--rad) + 2px);background:var(--surf);border:1px solid var(--bd);display:flex;gap:16px;align-items:center}
+.gcard.rdy{border-color:color-mix(in srgb,var(--plg) 60%,transparent);box-shadow:0 0 26px color-mix(in srgb,var(--plg) 16%,transparent)}
+.gcard .gb{flex:1;display:flex;flex-direction:column;gap:10px}
+.gh{display:flex;align-items:center;gap:8px}.gh b{font-size:17px}
+.ups{margin-left:auto;display:flex;gap:6px}
+html .gcard .up{width:22px;height:22px;min-height:0;padding:0;border-radius:4px;transform:rotate(45deg);background:none;border:2px solid #4a4466}
+html .gcard .up[aria-pressed=true]{background:var(--gold2);border-color:var(--gold2);box-shadow:0 0 8px color-mix(in srgb,var(--gold2) 60%,transparent)}
+.pls{display:flex;gap:7px}
+html .gcard .pl{width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:1px dashed #4a4466;background:none}
+html .gcard .pl.v{background:radial-gradient(circle at 35% 30%,#fff9,var(--plv) 60%);border:2px solid var(--plv);box-shadow:0 0 10px color-mix(in srgb,var(--plv) 60%,transparent)}
+html .gcard .pl.p{background:radial-gradient(circle at 35% 30%,#fff9,var(--plp) 60%);border:2px solid var(--plp);box-shadow:0 0 10px color-mix(in srgb,var(--plp) 60%,transparent)}
+html .gcard .pl.g{background:radial-gradient(circle at 35% 30%,#fff9,var(--plg) 60%);border:2px solid var(--plg);box-shadow:0 0 10px color-mix(in srgb,var(--plg) 60%,transparent)}
+.gact{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gact button{min-height:38px;border-radius:999px;font-size:14px}
+.gact .go{background:#fff;color:#0b0716;border-color:#fff}.gact .gold{background:var(--plg);color:#1a1200;border-color:var(--plg)}
+.lname,.ldur{background:rgba(0,0,0,.3);border:1px solid var(--bd);color:var(--ink);border-radius:10px;padding:7px 10px;font:600 14px var(--fb)}
+.lname{flex:1;min-width:0}.ldur{width:84px}
+.gcfg .cfgrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}@media(max-width:700px){.gcfg .cfgrow{grid-template-columns:minmax(0,1fr)}}
+.gcfg label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.gcfg input{background:rgba(0,0,0,.3);border:1px solid var(--bd);color:var(--ink);border-radius:10px;padding:8px 10px;font:600 15px var(--fb)}
+.thm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.thm button{min-height:86px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;padding:12px;border-radius:14px;text-align:left;border:2px solid transparent}
+.thm button[aria-pressed=true]{border-color:var(--gold2)}
+.thm button small{font-weight:400;font-size:12px;opacity:.8}
+.thm .t-neon{background:radial-gradient(120px 80px at 80% 10%,#9b6bff99,transparent),#07060d;color:#fff}
+.thm .t-verre{background:linear-gradient(140deg,#3a1d8a,#1d2a8f);color:#fff}
+.thm .t-ban{background:repeating-linear-gradient(135deg,#ffffff08 0 2px,transparent 2px 14px),#1a1a1d;color:#fff;border-left:5px solid #c6ff3d}
+.cfm p{margin:0 0 10px}
+
+/* ===== Thème Néon (par défaut) ===== */
+html[data-theme=neon]{--bg:#07060d;--panel:#0f0c1d;--line:#221c3d;--ink:#eeeaff;--mute:#9d93c7;--surf:#0f0c1d;--bd:#221c3d;--acc:#9b6bff;--gold2:#ffc43a;--fh:"Inter",system-ui,sans-serif;--fb:"Inter","Segoe UI",system-ui,sans-serif;--rad:18px;--railbg:#0c0a16;--ok:#5fe08a;--plv:#5fe08a;--plg:#ffc43a}
+html[data-theme=neon] body{font-family:var(--fb);background:radial-gradient(700px 420px at 75% -12%,rgba(155,107,255,.22),transparent 65%),#07060d;background-attachment:fixed}
+html[data-theme=neon] h1,html[data-theme=neon] h2,html[data-theme=neon] .view>h2,html[data-theme=neon] .drop .big,html[data-theme=neon] .set header b{font-family:var(--fh);font-weight:800;letter-spacing:-.02em;text-transform:none}
+html[data-theme=neon] .view>h2,html[data-theme=neon] .view .h2{background:none;-webkit-text-fill-color:currentColor;color:#fff}
+html[data-theme=neon] .st b{font-family:var(--fb);font-weight:800}
+html[data-theme=neon] .glass,html[data-theme=neon] .v,html[data-theme=neon] .set,html[data-theme=neon] .tier,html[data-theme=neon] .dbar{background:#0f0c1d;border-color:#221c3d;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+html[data-theme=neon] .glass::before,html[data-theme=neon] .glass::after{display:none}
+html[data-theme=neon] button,html[data-theme=neon] select{border-radius:999px;background:#15112a;border-color:#2a2350}
+html[data-theme=neon] button.pri{background:#fff;color:#0b0716}
+html[data-theme=neon] .tabs{background:none;border:0;padding:0;gap:6px}
+html[data-theme=neon] .tabs a{border-radius:999px;background:#100d1f;border:1px solid #221c3d;font-size:14px;padding:8px 16px}
+html[data-theme=neon] .tabs a[aria-current=page]{background:#fff;color:#0b0716;box-shadow:0 0 20px rgba(255,255,255,.3);border-color:#fff}
+html[data-theme=neon] .drop{background:#0b0916;border-color:#2f2856}
+html[data-theme=neon] .halo{background:radial-gradient(circle,rgba(155,107,255,.55),transparent 70%)}
+
+/* ===== Thème Bannière ===== */
+html[data-theme=banniere]{--bg:#151517;--panel:#1a1a1d;--line:#2c2c31;--ink:#ececef;--mute:#9a9aa2;--surf:#1a1a1d;--bd:rgba(255,255,255,.08);--acc:#a463f2;--gold2:#f2c14e;--fh:"Anton",Bahnschrift,Impact,sans-serif;--rad:3px;--railbg:#111113;--ok:#c6ff3d;--plv:#5fd068;--plp:#a463f2;--plg:#f2c14e}
+html[data-theme=banniere] body{background:repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 2px,transparent 2px 22px),linear-gradient(160deg,#2a2a2e,#151517 60%);background-attachment:fixed}
+html[data-theme=banniere] h1,html[data-theme=banniere] h2,html[data-theme=banniere] .heroT{text-transform:uppercase;letter-spacing:.04em}
+html[data-theme=banniere] .view>h2,html[data-theme=banniere] .view .h2{background:none;-webkit-text-fill-color:currentColor;color:#fff}
+html[data-theme=banniere] .glass,html[data-theme=banniere] .v,html[data-theme=banniere] .set,html[data-theme=banniere] .tier,html[data-theme=banniere] .dbar,html[data-theme=banniere] .stage{background:#1a1a1d;border-color:rgba(255,255,255,.08);border-radius:3px;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+html[data-theme=banniere] .glass::before,html[data-theme=banniere] .glass::after{display:none}
+html[data-theme=banniere] button,html[data-theme=banniere] select,html[data-theme=banniere] .btn{border-radius:2px}
+html[data-theme=banniere] button.pri,html[data-theme=banniere] .hb,html[data-theme=banniere] .gact .go{background:#c6ff3d;color:#141416;border-color:#c6ff3d;box-shadow:none}
+html[data-theme=banniere] .tabs{background:none;border:0;padding:0;gap:6px}
+html[data-theme=banniere] .tabs a{border-radius:0;background:#1d1d20;border-left:4px solid #3a3a40}
+html[data-theme=banniere] .tabs a[aria-current=page]{background:#26262a;color:#fff;border-left-color:#c6ff3d;box-shadow:none}
+html[data-theme=banniere] .rl,html[data-theme=banniere] .rl.home img{border-radius:4px}
+html[data-theme=banniere] .gcard,html[data-theme=banniere] .tile{border-left:6px solid #c6ff3d}
+html[data-theme=banniere] .gcard.rdy,html[data-theme=banniere] .tile.rdy{border-left-color:#f2c14e}
+html[data-theme=banniere] .hero{background:linear-gradient(115deg,#1a1a1d 40%,#232327);border-left:10px solid #a463f2}
+html[data-theme=banniere] .hero::before{display:none}
+html[data-theme=banniere] .heroT{text-shadow:none}
+html[data-theme=banniere] .gcard .pl{border-radius:2px;height:38px}
+html[data-theme=banniere] .dbtn{background:#a463f2;border-radius:2px;box-shadow:none}
+html[data-theme=banniere] .srv{border-radius:2px;border-left:4px solid #a463f2}
+html[data-theme=banniere] .drop{background:#1a1a1d;border-radius:3px}
 </style>
-<header class="topbar glass">
-  <div class="brand"><img src="logo.png" alt="Logo du clan Monarch"><div><span class="clan">CLAN MONARCH <b class="tag">MRCH</b> · ROB RUN</span><h1>Codex <em>du butin</em></h1></div></div>
-  <nav class="tabs" aria-label="Sections">
+<nav class="rail" aria-label="Monarch">
+  <a href="#accueil" class="rl home" data-g="accueil" title="Accueil Monarch"><img src="logo.png" alt="Accueil Monarch"></a>
+  <span class="rsep" aria-hidden="true"></span>
+  <a href="#scanner" class="rl game" data-g="robrun" title="Rob Run" aria-label="Rob Run">RR</a>
+  <span class="rl soon" role="img" title="Prochain jeu : bientôt" aria-label="Prochain jeu, bientôt">+</span>
+  <div class="rbot">
+    <a href="#clan" class="rl ic" data-g="clan" title="Clan Monarch" aria-label="Clan Monarch"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.5 3.5 5.2"/></svg></a>
+    <a href="#reglages" class="rl ic" data-g="reglages" title="Réglages et aide" aria-label="Réglages et aide"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></a>
+    <a href="https://discord.gg/awCgY63xzs" class="rl ic dsc" target="_blank" rel="noopener" title="Discord du clan" aria-label="Discord du clan"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.6 3.6c-.5.4-1.2 0-1.2-.6V16A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg></a>
+  </div>
+</nav>
+<header class="gamebar" id="gamebar">
+  <h1 class="gt">Rob Run</h1>
+  <nav class="tabs" aria-label="Outils Rob Run">
     <a href="#scanner" data-v="scanner">Scanner</a>
     <a href="#collections" data-v="collections">Collections</a>
     <a href="#objets" data-v="objets">Objets</a>
     <a href="#recherche" data-v="recherche">Recherche</a>
-    <a href="#reglages" data-v="reglages">Réglages & aide</a>
+    <a href="#culture" data-v="culture">Culture</a>
+    <a href="#labo" data-v="labo">Labo</a>
   </nav>
-  <a class="disc" href="https://discord.gg/awCgY63xzs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.6 3.6c-.5.4-1.2 0-1.2-.6V16h0A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/><circle cx="9" cy="9.6" r="1.4" fill="#5b3df5"/><circle cx="15" cy="9.6" r="1.4" fill="#5b3df5"/></svg><span>Discord du clan</span></a>
+  <div class="srv" title="Le serveur sur lequel tu joues"><span class="sdot" aria-hidden="true"></span><label for="srvIn" class="sr">Serveur de jeu</label><input id="srvIn" type="text" maxlength="24" placeholder="N° du serveur" autocomplete="off"><button type="button" id="wipeBtn">Wipe</button></div>
 </header>
+
 <main class="wrap">
+  <section class="view" id="v-accueil" data-view="accueil" hidden>
+    <div class="homegrid">
+      <div class="homeL">
+        <section class="hero" aria-label="Rob Run">
+          <span class="kick">MONARCH · JEU ACTIF</span>
+          <h2 class="heroT">Rob Run</h2>
+          <p class="heroP" id="hello">Ton butin t'attend.</p>
+          <div class="heroA"><a class="btn hb" href="#scanner">Scanner un coffre</a><kbd id="hKey">Ctrl + Maj + S</kbd></div>
+        </section>
+        <div class="tiles">
+          <a class="tile" href="#culture" id="tCult"></a>
+          <a class="tile" href="#labo" id="tLab"></a>
+          <a class="tile" href="#scanner" id="tScan"></a>
+        </div>
+      </div>
+      <aside class="clanbox" aria-label="Clan Monarch">
+        <div class="cbH"><img src="logo.png" alt=""><div><b>Clan Monarch</b><span class="ctag">[MRCH]</span></div></div>
+        <h3 class="mini">NOUVEAUTÉS</h3>
+        <div id="hNews"></div>
+        <a class="btn dbtn" href="https://discord.gg/awCgY63xzs" target="_blank" rel="noopener">Ouvrir le Discord</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="view" id="v-clan" data-view="clan" hidden>
+    <h2>Clan Monarch</h2>
+    <div class="clanpage">
+      <div class="banner" aria-hidden="true"><div class="ring"><img src="logo.png" alt=""></div><b>MONARCH</b><span>[ MRCH ]</span></div>
+      <div class="glass card">
+        <h3 style="margin:0 0 10px">Le clan</h3>
+        <ul class="kv"><li><span>Nom</span><b>MONARCH</b></li><li><span>Tag</span><b>MRCH</b></li><li><span>Langue</span><b>Français</b></li><li><span>Entrée</span><b>Sur demande</b></li><li><span>Jeu</span><b>Rob Run (Steam)</b></li></ul>
+        <h3 style="margin:18px 0 10px">Sur Discord</h3>
+        <p class="mute" style="margin:0 0 10px">Le lien de téléchargement et les nouvelles versions sont dans <b>#codex-app</b>. Les signalements de l'appli arrivent dans <b>#codex-bugs</b>.</p>
+        <a class="btn dbtn" href="https://discord.gg/awCgY63xzs" target="_blank" rel="noopener">Rejoindre le Discord Monarch</a>
+        <p class="hint mute" style="margin:14px 0 0">Bientôt : voir sur quel serveur jouent les membres du clan.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-culture" data-view="culture" hidden>
+    <div class="gsum" id="gSum"></div>
+    <div class="gtools">
+      <label class="lrow" style="margin:0">Tables <select id="gN" aria-label="Nombre de tables"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option></select></label>
+      <span class="hint mute">Clique sur un emplacement pour choisir la plante (vide › verte › violette › dorée), sur un losange pour une amélioration, puis sur <b>Planté</b>.</span>
+    </div>
+    <div class="ggrid" id="gGrid"></div>
+    <details class="adv glass card" style="margin-top:16px"><summary>Durées et améliorations (valeurs provisoires, à confirmer)</summary>
+      <div class="advin gcfg">
+        <p class="hint mute" style="margin:0 0 10px">En attendant les vraies valeurs du jeu, règle-les ici. Le temps d'une table = la plante la plus longue, réduit par ses améliorations.</p>
+        <div class="cfgrow"><label>Pousse verte (min) <input type="number" min="1" max="10000" id="gdv"></label><label>Pousse violette (min) <input type="number" min="1" max="10000" id="gdp"></label><label>Pousse dorée (min) <input type="number" min="1" max="10000" id="gdg"></label></div>
+        <div class="cfgrow"><label>Amélioration 1 (%) <input type="number" min="0" max="90" id="gu0"></label><label>Amélioration 2 (%) <input type="number" min="0" max="90" id="gu1"></label><label>Amélioration 3 (%) <input type="number" min="0" max="90" id="gu2"></label></div>
+        <div class="cfgrow"><label>Valeur verte ($) <input type="number" min="0" id="gvv"></label><label>Valeur violette ($) <input type="number" min="0" id="gvp"></label><label>Valeur dorée ($) <input type="number" min="0" id="gvg"></label></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="view" id="v-labo" data-view="labo" hidden>
+    <div class="gsum" id="lSum"></div>
+    <div class="gtools"><button type="button" id="lAdd">Ajouter un poste</button><span class="hint mute">Donne une durée à chaque poste, puis <b>Lancé</b> : l'appli te prévient quand c'est prêt, même après un redémarrage.</span></div>
+    <div class="ggrid" id="lGrid"></div>
+  </section>
+
   <section class="view" id="v-scanner" data-view="scanner">
     <div class="dbar" id="dbar" hidden></div>
     <div class="drop" id="drop" tabindex="0" role="button" aria-label="Déposer une capture d'écran">
@@ -294,6 +501,10 @@ button.gold:hover::after{left:120%}
   <section class="view" id="v-reglages" data-view="reglages" hidden>
     <h2>Réglages & aide</h2>
     <div class="cols">
+      <div class="glass card">
+        <h3 style="margin:0 0 10px">Apparence</h3>
+        <div class="thm" id="thm" role="group" aria-label="Thème de l'appli"><button type="button" class="t-neon" data-t="neon" aria-pressed="false"><b>Néon</b><small>Nuit, néons violets</small></button><button type="button" class="t-verre" data-t="verre" aria-pressed="false"><b>Couronne de verre</b><small>Verre dépoli, reflets dorés</small></button><button type="button" class="t-ban" data-t="banniere" aria-pressed="false"><b>Bannière</b><small>Héraldique, style du jeu</small></button></div>
+      </div>
       <div class="glass card">
         <h3 style="margin:0 0 6px">Réglages de la détection</h3>
         <p class="hint mute" style="margin:0 0 8px">L'appli se cale toute seule sur la grille du jeu, quelle que soit ta résolution. Ces réglages ne servent qu'en cas de souci.</p>
@@ -770,7 +981,7 @@ function play(kind){const a=actx();if(!a||!kind||AL.vol<=0)return;const t=a.curr
   else if(kind==='soft'){tone(a,880,t,.5,'sine',.25);tone(a,1320,t+.1,.6,'sine',.15)}
   else if(kind==='done'){tone(a,660,t,.18,'sine',.18);tone(a,990,t+.09,.25,'sine',.14)}}
 function bigOnes(){if(!AL.thr)return[];const m=new Map();dets.forEach(d=>{const v=valOf(d.name);d.big=v>=AL.thr;if(d.big)m.set(d.name,{v,c:(m.get(d.name)?.c||0)+1})});return[...m].sort((a,b)=>b[1].v-a[1].v)}
-function afterAnalyse(){const big=bigOnes();if(unk.length){const w=results.querySelector('.wrap')||results;const el=document.createElement('div');el.className='unkal';el.innerHTML=`<span style="font-size:24px">❓</span><div><b>${unk.length} objet${unk.length>1?'s':''} non reconnu${unk.length>1?'s':''}</b><br><span class="mute">Clique sur les cadres en pointillés « ? » : l'appli propose les objets les plus ressemblants et retient ton choix.</span></div>`;w.insertBefore(el,w.children[1]||null)}if(big.length){play(AL.snd);const el=document.createElement('div');el.className='bigal';el.innerHTML=`<span class="ic">💰</span><div><b>${big.length>1?big.length+' objets de valeur repérés':'Objet de valeur repéré'}</b><span>${big.slice(0,6).map(([n,o])=>esc(n)+(o.c>1?' ×'+o.c:'')+' · '+money(o.v)).join(' &nbsp;·&nbsp; ')}${big.length>6?' &nbsp;· et '+(big.length-6)+' autres':''}</span></div>`;const w=results.querySelector('.wrap');if(w)w.insertBefore(el,w.children[1]||null)}else if(AL.done&&dets.length)play('done');draw();return big}
+function afterAnalyse(){try{saveLastScan()}catch(e){}const big=bigOnes();if(unk.length){const w=results.querySelector('.wrap')||results;const el=document.createElement('div');el.className='unkal';el.innerHTML=`<span style="font-size:24px">❓</span><div><b>${unk.length} objet${unk.length>1?'s':''} non reconnu${unk.length>1?'s':''}</b><br><span class="mute">Clique sur les cadres en pointillés « ? » : l'appli propose les objets les plus ressemblants et retient ton choix.</span></div>`;w.insertBefore(el,w.children[1]||null)}if(big.length){play(AL.snd);const el=document.createElement('div');el.className='bigal';el.innerHTML=`<span class="ic">💰</span><div><b>${big.length>1?big.length+' objets de valeur repérés':'Objet de valeur repéré'}</b><span>${big.slice(0,6).map(([n,o])=>esc(n)+(o.c>1?' ×'+o.c:'')+' · '+money(o.v)).join(' &nbsp;·&nbsp; ')}${big.length>6?' &nbsp;· et '+(big.length-6)+' autres':''}</span></div>`;const w=results.querySelector('.wrap');if(w)w.insertBefore(el,w.children[1]||null)}else if(AL.done&&dets.length)play('done');draw();return big}
 function bigText(){const big=dets.filter(d=>d.big);if(!big.length)return'';const top=big.reduce((a,b)=>valOf(b.name)>valOf(a.name)?b:a);return '💰 '+top.name+' ('+money(valOf(top.name))+')'+(big.length>1?' +'+(big.length-1):'')+' · '}
 {const t=$('aThr'),sn=$('aSnd'),vo=$('aVol'),dn=$('aDone'),nt=$('aNotif');t.value=String(AL.thr);if(t.value==='')t.value='50000';sn.value=AL.snd;vo.value=AL.vol;dn.checked=AL.done;nt.checked=AL.notif;
  t.onchange=()=>{AL.thr=+t.value;saveAL();if(dets.length){renderResults();afterAnalyse()}};sn.onchange=()=>{AL.snd=sn.value;saveAL();play(AL.snd)};vo.oninput=()=>{AL.vol=+vo.value;saveAL()};vo.onchange=()=>play(AL.snd||'soft');
@@ -779,7 +990,7 @@ function bigText(){const big=dets.filter(d=>d.big);if(!big.length)return'';const
 
 // ================= guide de démarrage =================
 {const P=[
- ['Bienvenue dans le Codex du butin','L\'appli regarde ton coffre ou ton inventaire et te dit, objet par objet, quoi <b>garder</b> pour la table de collection et quoi <b>vendre</b>.<ul><li>Elle lit seulement l\'image de ton écran : elle ne touche jamais au jeu.</li><li>Tout se passe sur ton PC, sans compte ni connexion.</li></ul>'],
+ ['Bienvenue dans Monarch','Les outils du clan Monarch. Pour Rob Run : l\'appli regarde ton coffre ou ton inventaire et te dit, objet par objet, quoi <b>garder</b> pour la table de collection et quoi <b>vendre</b>. Elle suit aussi tes tables de culture et ton labo.<ul><li>Elle lit seulement l\'image de ton écran : elle ne touche jamais au jeu.</li><li>Tout se passe sur ton PC, sans compte ni connexion.</li></ul>'],
  ['1 · Ouvre un coffre en jeu','Ouvre un coffre de véhicule, une caisse ou ton inventaire, <b>en plein écran</b>. L\'appli trouve toute seule la grille, quelle que soit ta résolution.'],
  ['2 · Capture','<ul><li>Appuie sur <b>Ctrl + Maj + S</b> en jeu : l\'appli capture Rob Run et affiche le tri (raccourci modifiable dans Réglages).</li><li>Ou fais une capture d\'écran (Impr. écran), puis <b>Ctrl + V</b> dans l\'onglet Scanner.</li></ul>'],
  ['3 · Lis les couleurs','<ul><li><span class="sw" style="background:#2f7bff"></span><b>Bleu</b> : à garder pour une collection</li><li><span class="sw" style="background:#ff9a1f"></span><b>Orange</b> : pour un palier pas encore débloqué</li><li><span class="sw" style="background:#fff"></span><b>Blanc</b> : utile (arme, soin, outil, clé…)</li><li><span class="sw" style="background:#ff2bd6"></span><b>Rose</b> : à vendre, avec le prix</li><li><span class="sw" style="background:#ffd23f"></span><b>Halo doré</b> : objet de grande valeur</li><li><span class="sw" style="border:2px dashed #5ff2ff"></span><b>« ? »</b> : objet pas reconnu, clique dessus pour l\'identifier</li></ul>']];
@@ -825,16 +1036,116 @@ function renderItems(){
 }
 ['oq','oCat','oVer','oSort'].forEach(id=>{const el=$(id);el.addEventListener(id==='oq'?'input':'change',renderItems)});
 
+
+// ================= Monarch 2 : thèmes =================
+const THEMES={neon:'Néon',verre:'Couronne de verre',banniere:'Bannière'};
+let THEME=store.get('mc_theme','neon');if(!THEMES[THEME])THEME='neon';
+const applyTheme=t=>{THEME=t;document.documentElement.dataset.theme=t;store.set('mc_theme',t);document.querySelectorAll('#thm button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)))};
+applyTheme(THEME);
+$('thm').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)applyTheme(b.dataset.t)});
+
+// ================= Monarch 2 : temps et notifications =================
+const fmtDur=ms=>{if(ms<=0)return'0 min';const m=Math.ceil(ms/60000),h=Math.floor(m/60),r=m%60;return h?h+' h '+String(r).padStart(2,'0'):r+' min'};
+const fmtRing=ms=>{const m=Math.ceil(ms/60000),h=Math.floor(m/60);return h+':'+String(m%60).padStart(2,'0')};
+async function notifyReady(txt){say(txt,'var(--ok)');play(AL.snd||'chime');try{const D=window.__dsk;if(D&&D.notification&&AL.notif!==false)await D.notification.show({body:'Monarch · '+txt})}catch(e){}}
+
+// ================= Monarch 2 : salle de culture =================
+const NT=6,NP=6,PL=['','v','p','g'],PLN={'':'vide',v:'verte',p:'violette',g:'dorée'};
+const blankTable=()=>({plants:Array(NP).fill(''),ups:[0,0,0],at:null,done:false});
+let G=store.get('mc_grow',null);if(!G||!Array.isArray(G.tables))G={n:6,server:'',tables:[]};while(G.tables.length<NT)G.tables.push(blankTable());
+let GP=Object.assign({dur:{v:240,p:360,g:480},up:[10,10,10],val:{v:0,p:0,g:0}},store.get('mc_growp',{}));
+const saveG=()=>store.set('mc_grow',G),saveGP=()=>store.set('mc_growp',GP);
+const tDur=t=>{const ks=t.plants.filter(Boolean);if(!ks.length)return 0;const base=Math.max(...ks.map(k=>+GP.dur[k]||0));const sp=t.ups.reduce((s,u,i)=>s+(u?+GP.up[i]||0:0),0);return Math.max(1,base*(1-Math.min(90,sp)/100))*60000};
+const tLeft=t=>t.at?t.at+tDur(t)-Date.now():null;
+const tVal=t=>t.plants.reduce((s,k)=>s+(k?+GP.val[k]||0:0),0);
+function gState(t){if(!t.at)return t.plants.some(Boolean)?'set':'empty';return tLeft(t)<=0?'ready':'grow'}
+function renderGrow(){
+  const grid=$('gGrid');if(!grid)return;const n=G.n||6;$('gN').value=String(n);
+  grid.innerHTML=G.tables.slice(0,n).map((t,i)=>{const st=gState(t),left=tLeft(t),d=tDur(t),pct=st==='grow'?Math.max(2,Math.min(100,100-left/d*100)):st==='ready'?100:0;
+    const col=st==='ready'?'var(--plg)':st==='grow'?'var(--ok)':'rgba(255,255,255,.15)';
+    const ring=st==='ready'?'PRÊTE':st==='grow'?fmtRing(left):st==='set'?fmtRing(d):'VIDE';
+    const act=st==='ready'?`<button type="button" class="gold" data-a="harv" data-i="${i}">Marquer récolté</button>`:st==='grow'?`<button type="button" data-a="harv" data-i="${i}">Récolté en avance</button><span class="hint mute">prête à ${new Date(t.at+d).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</span>`:`<button type="button" class="go" data-a="plant" data-i="${i}" ${st==='empty'?'disabled':''}>Marquer planté</button>`;
+    const v=tVal(t);
+    return `<article class="gcard ${st==='ready'?'rdy':''}"><div class="ringv" style="--p:${pct};--c:${col}" aria-hidden="true"><i>${ring}</i></div><div class="gb">
+      <div class="gh"><b>Table ${i+1}</b>${v?`<span class="hint mute">${money(v)}</span>`:''}<div class="ups" role="group" aria-label="Améliorations de la table ${i+1}">${t.ups.map((u,k)=>`<button type="button" class="up" data-a="up" data-i="${i}" data-k="${k}" aria-pressed="${!!u}" aria-label="Amélioration ${k+1}${u?' installée':''}" title="Amélioration ${k+1} : ${GP.up[k]} %"></button>`).join('')}</div></div>
+      <div class="pls" role="group" aria-label="Plantes de la table ${i+1}">${t.plants.map((p,k)=>`<button type="button" class="pl ${p}" data-a="pl" data-i="${i}" data-k="${k}" aria-label="Emplacement ${k+1} : ${PLN[p]}" title="${PLN[p]}"></button>`).join('')}</div>
+      <div class="gact">${act}</div></div></article>`}).join('');
+  renderGrowSum();
+}
+function nextOf(list,leftFn){let best=null;list.forEach((t,i)=>{const l=leftFn(t);if(l!==null&&(best===null||l<best.l))best={i,l}});return best}
+function renderGrowSum(){const n=G.n||6,tab=G.tables.slice(0,n),act=tab.filter(t=>t.at).length,rdy=tab.filter(t=>gState(t)==='ready').length,nx=nextOf(tab,t=>t.at&&tLeft(t)>0?tLeft(t):null);
+  $('gSum').innerHTML=rdy?`<span class="k" style="color:var(--plg)">À RÉCOLTER</span><span class="big">${rdy} table${rdy>1?'s':''} prête${rdy>1?'s':''}</span>${nx?`<span class="mute">puis table ${nx.i+1} dans ${fmtDur(nx.l)}</span>`:''}<span class="r">${act} table${act>1?'s':''} sur ${n} en cours</span>`:nx?`<span class="k">PROCHAINE RÉCOLTE</span><span class="big">Table ${nx.i+1} · ${fmtDur(nx.l)}</span><span class="r">${act} table${act>1?'s':''} sur ${n} en cours</span>`:`<span class="k">SALLE DE CULTURE</span><span class="big">Aucune table en cours</span><span class="r">Choisis les plantes d'une table, puis « Marquer planté ».</span>`}
+$('gGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.dataset.i,t=G.tables[i],k=+b.dataset.k;
+  if(b.dataset.a==='pl'){t.plants[k]=PL[(PL.indexOf(t.plants[k])+1)%PL.length]}
+  else if(b.dataset.a==='up'){t.ups[k]=t.ups[k]?0:1}
+  else if(b.dataset.a==='plant'){t.at=Date.now();t.done=false}
+  else if(b.dataset.a==='harv'){t.at=null;t.done=false}
+  saveG();renderGrow();renderHome();const again=$('gGrid').querySelector(`button[data-a="${b.dataset.a==='plant'?'harv':b.dataset.a==='harv'?'plant':b.dataset.a}"][data-i="${i}"]${b.dataset.k?`[data-k="${k}"]`:''}`);if(again)again.focus()});
+$('gN').addEventListener('change',()=>{G.n=+$('gN').value;saveG();renderGrow();renderHome()});
+[['gdv','dur','v'],['gdp','dur','p'],['gdg','dur','g'],['gu0','up',0],['gu1','up',1],['gu2','up',2],['gvv','val','v'],['gvp','val','p'],['gvg','val','g']].forEach(([id,o,k])=>{const el=$(id);el.value=GP[o][k];el.addEventListener('change',()=>{const v=Math.max(0,+el.value||0);GP[o][k]=v;saveGP();renderGrow();renderHome()})});
+
+// ================= Monarch 2 : laboratoire =================
+let LB=store.get('mc_lab',null);if(!LB||!Array.isArray(LB.p))LB={p:[{name:'Poste 1',dur:60,at:null,done:false},{name:'Poste 2',dur:60,at:null,done:false}]};
+const saveL=()=>store.set('mc_lab',LB);
+const lLeft=p=>p.at?p.at+p.dur*60000-Date.now():null;
+function renderLab(){const grid=$('lGrid');if(!grid)return;
+  grid.innerHTML=LB.p.map((p,i)=>{const l=lLeft(p),st=!p.at?'idle':l<=0?'ready':'run',pct=st==='run'?Math.max(2,100-l/(p.dur*60000)*100):st==='ready'?100:0,col=st==='ready'?'var(--plg)':st==='run'?'var(--acc)':'rgba(255,255,255,.15)';
+    return `<article class="gcard ${st==='ready'?'rdy':''}"><div class="ringv" style="--p:${pct};--c:${col}" aria-hidden="true"><i>${st==='ready'?'PRÊT':st==='run'?fmtRing(l):fmtRing(p.dur*60000)}</i></div><div class="gb">
+      <div class="gh"><label class="sr" for="ln${i}">Nom du poste</label><input class="lname" id="ln${i}" data-i="${i}" value="${esc(p.name)}" maxlength="30"><label class="sr" for="ld${i}">Durée en minutes</label><input class="ldur" id="ld${i}" type="number" min="1" max="10000" data-i="${i}" value="${p.dur}" title="Durée (minutes)"></div>
+      <div class="gact">${st==='ready'?`<button type="button" class="gold" data-a="done" data-i="${i}">Marquer récolté</button>`:st==='run'?`<button type="button" data-a="done" data-i="${i}">Arrêter</button><span class="hint mute">prêt à ${new Date(p.at+p.dur*60000).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</span>`:`<button type="button" class="go" data-a="go" data-i="${i}">Marquer lancé</button>`}${LB.p.length>1?`<button type="button" data-a="del" data-i="${i}" aria-label="Retirer ${esc(p.name)}" title="Retirer ce poste">Retirer</button>`:''}</div></div></article>`}).join('');
+  const rdy=LB.p.filter(p=>p.at&&lLeft(p)<=0).length,nx=nextOf(LB.p,p=>p.at&&lLeft(p)>0?lLeft(p):null);
+  $('lSum').innerHTML=rdy?`<span class="k" style="color:var(--plg)">PRÊT</span><span class="big">${rdy} poste${rdy>1?'s':''} à récolter</span>`:nx?`<span class="k">PROCHAIN</span><span class="big">${esc(LB.p[nx.i].name)} · ${fmtDur(nx.l)}</span>`:`<span class="k">LABORATOIRE</span><span class="big">Rien en cours</span><span class="r">Règle la durée d'un poste, puis « Marquer lancé ».</span>`;
+  $('lAdd').disabled=LB.p.length>=8}
+$('lGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.dataset.i,p=LB.p[i];
+  if(b.dataset.a==='go'){p.at=Date.now();p.done=false}else if(b.dataset.a==='done'){p.at=null;p.done=false}else if(b.dataset.a==='del'){LB.p.splice(i,1)}
+  saveL();renderLab();renderHome()});
+$('lGrid').addEventListener('change',e=>{const el=e.target,i=+el.dataset.i;if(!LB.p[i])return;if(el.classList.contains('lname'))LB.p[i].name=el.value.trim()||'Poste '+(i+1);if(el.classList.contains('ldur'))LB.p[i].dur=Math.max(1,Math.min(10000,+el.value||1));saveL();renderLab();renderHome()});
+$('lAdd').onclick=()=>{if(LB.p.length>=8)return;LB.p.push({name:'Poste '+(LB.p.length+1),dur:60,at:null,done:false});saveL();renderLab()};
+
+// ================= Monarch 2 : serveur et wipe =================
+{const si=$('srvIn');si.value=G.server||'';si.addEventListener('change',()=>{G.server=si.value.trim();saveG()});
+ const dlg=document.createElement('div');dlg.className='rep';dlg.id='wipeDlg';dlg.hidden=true;dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');dlg.setAttribute('aria-labelledby','wipeT');
+ dlg.innerHTML='<div class="onbc glass cfm" style="text-align:left"><h2 id="wipeT" style="margin:0 0 8px">Nouveau serveur (wipe)</h2><p class="mute">Tu changes de serveur ou le serveur a été remis à zéro ? L\'appli efface :</p><ul class="mute" style="margin:0 0 10px;padding-left:18px"><li>les tables de culture (plantes, améliorations, timers) ;</li><li>les postes du laboratoire en cours ;</li><li>le n° de serveur.</li></ul><label class="lchk"><input type="checkbox" id="wipeHave" checked> Vider aussi mon suivi des collections (objets cochés)</label><p class="hint mute">Tes réglages, ton raccourci et tes corrections d\'objets sont gardés.</p><div class="row onbr"><button type="button" id="wipeX">Annuler</button><button type="button" class="pri" id="wipeGo">Tout remettre à zéro</button></div></div>';
+ document.body.appendChild(dlg);
+ $('wipeBtn').onclick=()=>{dlg.hidden=false;$('wipeX').focus()};$('wipeX').onclick=()=>dlg.hidden=true;dlg.addEventListener('keydown',e=>{if(e.key==='Escape')dlg.hidden=true});
+ $('wipeGo').onclick=()=>{G={n:G.n||6,server:'',tables:Array.from({length:NT},blankTable)};saveG();LB.p.forEach(p=>{p.at=null;p.done=false});saveL();if($('wipeHave').checked){have={};store.set('rr_have',have);renderSets()}si.value='';dlg.hidden=true;renderGrow();renderLab();renderHome();say('Nouveau serveur : tout est remis à zéro. Indique ton n° de serveur en haut à droite.','var(--ok)');si.focus()}}
+
+// ================= Monarch 2 : accueil =================
+function saveLastScan(){const c={keep:0,use:0,sell:0,maybe:0};let val=0;dets.forEach(d=>{const v=vName(d.name);c[v.cls]=(c[v.cls]||0)+1;if(v.cls==='sell')val+=valOf(d.name)});store.set('mc_lastscan',{t:Date.now(),n:dets.length,keep:c.keep+c.maybe,use:c.use,sell:c.sell,val})}
+function renderHome(){if(!$('tCult'))return;
+  const h=new Date().getHours();$('hello').textContent=(h<5||h>=18?'Bonsoir':'Bonjour')+' ! Ton butin t\'attend.';
+  const kk=store.get('rr_key2','CmdOrCtrl+Shift+S');$('hKey').textContent=kk.replace('CmdOrCtrl','Ctrl').replace(/Shift/g,'Maj').split('+').join(' + ');
+  const n=G.n||6,tab=G.tables.slice(0,n),rdy=tab.filter(t=>gState(t)==='ready').length,nx=nextOf(tab,t=>t.at&&tLeft(t)>0?tLeft(t):null);
+  const tc=$('tCult');tc.classList.toggle('rdy',!!rdy);
+  tc.innerHTML=rdy?`<div class="ringv" style="--p:100;--c:var(--plg)" aria-hidden="true"><i>PRÊT</i></div><div><b>Culture</b><span>${rdy} table${rdy>1?'s':''} à récolter</span></div>`:nx?`<div class="ringv" style="--p:${Math.max(2,100-nx.l/tDur(tab[nx.i])*100)};--c:var(--ok)" aria-hidden="true"><i>${fmtRing(nx.l)}</i></div><div><b>Culture</b><span>Table ${nx.i+1} · récolte</span></div>`:`<div class="ringv" style="--p:0" aria-hidden="true"><i>—</i></div><div><b>Culture</b><span>Aucune table en cours</span></div>`;
+  const lr=LB.p.filter(p=>p.at&&lLeft(p)<=0).length,ln=nextOf(LB.p,p=>p.at&&lLeft(p)>0?lLeft(p):null),tl=$('tLab');tl.classList.toggle('rdy',!!lr);
+  tl.innerHTML=lr?`<div class="ringv" style="--p:100;--c:var(--plg)" aria-hidden="true"><i>PRÊT</i></div><div><b>Labo</b><span>${lr} poste${lr>1?'s':''} à récolter</span></div>`:ln?`<div class="ringv" style="--p:${Math.max(2,100-ln.l/(LB.p[ln.i].dur*60000)*100)};--c:var(--acc)" aria-hidden="true"><i>${fmtRing(ln.l)}</i></div><div><b>Labo</b><span>${esc(LB.p[ln.i].name)}</span></div>`:`<div class="ringv" style="--p:0" aria-hidden="true"><i>—</i></div><div><b>Labo</b><span>Rien en cours</span></div>`;
+  const ls=store.get('mc_lastscan',null);$('tScan').innerHTML=ls?`<div style="display:flex;flex-direction:column;gap:6px"><b>Dernier scan · ${ls.n} objets</b><div class="scanN"><span style="color:#6fa0ff">${ls.keep}</span><span>${ls.use}</span><span style="color:#ff6fd6">${ls.sell}</span></div><span>garder · utiles · vendre${ls.val?' · '+money(ls.val):''}</span></div>`:`<div style="display:flex;flex-direction:column;gap:6px"><b>Dernier scan</b><span>Pas encore de scan : ouvre un coffre et capture-le.</span></div>`;
+}
+fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{$('hNews').innerHTML=`<div class="news"><b>Version ${esc(j.v)}</b><br>${(j.notes||[]).slice(0,3).map(esc).join('<br>')}</div><div class="news"><b>Bientôt</b><br>Voir sur quel serveur jouent les membres du clan.</div>`}).catch(()=>{});
+
+// ================= Monarch 2 : minuterie (timers prêts → notification) =================
+function tick(){let ch=false;
+  G.tables.slice(0,G.n||6).forEach((t,i)=>{if(t.at&&!t.done&&tLeft(t)<=0){t.done=true;ch=true;notifyReady('Table '+(i+1)+' prête à récolter'+(G.server?' (serveur '+G.server+')':''))}});
+  LB.p.forEach(p=>{if(p.at&&!p.done&&lLeft(p)<=0){p.done=true;ch=true;notifyReady(p.name+' prêt au laboratoire')}});
+  if(ch){saveG();saveL()}
+  const v=(location.hash.slice(1)||'accueil'),busy=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#gGrid,#lGrid');
+  if(!busy){if(v==='culture')renderGrow();if(v==='labo')renderLab()}if(v==='accueil')renderHome()}
+setInterval(tick,15000);
+renderGrow();renderLab();renderHome();setTimeout(tick,1500);
+
 // ================= onglets (chaque section a son lien #scanner, #collections…) =================
-const VIEWS=['scanner','collections','objets','recherche','reglages'];
-function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'scanner';
+const VIEWS=['accueil','clan','scanner','collections','objets','recherche','culture','labo','reglages'],RRV=['scanner','collections','objets','recherche','culture','labo'];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'accueil';
   document.querySelectorAll('.view').forEach(el=>el.hidden=el.dataset.view!==v);
   document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  if(v==='recherche')setTimeout(()=>q.focus(),50);if(v==='objets')renderItems()}
+  const g=RRV.includes(v)?'robrun':v;document.querySelectorAll('.rail a[data-g]').forEach(a=>{if(a.dataset.g===g)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $('gamebar').hidden=!RRV.includes(v);
+  if(v==='recherche')setTimeout(()=>q.focus(),50);if(v==='objets')renderItems();if(v==='culture')renderGrow();if(v==='labo')renderLab();if(v==='accueil')renderHome()}
 window.addEventListener('hashchange',route);route();
-function goScanner(){if(location.hash&&location.hash!=='#scanner'){location.hash='scanner'}}
+function goScanner(){if(location.hash!=='#scanner'){location.hash='scanner'}}
 // ================= version & mises à jour =================
-const APP_VERSION='1.16.3';
+const APP_VERSION='2.0.0';
 $('verNow').textContent=APP_VERSION;
 fetch(new URL('version.json',location.href)).then(r=>r.json()).then(j=>{if(j.v===APP_VERSION)$('verNotes').innerHTML=(j.notes||[]).map(n=>`<li>${esc(n)}</li>`).join('')}).catch(()=>{});
 let updShown=false;
