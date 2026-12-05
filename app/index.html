@@ -279,6 +279,8 @@ kbd{font:700 13px var(--fb);color:var(--mute);border:1px solid var(--bd);border-
 .gsum .big{font:800 28px var(--fb);font-variant-numeric:tabular-nums}
 .gsum .r{margin-left:auto;font-size:14px;color:var(--mute)}
 .gtools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
+.lrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 0;font-size:13px}.lrow>label{color:var(--mute,#aaa);min-width:84px}.lrow select{flex:1;min-width:0;min-height:34px;font-size:13px}.lups label{display:flex;align-items:center;gap:6px;min-width:0}.lnote{margin:6px 0 0;font-size:13px;color:var(--mute,#aaa)}.ltype{min-height:34px;font-size:13px;max-width:130px}
+.lcard{align-items:flex-start}.labinfo{margin-top:18px;padding:18px;border-radius:var(--rad)}.labinfo h3{margin:0 0 10px}.labinfo p{font-size:14px;line-height:1.5}.ltab{display:grid;gap:2px;font-size:14px;overflow-x:auto}.ltab>div{display:grid;grid-template-columns:minmax(150px,1.6fr) repeat(3,minmax(80px,1fr)) minmax(100px,1fr);gap:8px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.03)}.ltab .lh{font-weight:700;background:none}.r-u{color:var(--plv)}.r-e{color:var(--plp)}.r-l{color:var(--plg)}.labinfo .kv2 input{width:90px;margin-left:8px}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .gcard{padding:16px;border-radius:calc(var(--rad) + 2px);background:var(--surf);border:1px solid var(--bd);display:flex;gap:16px;align-items:center}
 .gcard.rdy{border-color:color-mix(in srgb,var(--plg) 60%,transparent);box-shadow:0 0 26px color-mix(in srgb,var(--plg) 16%,transparent)}
@@ -435,8 +437,22 @@ html[data-theme=banniere] .drop{background:#1a1a1d;border-radius:3px}
 
   <section class="view" id="v-labo" data-view="labo" hidden>
     <div class="gsum" id="lSum"></div>
-    <div class="gtools"><button type="button" id="lAdd">Ajouter un poste</button><span class="hint mute">Donne une durée à chaque poste, puis <b>Lancé</b> : l'appli te prévient quand c'est prêt, même après un redémarrage.</span></div>
+    <div class="gtools"><button type="button" id="lAdd">Ajouter un poste</button><span class="hint mute">Choisis le niveau de chaque machine, puis <b>Marquer lancé</b> : l'appli te prévient quand c'est prêt, même après un redémarrage.</span></div>
     <div class="ggrid" id="lGrid"></div>
+    <div class="labinfo glass">
+      <h3>Que vendre ?</h3>
+      <div class="ltab" role="table" aria-label="Prix de revente du laboratoire">
+        <div role="row" class="lh"><span role="columnheader">Produit</span><span role="columnheader" class="r-u">Vert</span><span role="columnheader" class="r-e">Violet</span><span role="columnheader" class="r-l">Doré</span><span role="columnheader">Acheteur</span></div>
+        <div role="row"><span role="cell">Concentré cristallin</span><span role="cell">10 000 $</span><span role="cell">15 000 $</span><span role="cell">25 000 $</span><span role="cell">Contrebandier</span></div>
+        <div role="row"><span role="cell">Cristaux durs</span><span role="cell">30 000 $</span><span role="cell">45 000 $</span><span role="cell">75 000 $</span><span role="cell">Contrebandier</span></div>
+        <div role="row"><span role="cell">Poudre cristalline (le sachet)</span><span role="cell">1 000 $</span><span role="cell">2 000 $</span><span role="cell">4 000 $</span><span role="cell">Receleur</span></div>
+      </div>
+      <p class="mute lp">Congeler vaut toujours le coup : des cristaux durs se revendent 3 fois le prix du concentré. Les écraser à la table peut rapporter un peu plus, au prix de temps en plus : environ 44 à 52 sachets par plateau vert (44 000 à 52 000 $ au lieu de 30 000 $) et 25 sachets par plateau violet (50 000 $ au lieu de 45 000 $), d'après des vidéos de joueurs. À vérifier en jeu. La notoriété augmente tous ces prix.</p>
+      <details class="adv" style="margin-top:12px"><summary>Réglages du labo</summary>
+        <div class="kv2"><label>Temps de congélation de base (min) <input type="number" id="lfz" min="0.5" max="600" step="0.5"></label></div>
+        <p class="mute">Réacteur : 4 cycles de 15 min (niveau I), 6 cycles d'environ 9 min (II), 8 cycles d'environ 5,5 min (III). Congélateur : 4, 6 ou 8 places, Évaporateur amélioré −11,7 %, Réfrigérant de qualité −13 %. Le temps de congélation de base n'est pas publié clairement (6 min selon un guide) : corrige-le si tu le connais. Chiffres des guides MetaForge et Timesaver, novembre 2026.</p>
+      </details>
+    </div>
   </section>
 
   <section class="view" id="v-scanner" data-view="scanner">
@@ -1090,23 +1106,43 @@ $('gGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-a]
 $('gN').addEventListener('change',()=>{G.n=+$('gN').value;saveG();renderGrow();renderHome()});
 [['gdv','dur','v'],['gdp','dur','p'],['gdg','dur','g'],['gu0','up',0],['gu1','up',1],['gu2','up',2],['gvv','val','v'],['gvp','val','p'],['gvg','val','g']].forEach(([id,o,k])=>{const el=$(id);el.value=GP[o][k];el.addEventListener('change',()=>{const v=Math.max(0,+el.value||0);GP[o][k]=v;saveGP();renderGrow();renderHome()})});
 
-// ================= Monarch 2 : laboratoire =================
-let LB=store.get('mc_lab',null);if(!LB||!Array.isArray(LB.p))LB={p:[{name:'Poste 1',dur:60,at:null,done:false},{name:'Poste 2',dur:60,at:null,done:false}]};
+// ================= Monarch 2 : laboratoire (chiffres MetaForge / Timesaver, nov. 2026) =================
+const RT=[{c:4,s:900},{c:6,s:530},{c:8,s:337}],FZ_PL=[4,6,8],FZ_UP=[11.7,13],FZ_UPN=['Évaporateur amélioré','Réfrigérant de qualité'];
+let LP=store.get('mc_labp',null);if(!LP||typeof LP.frz!=='number')LP={frz:6};const saveLP=()=>store.set('mc_labp',LP);
+let LB=store.get('mc_lab',null);if(!LB||!Array.isArray(LB.p))LB={p:[{name:'Réacteur',type:'reac',tier:0,ups:[0,0],dur:60,at:null,done:false},{name:'Congélateur',type:'frz',tier:0,ups:[0,0],dur:6,at:null,done:false}]};
+LB.p.forEach(p=>{if(!p.type)p.type='free';if(p.tier==null)p.tier=0;if(!Array.isArray(p.ups))p.ups=[0,0]});
 const saveL=()=>store.set('mc_lab',LB);
-const lLeft=p=>p.at?p.at+p.dur*60000-Date.now():null;
+const lDur=p=>p.type==='reac'?RT[p.tier].c*RT[p.tier].s/60:p.type==='frz'?Math.max(.5,LP.frz*(1-(p.ups[0]?FZ_UP[0]:0)/100-(p.ups[1]?FZ_UP[1]:0)/100)):p.dur;
+const lLeft=p=>p.at?p.at+lDur(p)*60000-Date.now():null;
+const TIERN=['I','II','III'];
+function labCtl(p,i){
+  if(p.type==='reac'){const r=RT[p.tier],cyc=p.at?Math.min(r.c,Math.floor((Date.now()-p.at)/(r.s*1000))):0;
+    return `<div class="lrow"><label for="lt${i}">Réacteur</label><select class="ltier" id="lt${i}" data-i="${i}">${TIERN.map((n,k)=>`<option value="${k}"${k===p.tier?' selected':''}>${n} · ${RT[k].c} cycles de ${fmtDur(RT[k].s*1000)}</option>`).join('')}</select></div>
+      <p class="lnote">${p.at?`<b>${cyc}/${r.c}</b> concentrés prêts (un par cycle)`:`${r.c} concentrés par tournée, rareté au hasard`}</p>`}
+  if(p.type==='frz')return `<div class="lrow"><label for="lt${i}">Congélateur</label><select class="ltier" id="lt${i}" data-i="${i}">${TIERN.map((n,k)=>`<option value="${k}"${k===p.tier?' selected':''}>${n} · ${FZ_PL[k]} places</option>`).join('')}</select></div>
+      <div class="lrow lups">${FZ_UPN.map((n,k)=>`<label><input type="checkbox" class="lup" data-i="${i}" data-k="${k}"${p.ups[k]?' checked':''}> ${n} (−${String(FZ_UP[k]).replace('.',',')} %)</label>`).join('')}</div>`;
+  return `<div class="lrow"><label for="ld${i}">Durée (min)</label><input class="ldur" id="ld${i}" type="number" min="1" max="10000" data-i="${i}" value="${p.dur}"></div>`}
 function renderLab(){const grid=$('lGrid');if(!grid)return;
-  grid.innerHTML=LB.p.map((p,i)=>{const l=lLeft(p),st=!p.at?'idle':l<=0?'ready':'run',pct=st==='run'?Math.max(2,100-l/(p.dur*60000)*100):st==='ready'?100:0,col=st==='ready'?'var(--plg)':st==='run'?'var(--acc)':'rgba(255,255,255,.15)';
-    return `<article class="gcard ${st==='ready'?'rdy':''}"><div class="ringv" style="--p:${pct};--c:${col}" aria-hidden="true"><i>${st==='ready'?'PRÊT':st==='run'?fmtRing(l):fmtRing(p.dur*60000)}</i></div><div class="gb">
-      <div class="gh"><label class="sr" for="ln${i}">Nom du poste</label><input class="lname" id="ln${i}" data-i="${i}" value="${esc(p.name)}" maxlength="30"><label class="sr" for="ld${i}">Durée en minutes</label><input class="ldur" id="ld${i}" type="number" min="1" max="10000" data-i="${i}" value="${p.dur}" title="Durée (minutes)"></div>
-      <div class="gact">${st==='ready'?`<button type="button" class="gold" data-a="done" data-i="${i}">Marquer récolté</button>`:st==='run'?`<button type="button" data-a="done" data-i="${i}">Arrêter</button><span class="hint mute">prêt à ${new Date(p.at+p.dur*60000).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</span>`:`<button type="button" class="go" data-a="go" data-i="${i}">Marquer lancé</button>`}${LB.p.length>1?`<button type="button" data-a="del" data-i="${i}" aria-label="Retirer ${esc(p.name)}" title="Retirer ce poste">Retirer</button>`:''}</div></div></article>`}).join('');
+  grid.innerHTML=LB.p.map((p,i)=>{const D=lDur(p)*60000,l=lLeft(p),st=!p.at?'idle':l<=0?'ready':'run',pct=st==='run'?Math.max(2,100-l/D*100):st==='ready'?100:0,col=st==='ready'?'var(--plg)':st==='run'?'var(--acc)':'rgba(255,255,255,.15)';
+    return `<article class="gcard lcard ${st==='ready'?'rdy':''}"><div class="ringv" style="--p:${pct};--c:${col}" aria-hidden="true"><i>${st==='ready'?'PRÊT':st==='run'?fmtRing(l):fmtRing(D)}</i></div><div class="gb">
+      <div class="gh"><label class="sr" for="ln${i}">Nom du poste</label><input class="lname" id="ln${i}" data-i="${i}" value="${esc(p.name)}" maxlength="30"><label class="sr" for="ly${i}">Type de poste</label><select class="ltype" id="ly${i}" data-i="${i}"><option value="reac"${p.type==='reac'?' selected':''}>Réacteur</option><option value="frz"${p.type==='frz'?' selected':''}>Congélateur</option><option value="free"${p.type==='free'?' selected':''}>Autre</option></select></div>
+      ${labCtl(p,i)}
+      <div class="gact">${st==='ready'?`<button type="button" class="gold" data-a="done" data-i="${i}">Récupéré</button><button type="button" data-a="go" data-i="${i}">Relancer</button>`:st==='run'?`<button type="button" data-a="done" data-i="${i}">Arrêter</button><span class="hint mute">prêt à ${new Date(p.at+D).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</span>`:`<button type="button" class="go" data-a="go" data-i="${i}">Marquer lancé</button>`}${LB.p.length>1?`<button type="button" data-a="del" data-i="${i}" aria-label="Retirer ${esc(p.name)}" title="Retirer ce poste">Retirer</button>`:''}</div></div></article>`}).join('');
   const rdy=LB.p.filter(p=>p.at&&lLeft(p)<=0).length,nx=nextOf(LB.p,p=>p.at&&lLeft(p)>0?lLeft(p):null);
-  $('lSum').innerHTML=rdy?`<span class="k" style="color:var(--plg)">PRÊT</span><span class="big">${rdy} poste${rdy>1?'s':''} à récolter</span>`:nx?`<span class="k">PROCHAIN</span><span class="big">${esc(LB.p[nx.i].name)} · ${fmtDur(nx.l)}</span>`:`<span class="k">LABORATOIRE</span><span class="big">Rien en cours</span><span class="r">Règle la durée d'un poste, puis « Marquer lancé ».</span>`;
+  $('lSum').innerHTML=rdy?`<span class="k" style="color:var(--plg)">PRÊT</span><span class="big">${rdy} poste${rdy>1?'s':''} à vider</span>`:nx?`<span class="k">PROCHAIN</span><span class="big">${esc(LB.p[nx.i].name)} · ${fmtDur(nx.l)}</span>`:`<span class="k">LABORATOIRE</span><span class="big">Rien en cours</span><span class="r">Choisis le niveau de tes machines, puis « Marquer lancé ».</span>`;
   $('lAdd').disabled=LB.p.length>=8}
 $('lGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.dataset.i,p=LB.p[i];
   if(b.dataset.a==='go'){p.at=Date.now();p.done=false}else if(b.dataset.a==='done'){p.at=null;p.done=false}else if(b.dataset.a==='del'){LB.p.splice(i,1)}
   saveL();renderLab();renderHome()});
-$('lGrid').addEventListener('change',e=>{const el=e.target,i=+el.dataset.i;if(!LB.p[i])return;if(el.classList.contains('lname'))LB.p[i].name=el.value.trim()||'Poste '+(i+1);if(el.classList.contains('ldur'))LB.p[i].dur=Math.max(1,Math.min(10000,+el.value||1));saveL();renderLab();renderHome()});
-$('lAdd').onclick=()=>{if(LB.p.length>=8)return;LB.p.push({name:'Poste '+(LB.p.length+1),dur:60,at:null,done:false});saveL();renderLab()};
+$('lGrid').addEventListener('change',e=>{const el=e.target,i=+el.dataset.i,p=LB.p[i];if(!p)return;
+  if(el.classList.contains('lname'))p.name=el.value.trim()||'Poste '+(i+1);
+  if(el.classList.contains('ldur'))p.dur=Math.max(1,Math.min(10000,+el.value||1));
+  if(el.classList.contains('ltype')){const old=p.type;p.type=el.value;if(/^(Poste \d+|Réacteur|Congélateur)$/.test(p.name))p.name=p.type==='reac'?'Réacteur':p.type==='frz'?'Congélateur':'Poste '+(i+1);if(old!==p.type){p.at=null;p.done=false}}
+  if(el.classList.contains('ltier'))p.tier=Math.max(0,Math.min(2,+el.value||0));
+  if(el.classList.contains('lup'))p.ups[+el.dataset.k]=el.checked?1:0;
+  saveL();renderLab();renderHome()});
+$('lAdd').onclick=()=>{if(LB.p.length>=8)return;LB.p.push({name:'Poste '+(LB.p.length+1),type:'free',tier:0,ups:[0,0],dur:60,at:null,done:false});saveL();renderLab()};
+{const fz=$('lfz');if(fz){fz.value=LP.frz;fz.addEventListener('change',()=>{LP.frz=Math.max(.5,Math.min(600,+fz.value||6));fz.value=LP.frz;saveLP();renderLab();renderHome()})}}
 
 // ================= Monarch 2 : serveur et wipe =================
 {const si=$('srvIn');si.value=G.server||'';si.addEventListener('change',()=>{G.server=si.value.trim();saveG()});
@@ -1125,7 +1161,7 @@ function renderHome(){if(!$('tCult'))return;
   const tc=$('tCult');tc.classList.toggle('rdy',!!rdy);
   tc.innerHTML=rdy?`<div class="ringv" style="--p:100;--c:var(--plg)" aria-hidden="true"><i>PRÊT</i></div><div><b>Culture</b><span>${rdy} table${rdy>1?'s':''} à récolter</span></div>`:nx?`<div class="ringv" style="--p:${Math.max(2,100-nx.l/tDur(tab[nx.i])*100)};--c:var(--ok)" aria-hidden="true"><i>${fmtRing(nx.l)}</i></div><div><b>Culture</b><span>Table ${nx.i+1} · récolte</span></div>`:`<div class="ringv" style="--p:0" aria-hidden="true"><i>—</i></div><div><b>Culture</b><span>Aucune table en cours</span></div>`;
   const lr=LB.p.filter(p=>p.at&&lLeft(p)<=0).length,ln=nextOf(LB.p,p=>p.at&&lLeft(p)>0?lLeft(p):null),tl=$('tLab');tl.classList.toggle('rdy',!!lr);
-  tl.innerHTML=lr?`<div class="ringv" style="--p:100;--c:var(--plg)" aria-hidden="true"><i>PRÊT</i></div><div><b>Labo</b><span>${lr} poste${lr>1?'s':''} à récolter</span></div>`:ln?`<div class="ringv" style="--p:${Math.max(2,100-ln.l/(LB.p[ln.i].dur*60000)*100)};--c:var(--acc)" aria-hidden="true"><i>${fmtRing(ln.l)}</i></div><div><b>Labo</b><span>${esc(LB.p[ln.i].name)}</span></div>`:`<div class="ringv" style="--p:0" aria-hidden="true"><i>—</i></div><div><b>Labo</b><span>Rien en cours</span></div>`;
+  tl.innerHTML=lr?`<div class="ringv" style="--p:100;--c:var(--plg)" aria-hidden="true"><i>PRÊT</i></div><div><b>Labo</b><span>${lr} poste${lr>1?'s':''} à vider</span></div>`:ln?`<div class="ringv" style="--p:${Math.max(2,100-ln.l/(lDur(LB.p[ln.i])*60000)*100)};--c:var(--acc)" aria-hidden="true"><i>${fmtRing(ln.l)}</i></div><div><b>Labo</b><span>${esc(LB.p[ln.i].name)}</span></div>`:`<div class="ringv" style="--p:0" aria-hidden="true"><i>—</i></div><div><b>Labo</b><span>Rien en cours</span></div>`;
   const ls=store.get('mc_lastscan',null);$('tScan').innerHTML=ls?`<div style="display:flex;flex-direction:column;gap:6px"><b>Dernier scan · ${ls.n} objets</b><div class="scanN"><span style="color:#6fa0ff">${ls.keep}</span><span>${ls.use}</span><span style="color:#ff6fd6">${ls.sell}</span></div><span>garder · utiles · vendre${ls.val?' · '+money(ls.val):''}</span></div>`:`<div style="display:flex;flex-direction:column;gap:6px"><b>Dernier scan</b><span>Pas encore de scan : ouvre un coffre et capture-le.</span></div>`;
 }
 fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{$('hNews').innerHTML=`<div class="news"><b>Version ${esc(j.v)}</b><br>${(j.notes||[]).slice(0,3).map(esc).join('<br>')}</div><div class="news"><b>Bientôt</b><br>Voir sur quel serveur jouent les membres du clan.</div>`}).catch(()=>{});
