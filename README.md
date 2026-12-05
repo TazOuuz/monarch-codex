@@ -1,4 +1,4 @@
-<p align="center"><img src="app/logo.png" width="96" alt=""></p>
+<p align="center"><img src="docs/banner.png" alt="Monarch, les outils du clan"></p>
 
 # Monarch
 

@@ -330,9 +330,12 @@ html body .lx{flex:none;width:28px;height:28px;min-height:0;padding:0;border-rad
 .lchain{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}.lchain li{flex:1 1 110px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:10px 8px;border-radius:12px;background:var(--surf);border:1px solid var(--bd);position:relative}.lchain li span{font-size:22px}.lchain li b{font-size:13px}.lchain li small{font-size:11.5px;color:var(--mute,#aaa)}.lchain li.m{background:transparent;border-style:dashed}.lchain li.v{border-color:color-mix(in srgb,var(--plp,#a78bfa) 60%,transparent)}
 .lchain li+li::before{content:"›";position:absolute;left:-7px;top:50%;transform:translate(-50%,-50%);color:var(--mute,#aaa);font-weight:800}
 @media(max-width:620px){.gmid{flex-direction:column;align-items:flex-start}}
-.bldbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 12px;font-size:13.5px}.bk{color:var(--mute,#aaa);font-weight:600}.bk small{font-weight:400}.bst{display:inline-flex;align-items:center;gap:7px;padding:4px 6px 4px 12px;border-radius:999px;background:var(--surf);border:1px solid var(--bd);font-weight:600}
+.ah{margin:14px 0 4px;font-size:14px}.bldbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 12px;font-size:13.5px}.bk{color:var(--mute,#aaa);font-weight:600}.bk small{font-weight:400}.bst{display:inline-flex;align-items:center;gap:7px;padding:4px 6px 4px 12px;border-radius:999px;background:var(--surf);border:1px solid var(--bd);font-weight:600}
 .bctl{display:inline-flex;align-items:center;gap:2px;margin-left:4px}html body .bctl button{width:26px;height:26px;min-height:0;padding:0;border-radius:50%!important;font-size:15px;line-height:1}html body .bctl button:disabled{opacity:.35}.bctl b{min-width:18px;text-align:center}
 .groom{display:flex;gap:8px;margin:0 0 12px}.groom:empty{display:none}html body .groom button{position:relative;min-height:40px;padding:0 18px;border-radius:12px!important;font-weight:700}html body .groom button[aria-selected=true]{background:var(--acc,#8b5cf6);color:#fff;border-color:var(--acc,#8b5cf6)}.bnone{padding:24px;text-align:center;border:1px dashed var(--bd);border-radius:14px}
+.sndbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;padding:8px 12px;border-radius:12px;background:var(--surf);border:1px solid var(--bd);font-size:13px;width:fit-content;max-width:100%}.sndbar label{color:var(--mute,#aaa)}.sndbar select{min-height:32px;font-size:13px}html body .sndbar button{width:32px;height:32px;min-height:0;padding:0;border-radius:50%!important;font-size:12px}.sbi{font-size:16px}
+.tipcard{display:flex;gap:14px;align-items:center;margin:0 0 12px;padding:14px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--acc,#8b5cf6) 55%,transparent);background:linear-gradient(110deg,color-mix(in srgb,var(--acc,#8b5cf6) 18%,transparent),transparent 70%)}.tipcard .tic{font-size:26px;flex:none}.tipcard div{flex:1;display:flex;flex-direction:column;gap:3px;font-size:14px}.tipcard span{color:var(--mute,#cfcadf)}.tipcard button{flex:none}
+@media(max-width:700px){.tipcard{flex-wrap:wrap}}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
 .gcard{padding:16px;border-radius:calc(var(--rad) + 2px);background:var(--surf);border:1px solid var(--bd);display:flex;gap:16px;align-items:center}
 .gcard.rdy{border-color:color-mix(in srgb,var(--plg) 60%,transparent);box-shadow:0 0 26px color-mix(in srgb,var(--plg) 16%,transparent)}
@@ -474,7 +477,9 @@ html[data-theme=banniere] .drop{background:#1a1a1d;border-radius:3px}
   <section class="view" id="v-culture" data-view="culture" hidden>
     <div class="bldbar"></div>
     <div class="groom" id="gRooms" role="tablist" aria-label="Salles de culture"></div>
+    <div class="tipslot"></div>
     <div class="gsum" id="gSum"></div>
+    <div class="sndbar" data-k="g"></div>
     <div class="gtools" id="gTools">
       <label class="lrow" style="margin:0">Tables <select id="gN" aria-label="Nombre de tables"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option></select></label>
       <button type="button" class="gold" id="gAllHarv" hidden></button><button type="button" id="gAllPlant" hidden></button>
@@ -494,7 +499,9 @@ html[data-theme=banniere] .drop{background:#1a1a1d;border-radius:3px}
   <section class="view" id="v-labo" data-view="labo" hidden>
     <div class="bldbar"></div>
     <div class="groom" id="lRooms" role="tablist" aria-label="Labos"></div>
+    <div class="tipslot"></div>
     <div class="gsum" id="lSum"></div>
+    <div class="sndbar" data-k="l"></div>
     <ol class="lchain" aria-label="Chaîne de production du labo">
       <li><span>🧴</span><b>Réactifs</b><small>trouvés en ville</small></li>
       <li class="m"><span>⚗️</span><b>Réacteur</b><small>4 à 8 cycles</small></li>
@@ -550,7 +557,7 @@ html[data-theme=banniere] .drop{background:#1a1a1d;border-radius:3px}
       <div class="guide" id="guide" aria-live="polite"></div>
       <div style="position:relative"><canvas id="cv" aria-label="Capture analysée, clique sur un objet pour le vérifier"></canvas><div id="tip" class="tip" hidden></div></div>
       <div class="legend"><span><i style="background:#2f7bff"></i>Collection</span><span><i style="background:#ff9a1f"></i>Plus tard</span><span><i style="background:#fff;outline:1px solid #888"></i>Utile</span><span><i style="background:#ff2bd6"></i>À vendre</span><span class="mute">Survole un objet pour son nom, clique pour corriger</span></div>
-      <div class="tools"><button type="button" class="pri" id="other">Autre capture</button><button type="button" id="report">Signaler un problème</button></div>
+      <div class="tools"><button type="button" class="pri" id="other">Autre capture</button><button type="button" id="shareBtn">Partager sur Discord</button><button type="button" id="report">Signaler un problème</button></div>
     </div>
     <input type="file" id="file" accept="image/*" hidden>
     <div class="status" id="status" aria-live="polite"></div>
@@ -636,6 +643,11 @@ html[data-theme=banniere] .drop{background:#1a1a1d;border-radius:3px}
           <label class="lrow">Son de l'alerte <select id="aSnd" aria-label="Son de l'alerte"><option value="chime">Carillon</option><option value="coins">Pièces</option><option value="fanfare">Fanfare</option><option value="soft">Discret</option><option value="">Aucun son</option></select><button type="button" id="aTest">Écouter</button></label>
           <label class="lrow">Volume <input type="range" id="aVol" min="0" max="1" step="0.05"></label>
           <label class="lchk"><input type="checkbox" id="aDone"> Petit son quand l'analyse est terminée</label>
+          <h4 class="ah">Culture et labo</h4>
+          <label class="lrow">Son quand c'est prêt <select id="tSnd" aria-label="Son des timers"><option value="soft">Discret</option><option value="bell">Cloche</option><option value="chime">Carillon</option><option value="fanfare">Fanfare</option><option value="coins">Pièces</option><option value="">Aucun son</option></select><button type="button" id="tTest">Écouter</button></label>
+          <label class="lrow">Répéter le son <select id="tRep" aria-label="Répétitions du son"><option value="1">1 fois</option><option value="2">2 fois</option><option value="3">3 fois</option></select></label>
+          <label class="lrow">Prévenir avant la fin <select id="tPre" aria-label="Rappel avant la fin"><option value="0">Non</option><option value="2">2 min avant</option><option value="5">5 min avant</option><option value="10">10 min avant</option></select></label>
+          <p class="hint mute">Le rappel avant la fin fait un son discret et une notification, pour avoir le temps de revenir à ta base.</p>
           <label class="lchk"><input type="checkbox" id="aNotif"> Notification Windows après une capture par raccourci (app installée)</label>
         </div>
       </div>
@@ -670,6 +682,15 @@ html[data-theme=banniere] .drop{background:#1a1a1d;border-radius:3px}
   <p class="mute" style="margin:0 0 10px" id="repInfo">La capture et ce que l'appli a reconnu seront envoyés au clan pour corriger l'appli.</p>
   <textarea id="repTxt" rows="3" placeholder="Ex. : le briquet doré en haut à droite n'est pas reconnu (facultatif)"></textarea>
   <div class="row onbr"><button type="button" id="repX">Annuler</button><button type="button" class="pri" id="repGo">Envoyer</button></div>
+</div></div>
+<div class="rep" id="shr" hidden role="dialog" aria-modal="true" aria-labelledby="shrT"><div class="onbc glass" style="text-align:left">
+  <h2 id="shrT" style="margin:0 0 6px">Partager ce scan</h2>
+  <p class="mute" style="margin:0 0 10px">Envoyé dans <b>#📸・scans</b> sur le Discord Monarch, en <b>message silencieux</b> : personne ne reçoit de notification.</p>
+  <img id="shrImg" alt="Aperçu de la capture partagée" style="width:100%;max-height:220px;object-fit:contain;border-radius:10px;background:#000;margin:0 0 10px">
+  <p id="shrSum" style="margin:0 0 10px;font-weight:600"></p>
+  <div class="row" style="gap:8px;flex-wrap:wrap"><label class="sr" for="shrNick">Ton pseudo</label><input id="shrNick" type="text" maxlength="24" placeholder="Ton pseudo" style="flex:1 1 140px"><label class="sr" for="shrTxt">Petit mot</label><input id="shrTxt" type="text" maxlength="120" placeholder="Petit mot (facultatif)" style="flex:2 1 220px"></div>
+  <p class="hint mute" id="shrCd" style="margin:8px 0 0"></p>
+  <div class="row onbr"><button type="button" id="shrX">Annuler</button><button type="button" class="pri" id="shrGo">Partager</button></div>
 </div></div>
 <div class="toast glass" id="updToast" hidden role="status"><div><b>Mise à jour disponible</b><span id="updTxt">Une nouvelle version de l'appli est prête.</span></div><button type="button" class="gold" id="updGo">Recharger</button><button type="button" id="updX" aria-label="Plus tard">Plus tard</button></div>
 <script>
@@ -1075,7 +1096,7 @@ thr.addEventListener('change',()=>{store.set('rr_thr4',+thr.value);analyse()});
 
 
 // ================= alertes : objet de valeur, sons, notifications =================
-const AL=Object.assign({thr:50000,snd:'chime',vol:.6,done:false,notif:true},store.get('rr_alert',{}));
+const AL=Object.assign({thr:50000,snd:'chime',vol:.6,done:false,notif:true,tsnd:'soft',trep:1,pre:0},store.get('rr_alert',{}));if(!AL.tsv){AL.tsnd='soft';AL.trep=1;AL.tsv=1;try{localStorage.setItem('rr_alert',JSON.stringify(AL))}catch(e){}}
 const saveAL=()=>store.set('rr_alert',AL);
 function valOf(n){if(n.startsWith('Lottery Ticket (')){const k=Object.keys(LT).find(k=>n.includes('('+LT[k][0]+')'));return k&&LT[k][1]||0}const m=BYNAME.get(n);return m&&m.p||0}
 let AC=null;const actx=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}};
@@ -1086,6 +1107,7 @@ function play(kind){const a=actx();if(!a||!kind||AL.vol<=0)return;const t=a.curr
   else if(kind==='coins'){for(let i=0;i<6;i++){const f=2400+Math.random()*1400;tone(a,f,t+i*.07,.18,'triangle',.22);tone(a,f*1.5,t+i*.07+.02,.12,'sine',.08)}}
   else if(kind==='fanfare'){[[523.3,0],[659.3,.12],[784,.24],[1046.5,.38]].forEach(([f,dt],i)=>{tone(a,f,t+dt,i===3?.9:.2,'sawtooth',.09);tone(a,f,t+dt,i===3?.9:.2,'sine',.2)})}
   else if(kind==='soft'){tone(a,880,t,.5,'sine',.25);tone(a,1320,t+.1,.6,'sine',.15)}
+  else if(kind==='bell'){[0,.32,.64].forEach((dt,i)=>{const f=[1568,1975.5,2349.3][i];tone(a,f,t+dt,1.1,'sine',.32);tone(a,f*2.01,t+dt,.35,'triangle',.07)})}
   else if(kind==='done'){tone(a,660,t,.18,'sine',.18);tone(a,990,t+.09,.25,'sine',.14)}}
 function bigOnes(){if(!AL.thr)return[];const m=new Map();dets.forEach(d=>{const v=valOf(d.name);d.big=v>=AL.thr;if(d.big)m.set(d.name,{v,c:(m.get(d.name)?.c||0)+1})});return[...m].sort((a,b)=>b[1].v-a[1].v)}
 function fullSets(){const c=new Map();dets.forEach(d=>{d.full=null;const k=norm(d.name);c.set(k,(c.get(k)||0)+1)});const out=SETS.filter(S=>unlocked[S.t]&&S.items.every(([n,q])=>(c.get(norm(n))||0)>=q));
@@ -1094,7 +1116,7 @@ function afterAnalyse(){try{saveLastScan()}catch(e){}const big=bigOnes(),fs=full
 function bigText(){const big=dets.filter(d=>d.big);if(!big.length)return'';const top=big.reduce((a,b)=>valOf(b.name)>valOf(a.name)?b:a);return '💰 '+top.name+' ('+money(valOf(top.name))+')'+(big.length>1?' +'+(big.length-1):'')+' · '}
 {const t=$('aThr'),sn=$('aSnd'),vo=$('aVol'),dn=$('aDone'),nt=$('aNotif');t.value=String(AL.thr);if(t.value==='')t.value='50000';sn.value=AL.snd;vo.value=AL.vol;dn.checked=AL.done;nt.checked=AL.notif;
  t.onchange=()=>{AL.thr=+t.value;saveAL();if(dets.length){renderResults();afterAnalyse()}};sn.onchange=()=>{AL.snd=sn.value;saveAL();play(AL.snd)};vo.oninput=()=>{AL.vol=+vo.value;saveAL()};vo.onchange=()=>play(AL.snd||'soft');
- dn.onchange=()=>{AL.done=dn.checked;saveAL()};nt.onchange=()=>{AL.notif=nt.checked;saveAL()};$('aTest').onclick=()=>play(AL.snd||'soft')}
+ dn.onchange=()=>{AL.done=dn.checked;saveAL()};{const ts=$('tSnd'),tr=$('tRep'),tp=$('tPre');ts.value=AL.tsnd??'soft';tr.value=String(AL.trep||1);tp.value=String(AL.pre||0);ts.onchange=()=>{AL.tsnd=ts.value;saveAL();if(ts.value)play(ts.value)};tr.onchange=()=>{AL.trep=+tr.value;saveAL()};tp.onchange=()=>{AL.pre=+tp.value;saveAL()};$('tTest').onclick=()=>{const k=AL.tsnd;if(!k)return;for(let r=0;r<Math.max(1,AL.trep||1);r++)setTimeout(()=>play(k),r*1500)}}nt.onchange=()=>{AL.notif=nt.checked;saveAL()};$('aTest').onclick=()=>play(AL.snd||'soft')}
 
 
 // ================= guide de démarrage =================
@@ -1110,6 +1132,20 @@ function bigText(){const big=dets.filter(d=>d.big);if(!big.length)return'';const
 
 // ================= signaler un problème =================
 // WEBHOOK : lien d'un webhook Discord du clan (salon #bugs). Vide = la capture est enregistrée sur le PC.
+
+// ================= partage d'un scan sur Discord (#scans, message silencieux, 1 toutes les 2 min) =================
+const SHARE_HOOK='https://discord.com/api/webhooks/1578797410270847099/UfVBamzFPCxpZqeH_JcHmRi1v59Ud7OhS7CkhPradNA3azwo-VlhO3pj9qZIUPFEf4n6',SHARE_CD=120000;
+{const dlg=$('shr');let blob=null;
+ const sumLine=()=>{const c={keep:0,use:0,sell:0,maybe:0};let val=0;dets.forEach(d=>{const v=vName(d.name);c[v.cls]=(c[v.cls]||0)+1;if(v.cls==='sell')val+=valOf(d.name)});let fs=[];try{fs=fullSets()}catch(e){}
+   return [c.keep+c.maybe?`${c.keep+c.maybe} à garder`:'',c.use?`${c.use} utile${c.use>1?'s':''}`:'',c.sell?`${c.sell} à vendre${val?' ('+money(val)+')':''}`:'',fs.length?`🎁 caisse${fs.length>1?'s':''} ${fs.map(S=>S.id).join(', ')} complète${fs.length>1?'s':''}`:''].filter(Boolean).join(' · ')||'Aucun objet reconnu'};
+ const cdLeft=()=>Math.max(0,(store.get('mc_lastshare',0)||0)+SHARE_CD-Date.now());
+ $('shareBtn').onclick=async()=>{if(!img||!dets.length)return say('Fais d\'abord un scan.','var(--maybe)');draw();blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.86));$('shrImg').src=URL.createObjectURL(blob);$('shrSum').textContent=sumLine();$('shrNick').value=store.get('mc_pseudo','')||'';$('shrTxt').value='';const l=cdLeft();$('shrCd').textContent=l?'Prochain partage possible dans '+Math.ceil(l/1000)+' s (un partage toutes les 2 minutes).':'Un partage toutes les 2 minutes au maximum, pour ne pas inonder le salon.';$('shrGo').disabled=!!l;dlg.hidden=false;($('shrNick').value?$('shrTxt'):$('shrNick')).focus()};
+ $('shrX').onclick=()=>dlg.hidden=true;dlg.addEventListener('keydown',e=>{if(e.key==='Escape')dlg.hidden=true});
+ $('shrGo').onclick=async()=>{if(cdLeft()||!blob)return;const nick=$('shrNick').value.trim().replace(/[@#`]/g,'').slice(0,24)||'Un membre';store.set('mc_pseudo',nick);const note=$('shrTxt').value.trim().replace(/@/g,'').slice(0,120);
+   const fd=new FormData();fd.append('payload_json',JSON.stringify({username:'Monarch · '+nick,avatar_url:'https://raw.githubusercontent.com/TazOuuz/monarch-codex/main/app/logo.png',content:(`**${sumLine()}**`+(note?`\n> ${note}`:'')).slice(0,1900),flags:4096,allowed_mentions:{parse:[]}}));fd.append('files[0]',blob,'scan.jpg');
+   $('shrGo').disabled=true;let ok=false;try{const r=await fetch(SHARE_HOOK,{method:'POST',body:fd});ok=r.ok}catch(e){}
+   if(ok){store.set('mc_lastshare',Date.now());dlg.hidden=true;say('Scan partagé dans #📸・scans (sans notification). Merci !','var(--ok)')}else{$('shrGo').disabled=false;$('shrCd').textContent='Discord injoignable pour le moment : réessaie dans un instant.'}}}
+
 const WEBHOOK='https://discord.com/api/webhooks/1578752500197105714/7qZYbL9WzxjId_Tr2RmomdcvQF5JpbKkOonfO8EFksmOj-tBuxwLtLSMESiXA-EfaWAo';
 {const rep=$('rep');
  $('report').onclick=()=>{if(!img)return;$('repInfo').textContent=WEBHOOK?'La capture et ce que l\'appli a reconnu seront envoyés dans le salon #codex-bugs du Discord Monarch.':(window.__dsk&&window.__dsk.fs?'La capture et ce que l\'appli a reconnu seront rangés dans Téléchargements › robrun-captures.':'La capture et ce que l\'appli a reconnu seront téléchargés : poste-les ensuite sur le Discord du clan.');rep.hidden=false;$('repTxt').focus()};
@@ -1156,8 +1192,15 @@ $('thm').addEventListener('click',e=>{const b=e.target.closest('button[data-t]')
 // ================= Monarch 2 : temps et notifications =================
 const fmtDur=ms=>{if(ms<=0)return'0 min';const m=Math.ceil(ms/60000),h=Math.floor(m/60),r=m%60;return h?h+' h '+String(r).padStart(2,'0'):r+' min'};
 const fmtRing=ms=>{const m=Math.ceil(ms/60000),h=Math.floor(m/60);return h+':'+String(m%60).padStart(2,'0')};
-async function notifyReady(txt){say(txt,'var(--ok)');play(AL.snd||'chime');try{const D=window.__dsk;if(D&&D.notification&&AL.notif!==false)await D.notification.show({body:'Monarch · '+txt})}catch(e){}}
+async function notifyReady(txt){say(txt,'var(--ok)');const k=AL.tsnd;if(k){for(let r=0;r<Math.max(1,AL.trep||1);r++)setTimeout(()=>play(k),r*1500)}try{const D=window.__dsk;if(D&&D.notification&&AL.notif!==false)await D.notification.show({body:'Monarch · '+txt})}catch(e){}}
 
+const SNDO=[['soft','Discret'],['bell','Cloche'],['chime','Carillon'],['fanfare','Fanfare'],['coins','Pièces'],['','Aucun son']],PREO=[[0,'Non'],[2,'2 min avant'],[5,'5 min avant'],[10,'10 min avant']];
+function renderSndBars(){document.querySelectorAll('.sndbar').forEach(el=>{const id=el.dataset.k;el.innerHTML=`<span class="sbi" aria-hidden="true">🔔</span><label for="sb${id}">Quand c'est prêt</label><select id="sb${id}" data-s="tsnd">${SNDO.map(([v,l])=>`<option value="${v}"${(AL.tsnd??'soft')===v?' selected':''}>${l}</option>`).join('')}</select><label for="sp${id}">Rappel</label><select id="sp${id}" data-s="pre">${PREO.map(([v,l])=>`<option value="${v}"${(AL.pre||0)===v?' selected':''}>${l}</option>`).join('')}</select><button type="button" data-s="test" title="Écouter" aria-label="Écouter le son">▶</button>`})}
+document.addEventListener('change',e=>{const el=e.target.closest('.sndbar [data-s]');if(!el)return;if(el.dataset.s==='tsnd'){AL.tsnd=el.value;if(el.value)play(el.value)}else AL.pre=+el.value;saveAL();renderSndBars();const ts=$('tSnd'),tp=$('tPre');if(ts)ts.value=AL.tsnd;if(tp)tp.value=String(AL.pre||0)});
+document.addEventListener('click',e=>{const b=e.target.closest('.sndbar [data-s="test"]');if(b&&AL.tsnd)play(AL.tsnd);const x=e.target.closest('[data-tipx]');if(x){store.set('mc_tip_'+x.dataset.tipx,1);x.closest('.tipcard').remove()}});
+function renderTip(view){const box=document.querySelector(`#v-${view} .tipslot`);if(!box||store.get('mc_tip_'+view,0)){if(box)box.innerHTML='';return}
+  box.innerHTML=`<div class="tipcard" role="note"><span class="tic" aria-hidden="true">💡</span><div><b>${view==='culture'?'Ta salle de culture te prévient toute seule':'Ton labo te prévient tout seul'}</b><span>${view==='culture'?'Choisis les plantes, clique « Marquer planté » : quand une table est prête, l\'appli fait un son et envoie une notification Windows, même réduite. Tu peux régler le son et un rappel avant la fin juste en dessous.':'Choisis le niveau de tes machines, clique « Marquer lancé » : quand c\'est prêt, l\'appli fait un son et envoie une notification Windows, même réduite. Règle le son et un rappel avant la fin juste en dessous.'}</span></div><button type="button" class="pri" data-tipx="${view}">Compris</button></div>`}
+async function notifyPre(txt){say(txt);if(AL.tsnd)play('soft');try{const D=window.__dsk;if(D&&D.notification&&AL.notif!==false)await D.notification.show({body:'Monarch · '+txt})}catch(e){}}
 // ================= Monarch 2 : salle de culture =================
 const NT=12,NP=6,PL=['','v','p','g'],PLN={'':'vide',v:'verte',p:'violette',g:'dorée'};
 const blankTable=()=>({plants:Array(NP).fill(''),ups:[0,0,0],at:null,done:false});
@@ -1330,8 +1373,8 @@ fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{$('hNews').i
 
 // ================= Monarch 2 : minuterie (timers prêts → notification) =================
 function tick(){let ch=false;
-  allT().forEach(x=>{const t=x.t;if(t.at&&!t.done&&tLeft(t)<=0){t.done=true;ch=true;notifyReady(tName(x)+' prête à récolter'+(G.server?' (serveur '+G.server+')':''))}});
-  actP().forEach(p=>{if(p.at&&!p.done&&lLeft(p)<=0){p.done=true;ch=true;notifyReady(pName(p)+' prêt au laboratoire')}});
+  allT().forEach(x=>{const t=x.t;if(AL.pre>0&&t.at&&!t.done&&t.wn!==t.at){const l=tLeft(t);if(l>0&&l<=AL.pre*60000){t.wn=t.at;ch=true;notifyPre(tName(x)+' prête dans '+fmtDur(l))}}if(t.at&&!t.done&&tLeft(t)<=0){t.done=true;ch=true;notifyReady(tName(x)+' prête à récolter'+(G.server?' (serveur '+G.server+')':''))}});
+  actP().forEach(p=>{if(AL.pre>0&&p.at&&!p.done&&p.wn!==p.at){const l=lLeft(p);if(l>0&&l<=AL.pre*60000&&lDur(p)>AL.pre*1.5){p.wn=p.at;ch=true;notifyPre(pName(p)+' prêt dans '+fmtDur(l))}}if(p.at&&!p.done&&lLeft(p)<=0){p.done=true;ch=true;notifyReady(pName(p)+' prêt au laboratoire')}});
   if(ch){saveG();saveL()}
   const v=(location.hash.slice(1)||'accueil'),busy=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#gGrid,#lGrid');
   if(!busy){if(v==='culture')renderGrow();if(v==='labo')renderLab()}if(v==='accueil')renderHome()}
@@ -1345,7 +1388,7 @@ function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'accueil';
   document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const g=RRV.includes(v)?'robrun':v;document.querySelectorAll('.rail a[data-g]').forEach(a=>{if(a.dataset.g===g)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('gamebar').hidden=!RRV.includes(v);
-  if(v==='recherche')setTimeout(()=>q.focus(),50);if(v==='objets')renderItems();if(v==='culture')renderGrow();if(v==='labo')renderLab();if(v==='arbre')renderTree();if(v==='accueil')renderHome()}
+  if(v==='recherche')setTimeout(()=>q.focus(),50);if(v==='objets')renderItems();if(v==='culture'){renderGrow();renderTip('culture')}if(v==='labo'){renderLab();renderTip('labo')}renderSndBars();if(v==='arbre')renderTree();if(v==='accueil')renderHome()}
 window.addEventListener('hashchange',route);route();
 function goScanner(){if(location.hash!=='#scanner'){location.hash='scanner'}}
 // ================= version & mises à jour =================
