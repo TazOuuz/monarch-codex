@@ -1,7 +1,7 @@
 {
   "name": "monarch",
   "productName": "Monarch",
-  "version": "2.3.1",
+  "version": "2.4.0",
   "description": "Monarch : les outils du clan Monarch (Rob Run et plus). Outil non officiel.",
   "main": "main.js",
   "private": true,
