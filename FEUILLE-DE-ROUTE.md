@@ -5,7 +5,7 @@ Règle : ★ = option **premium**. Elle est réservée comme la Nuit royale : mo
 Déjà prêt en local (pas encore publié) : fenêtre agrandie et mémorisée, Monarch.exe, option des trailers, pousse animée, fin de poste, caisse, « Quoi de neuf », icônes, info-bulles, cartes en relief, compteurs, prochain minuteur, pluie d'argent, nouveaux sons, porte de coffre-fort, Nuit royale premium.
 
 ## Lot 1 : saison et clan (priorité)
-- [ ] 20. Calendrier de l'avent Monarch, une case par jour jusqu'au 24 : thèmes, sons, titres. ★ Les cases 24 et 25 donnent un thème premium « Noël royal » (neige dorée, même niveau que la Nuit royale).
+- [x] 20. Calendrier de l'avent Monarch, une case par jour jusqu'au 24 : thèmes, sons, titres. ★ Les cases 24 et 25 donnent un thème premium « Noël royal » (neige dorée, même niveau que la Nuit royale).
 - [ ] 13. Défi du jour : un objet à trouver, validé par un scan, avec des points de clan.
 - [ ] 17. Succès et titres. ★ Les titres rares sont premium.
 - [ ] 4. Profil de membre (pseudo, grade, titre, thème), partageable sur Discord. ★ Cadre doré premium.
