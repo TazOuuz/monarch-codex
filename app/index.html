@@ -2088,7 +2088,7 @@ function homeChips(){const box=document.getElementById('hChips'),dot=document.ge
  const tl=store.get('mc_title','');if(tl)c.push('<a class="hchip" href="#cosmetiques">🎖️ '+esc(tl)+'</a>');box.innerHTML=c.join('')}
 setInterval(homeChips,1000);setTimeout(homeChips,400);
 function route(){mountTFX();renderCos();mountSonsLink();mountSons();{const sv=document.getElementById('snVol');if(sv)sv.textContent=Math.round(AL.vol*100)+' %'}const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'accueil';
-  document.querySelectorAll('.view').forEach(el=>{el.hidden=el.dataset.view!==v;if(!el.hidden&&PREV_V&&PREV_V!==v){el.classList.remove('vin');void el.offsetWidth;el.classList.add('vin')}});if(v==='clan'&&PREV_V!=='clan')playClan();if(PREV_V&&PREV_V!==v)uiSfx('tab');if(PREV_V&&RRV.includes(v)&&!RRV.includes(PREV_V))playRR();PREV_V=v;
+  document.querySelectorAll('.view').forEach(el=>{el.hidden=el.dataset.view!==v;if(!el.hidden&&PREV_V&&PREV_V!==v){el.classList.remove('vin');void el.offsetWidth;el.classList.add('vin')}});if(PREV_V&&PREV_V!==v){try{window.scrollTo({top:0,behavior:'instant'});document.querySelectorAll('main,.main,.content,.wrap').forEach(e=>{if(e.scrollTop)e.scrollTop=0})}catch(e){window.scrollTo(0,0)}}if(v==='clan'&&PREV_V!=='clan')playClan();if(PREV_V&&PREV_V!==v)uiSfx('tab');if(PREV_V&&RRV.includes(v)&&!RRV.includes(PREV_V))playRR();PREV_V=v;
   document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const g=RRV.includes(v)?'robrun':v;document.querySelectorAll('.rail a[data-g]').forEach(a=>{if(a.dataset.g===g)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('gamebar').hidden=!RRV.includes(v);
