@@ -72,8 +72,8 @@ async function createWindow() {
     autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: false }
   });
-  if (ws.max) win.maximize();
   win.show();
+  if (ws.max) { win.maximize(); setTimeout(() => { try { if (!win.isMaximized()) win.maximize(); } catch (e) {} }, 300); }
   const saveWs = () => { try { require('fs').writeFileSync(WS_FILE, JSON.stringify({ max: win.isMaximized(), bounds: win.isMaximized() || win.isMinimized() ? ws.bounds : win.getBounds() })); } catch (e) {} };
   win.on('resize', () => { if (!win.isMaximized() && !win.isMinimized()) ws.bounds = win.getBounds(); });
   win.on('move', () => { if (!win.isMaximized() && !win.isMinimized()) ws.bounds = win.getBounds(); });

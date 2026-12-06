@@ -506,7 +506,10 @@ html[data-theme=noel] .snow i{background:#fff8e0;box-shadow:0 0 6px #ffd36a}
 .rl.game:hover,.rl.home:hover{transform:scale(1.07);box-shadow:0 0 0 2px var(--railbg,#0b0716),0 0 0 4px color-mix(in srgb,var(--gold2,#ffc93c) 70%,transparent)}
 .rl.home:hover img{transform:none;filter:drop-shadow(0 0 8px rgba(255,201,60,.5))}
 .rl.home:hover::before{animation:rrSh .7s ease forwards}
-.rl.game[aria-current=page]{background:linear-gradient(145deg,#ffb347 0%,#ff6a3d 55%,#e2401f 100%)!important;box-shadow:0 0 0 2px var(--railbg,#0b0716),0 0 0 4px #ffb347,0 0 22px rgba(255,140,60,.55)!important}
+html .rail .rl.game[aria-current=page],html[data-theme] .rail .rl.game[aria-current=page]{background:linear-gradient(145deg,#ffc061 0%,#ff6a3d 55%,#e2401f 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(120,30,0,.3),0 0 0 3px rgba(255,150,70,.22),0 0 22px rgba(255,120,40,.6)!important}
+.rail .rl.game[aria-current=page]::after{content:none}
+.rail .rl[aria-current=page]{position:relative}
+.rail .rl.game[aria-current=page] .rrm::after{content:'';position:absolute;left:50%;bottom:6px;width:14px;height:3px;margin-left:-7px;border-radius:2px;background:#2a1200;opacity:.55}
 .rl.game[aria-current=page] .rrm,.rl.game .rrm{color:#2a1200!important}
 @media(max-width:1180px){.tabs a{gap:5px}.tabs .tic{width:14px;height:14px}}
 
@@ -1158,7 +1161,7 @@ html[data-theme=banniere] .drop{background:#1a1a1d;border-radius:3px}
           <label class="lrow">Répéter le son <select id="tRep" aria-label="Répétitions du son"><option value="1">1 fois</option><option value="2">2 fois</option><option value="3">3 fois</option></select></label>
           <label class="lrow">Prévenir avant la fin <select id="tPre" aria-label="Rappel avant la fin"><option value="0">Non</option><option value="2">2 min avant</option><option value="5">5 min avant</option><option value="10">10 min avant</option></select></label>
           <p class="hint mute">Le rappel avant la fin fait un son discret et une notification, pour avoir le temps de revenir à ta base.</p>
-          <label class="lchk"><input type="checkbox" id="aNotif"> Notification Windows après une capture par raccourci (app installée)</label>
+          <label class="lchk"><input type="checkbox" id="aNotif"> Notifications Windows (minuteurs prêts, capture par raccourci) : désactivées par défaut</label>
         </div>
       </div>
       <div class="glass card">
@@ -1606,7 +1609,8 @@ thr.addEventListener('change',()=>{store.set('rr_thr4',+thr.value);analyse()});
 
 
 // ================= alertes : objet de valeur, sons, notifications =================
-const AL=Object.assign({thr:50000,snd:'',vol:.6,done:false,notif:true,tsnd:'soft',trep:1,pre:0},store.get('rr_alert',{}));if(!AL.tsv3){if(!AL.tsv2)AL.snd='';if(!AL.tsnd)AL.tsnd='soft';AL.trep=AL.trep||1;AL.tsv=AL.tsv2=AL.tsv3=1;try{localStorage.setItem('rr_alert',JSON.stringify(AL))}catch(e){}}
+const AL=Object.assign({thr:50000,snd:'',vol:.6,done:false,notif:true,tsnd:'soft',trep:1,pre:0},store.get('rr_alert',{}));if(!AL.ntv1){AL.notif=false;AL.ntv1=1;try{store.set('rr_alert',AL)}catch(e){}}
+if(!AL.tsv3){if(!AL.tsv2)AL.snd='';if(!AL.tsnd)AL.tsnd='soft';AL.trep=AL.trep||1;AL.tsv=AL.tsv2=AL.tsv3=1;try{localStorage.setItem('rr_alert',JSON.stringify(AL))}catch(e){}}
 const saveAL=()=>store.set('rr_alert',AL);
 function valOf(n){if(n.startsWith('Lottery Ticket (')){const k=Object.keys(LT).find(k=>n.includes('('+LT[k][0]+')'));return k&&LT[k][1]||0}const m=BYNAME.get(n);return m&&m.p||0}
 let AC=null;const actx=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}};
@@ -1754,7 +1758,8 @@ $('thm').addEventListener('click',e=>{const b=e.target.closest('button[data-t]')
 // ================= Monarch 2 : temps et notifications =================
 const fmtDur=ms=>{if(ms<=0)return'0 min';const m=Math.ceil(ms/60000),h=Math.floor(m/60),r=m%60;return h?h+' h '+String(r).padStart(2,'0'):r+' min'};
 const fmtRing=ms=>{const m=Math.ceil(ms/60000),h=Math.floor(m/60);return h+':'+String(m%60).padStart(2,'0')};
-async function notifyReady(txt){say(txt,'var(--ok)');const k=AL.tsnd;if(k){for(let r=0;r<Math.max(1,AL.trep||1);r++)setTimeout(()=>play(k),r*1500)}try{const D=window.__dsk;if(D&&D.notification&&AL.notif!==false)await D.notification.show({body:'Monarch · '+txt})}catch(e){}}
+let NQ=[],NQT=0;function notifyReady(txt){NQ.push(txt);clearTimeout(NQT);NQT=setTimeout(flushNotify,1200)}
+async function flushNotify(){const L=NQ.splice(0);if(!L.length)return;const txt=L.length===1?L[0]:L.length+' minuteurs prêts : '+L.slice(0,3).map(t=>t.replace(/ prêt.*$| ouverte.*$/,'')).join(', ')+(L.length>3?'…':'');say(txt,'var(--ok)');const k=AL.tsnd;if(k){for(let r=0;r<Math.max(1,AL.trep||1);r++)setTimeout(()=>play(k),r*1500)}try{const D=window.__dsk;if(D&&D.notification&&AL.notif===true)await D.notification.show({body:'Monarch · '+txt})}catch(e){}}
 
 const SNDO=[['soft','Discret'],['bell','Cloche'],['chime','Carillon'],['fanfare','Fanfare'],['coins','Pièces'],['','Aucun son']],PREO=[[0,'Non'],[2,'2 min avant'],[5,'5 min avant'],[10,'10 min avant']];
 function renderSndBars(){document.querySelectorAll('.sndbar').forEach(el=>{const id=el.dataset.k;el.innerHTML=`<span class="sbi" aria-hidden="true">🔔</span><label for="sb${id}">Quand c'est prêt</label><select id="sb${id}" data-s="tsnd">${SNDO.map(([v,l])=>`<option value="${v}"${(AL.tsnd??'soft')===v?' selected':''}>${l}</option>`).join('')}</select><label for="sp${id}">Rappel</label><select id="sp${id}" data-s="pre">${PREO.map(([v,l])=>`<option value="${v}"${(AL.pre||0)===v?' selected':''}>${l}</option>`).join('')}</select><button type="button" data-s="test" title="Écouter" aria-label="Écouter le son">▶</button>`})}
@@ -1762,7 +1767,7 @@ document.addEventListener('change',e=>{const el=e.target.closest('.sndbar [data-
 document.addEventListener('click',e=>{const b=e.target.closest('.sndbar [data-s="test"]');if(b&&AL.tsnd)play(AL.tsnd);const x=e.target.closest('[data-tipx]');if(x){store.set('mc_tip_'+x.dataset.tipx,1);x.closest('.tipcard').remove()}});
 function renderTip(view){const box=document.querySelector(`#v-${view} .tipslot`);if(!box||store.get('mc_tip_'+view,0)){if(box)box.innerHTML='';return}
   box.innerHTML=`<div class="tipcard" role="note"><span class="tic" aria-hidden="true">💡</span><div><b>${view==='culture'?'Ta salle de culture te prévient toute seule':'Ton labo te prévient tout seul'}</b><span>${view==='culture'?'Choisis les plantes, clique « Marquer planté » : quand une table est prête, l\'appli fait un son et envoie une notification Windows, même réduite. Tu peux régler le son et un rappel avant la fin juste en dessous.':'Choisis le niveau de tes machines, clique « Marquer lancé » : quand c\'est prêt, l\'appli fait un son et envoie une notification Windows, même réduite. Règle le son et un rappel avant la fin juste en dessous.'}</span></div><button type="button" class="pri" data-tipx="${view}">Compris</button></div>`}
-async function notifyPre(txt){say(txt);if(AL.tsnd)play('soft');try{const D=window.__dsk;if(D&&D.notification&&AL.notif!==false)await D.notification.show({body:'Monarch · '+txt})}catch(e){}}
+async function notifyPre(txt){say(txt);if(AL.tsnd)play('soft');try{const D=window.__dsk;if(D&&D.notification&&AL.notif===true)await D.notification.show({body:'Monarch · '+txt})}catch(e){}}
 {const b=document.getElementById('spReplay');if(b){if(window.__exe)b.remove();else b.onclick=()=>playSplash(true)}}
 // ================= Monarch 2 : salle de culture =================
 const NT=12,NP=6,PL=['','v','p','g'],PLN={'':'vide',v:'verte',p:'violette',g:'dorée'};
