@@ -321,6 +321,32 @@ html[data-theme=royal] input[type=search],html[data-theme=royal] input[type=text
 @keyframes vltLbl{0%,55%{opacity:0;transform:translateY(10px)}70%,88%{opacity:1;transform:none}100%{opacity:0}}
 @keyframes vltBg{0%{opacity:0}8%,85%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.vlt{display:none}}
+
+@property --gA{syntax:'<angle>';inherits:false;initial-value:0deg}
+html[data-theme=royal]{--fh:"Didot","Bodoni MT","Bodoni 72","Playfair Display",Georgia,serif;--gold:#ffd36a;--goldD:#b8862b}
+html[data-theme=royal] ::selection{background:#ffd36a;color:#1a0d02}
+html[data-theme=royal] *{scrollbar-color:#b8862b #0a0418}
+html[data-theme=royal] .view>h2,html[data-theme=royal] .view .h2{font-family:var(--fh);font-weight:400;letter-spacing:.06em;font-variant:small-caps;display:flex;align-items:center;gap:14px}
+html[data-theme=royal] .view>h2::before{content:"♛";font-family:Georgia,serif;font-variant:normal;-webkit-text-fill-color:#ffd36a;font-size:.7em;filter:drop-shadow(0 0 8px rgba(255,211,106,.6))}
+html[data-theme=royal] .view>h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,211,106,.7),rgba(255,211,106,0));-webkit-text-fill-color:initial}
+html[data-theme=royal] .glass,html[data-theme=royal] .gc2,html[data-theme=royal] .set,html[data-theme=royal] .tier{position:relative;border:1px solid transparent!important;background:linear-gradient(rgba(20,10,46,.82),rgba(14,7,34,.86)) padding-box,linear-gradient(140deg,rgba(255,226,150,.55),rgba(184,134,43,.15) 30%,rgba(168,123,255,.25) 60%,rgba(255,211,106,.5)) border-box!important}
+html[data-theme=royal] .gc2:hover{background:linear-gradient(rgba(24,12,54,.86),rgba(16,8,38,.9)) padding-box,conic-gradient(from var(--gA),#ffe9a8,#b8862b,#a87bff,#ffd36a,#ffe9a8) border-box!important;animation:ryBorder 3s linear infinite}
+@keyframes ryBorder{to{--gA:360deg}}
+html[data-theme=royal] button.pri,html[data-theme=royal] .hb,html[data-theme=royal] .gact .go,html[data-theme=royal] .dbtn,html[data-theme=royal] button.go{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff0bf 0%,#ffd36a 38%,#c9962f 100%)!important;color:#1a0d02!important;border:1px solid #fff0bf!important;box-shadow:0 6px 20px rgba(255,190,60,.3),inset 0 1px 0 #fff8e0,inset 0 -2px 0 rgba(120,80,10,.35)!important;font-weight:700;letter-spacing:.02em}
+html[data-theme=royal] button.pri::after,html[data-theme=royal] button.go::after,html[data-theme=royal] .dbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+html[data-theme=royal] button.pri:hover::after,html[data-theme=royal] button.go:hover::after,html[data-theme=royal] .dbtn:hover::after{transition:transform .7s ease;transform:translateX(120%)}
+html[data-theme=royal] .tabs a[aria-current=page]{background:linear-gradient(180deg,#fff0bf,#ffd36a 45%,#c9962f)!important;color:#1a0d02!important;border-color:#fff0bf!important;box-shadow:0 0 22px rgba(255,211,106,.35)!important}
+html[data-theme=royal] .tabs a{font-family:var(--fh);letter-spacing:.04em}
+html[data-theme=royal] .rail{background:linear-gradient(180deg,rgba(10,5,26,.9),rgba(20,8,40,.9))!important;border-right:1px solid rgba(255,211,106,.22)}
+html[data-theme=royal] .rail a[aria-current=page],html[data-theme=royal] .rail a.on{background:linear-gradient(160deg,rgba(255,211,106,.28),rgba(168,123,255,.22))!important;box-shadow:0 0 0 1px rgba(255,211,106,.55),0 0 18px rgba(255,211,106,.3)!important;color:#ffe9a8!important}
+html[data-theme=royal] .rl.home::after{content:"♛";position:absolute;top:-2px;right:-2px;font-size:13px;color:#ffd36a;filter:drop-shadow(0 0 4px rgba(255,211,106,.8));animation:ryCrown 3s ease-in-out infinite}
+@keyframes ryCrown{50%{transform:translateY(-2px) rotate(-8deg)}}
+html[data-theme=royal] .nxt,html[data-theme=royal] .srv{border-color:rgba(255,211,106,.35)!important}
+html[data-theme=royal] .gbadge{border:1px solid rgba(255,211,106,.35)}
+html[data-theme=royal] body::after{width:200px!important;background:linear-gradient(90deg,transparent,#fff6d0,#fff)!important;box-shadow:0 0 8px #fff6d0}
+html[data-theme=royal] .view::before{content:"";position:fixed;right:4vw;top:9vh;width:min(34vw,420px);aspect-ratio:2/1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Cg fill='none' stroke='%23ffd36a' stroke-opacity='.28' stroke-width='.8'%3E%3Cpath d='M60 150 L100 70 L150 120 L200 40 L250 120 L300 70 L340 150 Z'/%3E%3Cpath d='M60 150 L340 150'/%3E%3C/g%3E%3Cg fill='%23fff3c4'%3E%3Ccircle cx='60' cy='150' r='2.2'/%3E%3Ccircle cx='100' cy='70' r='2.6'/%3E%3Ccircle cx='150' cy='120' r='1.8'/%3E%3Ccircle cx='200' cy='40' r='3.2'/%3E%3Ccircle cx='250' cy='120' r='1.8'/%3E%3Ccircle cx='300' cy='70' r='2.6'/%3E%3Ccircle cx='340' cy='150' r='2.2'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;z-index:-1;opacity:.9;animation:ryTw 5s ease-in-out infinite alternate}
+html[data-theme=royal] .royal-badge{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 10px;border-radius:999px;font:700 11px/1 var(--fb);letter-spacing:.12em;text-transform:uppercase;color:#1a0d02;background:linear-gradient(180deg,#fff0bf,#ffd36a 45%,#c9962f);box-shadow:0 0 14px rgba(255,211,106,.35)}
+@media(prefers-reduced-motion:reduce){html[data-theme=royal] .gc2:hover,html[data-theme=royal] .rl.home::after{animation:none}}
 </style>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access", "shortcuts", "notifications"]}</script>
 </head>
@@ -1537,7 +1563,7 @@ function askUnlock(t){let f=document.getElementById('thmLock');if(!f){f=document
 f.hidden=false;f.dataset.t=t;const i=f.querySelector('#thmPw');i.value='';f.querySelector('#thmErr').textContent='';i.focus();
 const ok=async()=>{const h=await sha256(i.value.trim());if(h&&h===LOCKED[f.dataset.t]){store.set('mc_unl_'+f.dataset.t,h);f.hidden=true;markLocks();const go=()=>applyTheme(f.dataset.t);document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(go):go();say('Thème débloqué ✦','var(--gold2)');vaultFx('NUIT ROYALE DÉBLOQUÉE')}else{f.querySelector('#thmErr').textContent=h?'Mot de passe incorrect.':'Vérification impossible ici.';f.classList.remove('shk');void f.offsetWidth;f.classList.add('shk')}};
 f.querySelector('#thmOk').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok()}}
-const applyTheme=t=>{THEME=t;document.documentElement.dataset.theme=t;store.set('mc_theme',t);document.querySelectorAll('#thm button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)))};
+const applyTheme=t=>{setTimeout(()=>{document.querySelectorAll('.royal-badge').forEach(x=>x.remove());if(t==='royal'){const h=document.getElementById('thm');const hd=h&&h.parentElement&&h.parentElement.querySelector('h3,h4,b');if(hd)hd.insertAdjacentHTML('beforeend','<span class="royal-badge">♛ Membre royal</span>')}},0);THEME=t;document.documentElement.dataset.theme=t;store.set('mc_theme',t);document.querySelectorAll('#thm button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)))};
 if(!isUnl(THEME))THEME='neon';applyTheme(THEME);markLocks();
 $('thm').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b||b.dataset.t===THEME)return;const t=b.dataset.t;if(!isUnl(t))return askUnlock(t);const lf=document.getElementById('thmLock');if(lf)lf.hidden=true;if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(()=>applyTheme(t));else applyTheme(t)});
 
