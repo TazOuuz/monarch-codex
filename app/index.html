@@ -247,13 +247,14 @@ html[data-theme=royal] input[type=search],html[data-theme=royal] input[type=text
 .snd-grid{padding:16px;display:grid;gap:16px}.sng h4{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2,#ffc93c)}
 .sng div{display:flex;flex-wrap:wrap;gap:8px}.sng button.pl{animation:snP .5s}
 @keyframes snP{30%{box-shadow:0 0 0 4px rgba(255,201,60,.35)}}
+.trl .skip{pointer-events:auto}.trl .nomore{cursor:pointer;color:#ffffff88;text-underline-offset:2px}.trl .nomore:hover{color:#fff}
 </style>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access", "shortcuts", "notifications"]}</script>
 </head>
 <body>
-<div id="splash" class="trl" aria-hidden="true"><span class="lb t"></span><span class="lb b"></span><em class="tag">CLAN FRANÇAIS · ROB RUN</em><div class="cut c1">UNIS.</div><div class="cut c2">MALINS.</div><div class="cut c3">ROYAUX.</div><span class="fl"></span><div class="fin"><img src="logo.png" alt=""><b>MONARCH</b><small>[ M R C H ]</small><i></i></div><span class="skip">Cliquer pour passer</span></div>
-<script>window.__trl=function(s,force,key,dur){let seen=false;try{seen=sessionStorage.getItem(key)==='1';sessionStorage.setItem(key,'1')}catch(e){}if(!force&&(seen||matchMedia('(prefers-reduced-motion: reduce)').matches)){s.remove();return}
-s.classList.add('wait');const end=()=>{if(s.classList.contains('out'))return;s.classList.add('out');if(s.__stop)s.__stop();setTimeout(()=>s.remove(),380)};s.onclick=end;addEventListener('keydown',end,{once:true});const go=()=>{s.classList.remove('wait');void s.offsetWidth;s.classList.add('run');setTimeout(end,dur||2750);if(s.__onrun)s.__onrun();if(window.trlSfx)s.__stop=trlSfx(s.classList.contains('rr')?'rr':s.classList.contains('tclan')?'clan':'mc')};
+<div id="splash" class="trl" aria-hidden="true"><span class="lb t"></span><span class="lb b"></span><em class="tag">CLAN FRANÇAIS · ROB RUN</em><div class="cut c1">UNIS.</div><div class="cut c2">MALINS.</div><div class="cut c3">ROYAUX.</div><span class="fl"></span><div class="fin"><img src="logo.png" alt=""><b>MONARCH</b><small>[ M R C H ]</small><i></i></div><span class="skip">Cliquer pour passer · <u class="nomore">Ne plus afficher</u></span></div>
+<script>window.__trl=function(s,force,key,dur){let seen=false,mode='always';try{mode=localStorage.getItem('mc_trlmode')||'always';seen=sessionStorage.getItem(key)==='1'||mode==='never'||(mode==='once'&&localStorage.getItem('mc_seen_'+key)==='1');sessionStorage.setItem(key,'1');localStorage.setItem('mc_seen_'+key,'1')}catch(e){}if(!force&&(seen||matchMedia('(prefers-reduced-motion: reduce)').matches)){s.remove();return}
+s.classList.add('wait');const end=()=>{if(s.classList.contains('out'))return;s.classList.add('out');if(s.__stop)s.__stop();setTimeout(()=>s.remove(),380)};s.onclick=e=>{if(e.target.closest('.nomore')){try{localStorage.setItem('mc_trlmode','never')}catch(_){}window.__trlNever=1}end()};addEventListener('keydown',end,{once:true});const go=()=>{s.classList.remove('wait');void s.offsetWidth;s.classList.add('run');setTimeout(end,dur||2750);if(s.__onrun)s.__onrun();if(window.trlSfx)s.__stop=trlSfx(s.classList.contains('rr')?'rr':s.classList.contains('tclan')?'clan':'mc')};
 const ready=()=>document.visibilityState==='visible'?requestAnimationFrame(()=>requestAnimationFrame(go)):document.addEventListener('visibilitychange',function v(){if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',v);requestAnimationFrame(go)}});
 if(force||document.readyState==='complete')ready();else addEventListener('load',ready,{once:true})};
 window.playSplash=function(force){let s=document.getElementById('splash');if(s&&s.classList.contains('run'))return;if(!s){if(!window.__spT)return;s=window.__spT.cloneNode(true);document.body.prepend(s)}window.__spT=window.__spT||s.cloneNode(true);__trl(s,force,'mc_sp')};
@@ -867,6 +868,7 @@ html[data-theme=banniere] .drop{background:#1a1a1d;border-radius:3px}
           <label class="lrow">Son de l'alerte <select id="aSnd" aria-label="Son de l'alerte"><option value="chime">Carillon</option><option value="coins">Pièces</option><option value="fanfare">Fanfare</option><option value="soft">Discret</option><option value="">Aucun son</option></select><button type="button" id="aTest">Écouter</button></label>
           <label class="lrow">Volume <input type="range" id="aVol" min="0" max="1" step="0.05"></label>
           <label class="lchk"><input type="checkbox" id="aDone"> Petit son quand l'analyse est terminée</label>
+          <label class="lrow">Trailers <select id="aTrl"><option value="always">À chaque lancement</option><option value="once">Seulement la première fois</option><option value="never">Jamais</option></select></label>
           <label class="lchk"><input type="checkbox" id="aTsfx"> Effets sonores des trailers (démarrage, Rob Run, clan)</label>
           <label class="lchk"><input type="checkbox" id="aUisfx"> Sons d'interface (compétence débloquée, objectif, récolte, caisse ouverte)</label>
           <h4 class="ah">Culture et labo</h4>
@@ -1330,6 +1332,8 @@ document.addEventListener('pointerdown',()=>actx(),{once:true});
 function tone(a,f,t0,d,type,g){const o=a.createOscillator(),v=a.createGain();o.type=type||'sine';o.frequency.value=f;v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g*AL.vol,t0+.012);v.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(v).connect(a.destination);o.start(t0);o.stop(t0+d+.05)}
 
 (()=>{const u=document.getElementById('aUisfx');if(u){u.checked=!!AL.uisfx;u.onchange=()=>{AL.uisfx=u.checked;store.set('rr_alert',AL);if(u.checked)uiSfx('unlock',1)}}})();
+(()=>{const t=document.getElementById('aTrl');if(t){try{t.value=localStorage.getItem('mc_trlmode')||'always'}catch(e){}t.onchange=()=>{try{localStorage.setItem('mc_trlmode',t.value)}catch(e){}}}})();
+setInterval(()=>{if(window.__trlNever){window.__trlNever=0;const t=document.getElementById('aTrl');if(t)t.value='never';say('Trailers désactivés : tu peux les remettre dans Réglages › Alertes & sons')}},500);
 (()=>{const c=document.getElementById('aTsfx');if(c){c.checked=AL.tsfx!==false;c.onchange=()=>{AL.tsfx=c.checked;store.set('rr_alert',AL)}}})();
 
 const SFXB={};function sfxLoad(n){if(SFXB[n])return SFXB[n];const a=actx();if(!a)return Promise.resolve(null);return SFXB[n]=fetch('sfx/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>a.decodeAudioData(b)).catch(()=>null)}
