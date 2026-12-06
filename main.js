@@ -2,7 +2,7 @@
 // L'appli elle-même est dans app/ (le même index.html que la version Claude).
 // Ce fichier lui donne ce que l'app Claude lui fournissait : fichiers, capture (PowerShell), raccourci global, notifications.
 // Elle ne lit que l'image de l'écran : aucun accès au jeu.
-const { app, BrowserWindow, ipcMain, globalShortcut, Notification, shell, protocol, net, nativeImage, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain, globalShortcut, Notification, shell, protocol, net, nativeImage, dialog, screen } = require('electron');
 const path = require('path');
 const fsp = require('fs/promises');
 const os = require('os');
@@ -60,13 +60,24 @@ if (!app.requestSingleInstanceLock()) app.quit();
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); } });
 
 async function createWindow() {
+  // taille de fenêtre : agrandie au premier lancement, puis comme l'utilisateur l'a laissée
+  const WS_FILE = path.join(app.getPath('userData'), 'fenetre.json');
+  let ws = { max: true };
+  try { ws = Object.assign(ws, JSON.parse(await fsp.readFile(WS_FILE, 'utf8'))); } catch (e) {}
+  const b = ws.bounds && screen.getAllDisplays().some(d => { const a = d.workArea; return ws.bounds.x < a.x + a.width && ws.bounds.x + ws.bounds.width > a.x && ws.bounds.y < a.y + a.height && ws.bounds.y + ws.bounds.height > a.y; }) ? ws.bounds : null;
   win = new BrowserWindow({
-    width: 1280, height: 900, minWidth: 720, minHeight: 600,
+    ...(b || { width: 1280, height: 900 }), show: false, minWidth: 720, minHeight: 600,
     backgroundColor: '#0b0716', title: 'Monarch',
     icon: nativeImage.createFromPath(path.join(APP_DIR, 'icon256.png')),
     autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: false }
   });
+  if (ws.max) win.maximize();
+  win.show();
+  const saveWs = () => { try { require('fs').writeFileSync(WS_FILE, JSON.stringify({ max: win.isMaximized(), bounds: win.isMaximized() || win.isMinimized() ? ws.bounds : win.getBounds() })); } catch (e) {} };
+  win.on('resize', () => { if (!win.isMaximized() && !win.isMinimized()) ws.bounds = win.getBounds(); });
+  win.on('move', () => { if (!win.isMaximized() && !win.isMinimized()) ws.bounds = win.getBounds(); });
+  win.on('close', saveWs);
   // liens externes (Discord…) dans le navigateur
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('app://') && !(REMOTE && url.startsWith(REMOTE))) { e.preventDefault(); if (/^https:\/\//.test(url)) shell.openExternal(url); } });
