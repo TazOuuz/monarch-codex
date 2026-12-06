@@ -289,8 +289,8 @@ html[data-theme=royal] input[type=search],html[data-theme=royal] input[type=text
 .rail a[data-tip]::after{content:attr(data-tip);position:absolute;left:calc(100% + 12px);top:50%;transform:translate(-6px,-50%);opacity:0;pointer-events:none;white-space:nowrap;padding:6px 11px;border-radius:9px;background:var(--panel,#160c33);color:var(--ink,#fff);font:600 12.5px/1 var(--fb,system-ui);border:1px solid color-mix(in srgb,var(--gold2,#ffc93c) 35%,transparent);box-shadow:0 8px 22px rgba(0,0,0,.4);transition:opacity .16s,transform .2s cubic-bezier(.2,.9,.3,1.2);z-index:50}
 .rail a[data-tip]:hover::after,.rail a[data-tip]:focus-visible::after{opacity:1;transform:translate(0,-50%)}
 .rl.home{overflow:hidden}.rl.home img{transition:transform .35s cubic-bezier(.2,1.4,.4,1),filter .35s}
-.rl.home::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,230,150,.75) 50%,transparent 65%);transform:translateX(-120%);z-index:2;pointer-events:none}
-.rl.home:hover img{transform:scale(1.1) rotate(-4deg);filter:drop-shadow(0 0 10px rgba(255,201,60,.6))}.rl.home:hover::before{transition:transform .7s ease;transform:translateX(120%)}
+.rl.home::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,230,150,.75) 50%,transparent 65%);transform:translateX(-120%);z-index:2;pointer-events:none;opacity:0}
+
 .gc2{transition:transform .25s cubic-bezier(.2,.9,.3,1),box-shadow .25s,border-color .2s}
 .gc2::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.07),transparent 60%);opacity:0;transition:opacity .25s;z-index:2}
 .gc2:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.35)}.gc2:hover::after{opacity:1}
@@ -487,19 +487,28 @@ html[data-theme=noel] .snow i{background:#fff8e0;box-shadow:0 0 6px #ffd36a}
 @keyframes aur{50%{transform:translate(6%,-4%) skewX(-8deg) scale(1.08)}100%{transform:translate(-5%,3%) skewX(6deg) scale(1.04)}}
 @media(prefers-reduced-motion:reduce){.fxc,.ffly,.aur{display:none}}
 
-.tabs a{display:inline-flex;align-items:center;gap:7px}.tabs .tic{width:15px;height:15px;flex:none;opacity:.75;transition:transform .25s cubic-bezier(.2,1.4,.4,1),opacity .2s}
+.tabs a{display:inline-flex;align-items:center;gap:7px}.tabs .tic{width:16px;height:16px;flex:none;opacity:.95;transition:transform .25s cubic-bezier(.2,1.4,.4,1),opacity .2s}
 .tabs a:hover .tic{transform:translateY(-1px) scale(1.12);opacity:1}.tabs a[aria-current=page] .tic{opacity:1}
-@media(max-width:1250px){.tabs .tic{display:none}}
+
 .rl.game{position:relative;overflow:visible;background:linear-gradient(145deg,#ffb347 0%,#ff6a3d 55%,#e2401f 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(120,30,0,.35),0 6px 16px rgba(255,106,61,.35);transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
-.rl.game::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-130%);pointer-events:none;overflow:hidden;clip-path:inset(0 round 14px)}
-.rl.game:hover{transform:translateY(-2px) rotate(-4deg)}.rl.game:hover::before{transition:transform .7s ease;transform:translateX(130%)}
-.rl.game .rrm{font:900 15px/1 var(--fb);letter-spacing:-.02em;color:#2a1200;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+
+
+.rl.game .rrm{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;overflow:hidden;font:900 15px/1 var(--fb);letter-spacing:-.02em;color:#2a1200;text-shadow:0 1px 0 rgba(255,255,255,.35)}
 .rrdot{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--plg,#ffc93c);color:#1c1400;font:800 11px/18px var(--fb);text-align:center;box-shadow:0 0 0 2px var(--railbg,#0b0716),0 0 12px rgba(255,201,60,.6);font-style:normal;animation:rrd 1.8s ease-in-out infinite}
 @keyframes rrd{50%{transform:scale(1.15)}}
 .hchips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 16px}
 .hchip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:var(--ink);font-size:13px;text-decoration:none;transition:background .2s,transform .2s}
 .hchip:hover{background:rgba(255,255,255,.13);transform:translateY(-1px)}.hchip b{font-variant-numeric:tabular-nums}.hchip.gold{border-color:var(--plg,#ffc93c);color:var(--plg,#ffc93c);box-shadow:0 0 14px color-mix(in srgb,var(--plg,#ffc93c) 25%,transparent)}
 @media(prefers-reduced-motion:reduce){.rrdot{animation:none}}
+
+.rrsh{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%);transform:translateX(-130%);opacity:0;pointer-events:none}
+.rl.game:hover .rrsh{animation:rrSh .7s ease forwards}@keyframes rrSh{0%{opacity:1;transform:translateX(-130%)}99%{opacity:1;transform:translateX(130%)}100%{opacity:0;transform:translateX(130%)}}
+.rl.game:hover,.rl.home:hover{transform:scale(1.07);box-shadow:0 0 0 2px var(--railbg,#0b0716),0 0 0 4px color-mix(in srgb,var(--gold2,#ffc93c) 70%,transparent)}
+.rl.home:hover img{transform:none;filter:drop-shadow(0 0 8px rgba(255,201,60,.5))}
+.rl.home:hover::before{animation:rrSh .7s ease forwards}
+.rl.game[aria-current=page]{background:linear-gradient(145deg,#ffb347 0%,#ff6a3d 55%,#e2401f 100%)!important;box-shadow:0 0 0 2px var(--railbg,#0b0716),0 0 0 4px #ffb347,0 0 22px rgba(255,140,60,.55)!important}
+.rl.game[aria-current=page] .rrm,.rl.game .rrm{color:#2a1200!important}
+@media(max-width:1180px){.tabs a{gap:5px}.tabs .tic{width:14px;height:14px}}
 </style>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access", "shortcuts", "notifications"]}</script>
 </head>
@@ -869,7 +878,7 @@ html[data-theme=banniere] .drop{background:#1a1a1d;border-radius:3px}
 <nav class="rail" aria-label="Monarch">
   <a href="#accueil" class="rl home" data-g="accueil" title="Accueil Monarch"><img src="logo.png" alt="Accueil Monarch"></a>
   <span class="rsep" aria-hidden="true"></span>
-  <a href="#scanner" class="rl game" data-g="robrun" title="Rob Run" aria-label="Rob Run"><span class="rrm">RR</span><i class="rrdot" id="rrDot" hidden></i></a>
+  <a href="#scanner" class="rl game" data-g="robrun" title="Rob Run" aria-label="Rob Run"><span class="rrm"><span class="rrsh"></span>RR</span><i class="rrdot" id="rrDot" hidden></i></a>
   <span class="rl soon" role="img" title="Prochain jeu : bientôt" aria-label="Prochain jeu, bientôt">+</span>
   <div class="rbot">
     <a href="#cosmetiques" class="rl ic" data-g="cosmetiques" title="Cosmétiques" aria-label="Cosmétiques"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.2 5.2L20 9l-4.4 3.8L17 18.5 12 15.6 7 18.5l1.4-5.7L4 9l5.8-.8z"/></svg></a>

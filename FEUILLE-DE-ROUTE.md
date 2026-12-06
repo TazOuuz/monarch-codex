@@ -33,6 +33,10 @@ Déjà prêt en local (pas encore publié) : fenêtre agrandie et mémorisée, M
 - [ ] 18. Planificateur de raid avec rappel sur Discord.
 - [ ] 19. Classements hebdomadaires, envoyés en silencieux sur #🏆・classement.
 
+## Lundi (priorité)
+- [ ] Connexion Discord (application Discord + relais Cloudflare) : pseudo, avatar, rôles → exclusivités par rôle, titre affiché à côté du pseudo.
+- [ ] Sons par thème, trailers teintés par thème.
+
 ## Plus tard
 - Codes membres signés pour remplacer le mot de passe des options premium.
 - Logo (à retravailler).
