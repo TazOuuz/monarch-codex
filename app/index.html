@@ -303,7 +303,7 @@ html[data-theme=royal] input[type=search],html[data-theme=royal] input[type=text
 @keyframes mfall{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0px),105vh) rotate(var(--r,360deg))}}
 @media(prefers-reduced-motion:reduce){.mrain{display:none}}
 
-.vlt{position:fixed;inset:0;z-index:9700;display:grid;place-items:center;background:radial-gradient(circle,rgba(10,6,20,.55),rgba(5,3,12,.85));animation:vltBg 2.6s ease forwards;perspective:1200px;pointer-events:none}
+.vlt{position:fixed;inset:0;z-index:9700;display:grid;place-items:center;background:radial-gradient(circle,rgba(10,6,20,.55),rgba(5,3,12,.85));animation:vltBg 2.6s ease forwards;perspective:1200px;cursor:pointer}.vlt .vh{position:absolute;bottom:6vh;font:500 12px var(--fb,system-ui);letter-spacing:.12em;color:#ffe9a8;opacity:0;animation:vltLbl 3.2s .4s ease forwards}
 .vlt .glow{position:absolute;width:min(56vmin,420px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff6d0 0%,#ffc93c 35%,rgba(255,201,60,0) 70%);opacity:0;animation:vltGl 2.6s ease forwards}
 .vlt .door{position:relative;width:min(50vmin,380px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9dde3,#8a9099 45%,#4b5058 80%,#2e3238);box-shadow:0 0 0 10px #3a3e45,0 0 0 14px #1e2126,0 30px 80px rgba(0,0,0,.6),inset 0 0 0 18px rgba(0,0,0,.18),inset 0 0 40px rgba(0,0,0,.5);transform-origin:0% 50%;animation:vltDoor 2.6s cubic-bezier(.5,0,.3,1) forwards}
 .vlt .ring{position:absolute;inset:16%;border-radius:50%;border:6px solid #5b6068;box-shadow:inset 0 0 0 4px #9aa0a8}
@@ -317,9 +317,9 @@ html[data-theme=royal] input[type=search],html[data-theme=royal] input[type=text
 @keyframes vltDial{0%{transform:rotate(0)}40%{transform:rotate(200deg)}70%{transform:rotate(80deg)}100%{transform:rotate(300deg)}}
 @keyframes vltBolt{to{transform:translateX(-120%);opacity:.0}}
 @keyframes vltDoor{0%{transform:scale(.85);opacity:0}10%{transform:scale(1);opacity:1}48%{transform:rotateY(0)}80%{transform:rotateY(-105deg);opacity:1}100%{transform:rotateY(-105deg);opacity:0}}
-@keyframes vltGl{0%,45%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.4)}}
-@keyframes vltLbl{0%,55%{opacity:0;transform:translateY(10px)}70%,88%{opacity:1;transform:none}100%{opacity:0}}
-@keyframes vltBg{0%{opacity:0}8%,85%{opacity:1}100%{opacity:0}}
+@keyframes vltGl{0%,45%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.15)}100%{opacity:.85;transform:scale(1.05)}}
+@keyframes vltLbl{0%,55%{opacity:0;transform:translateY(10px)}70%,100%{opacity:1;transform:none}}
+@keyframes vltBg{0%{opacity:0}8%,100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.vlt{display:none}}
 
 @property --gA{syntax:'<angle>';inherits:false;initial-value:0deg}
@@ -452,22 +452,22 @@ html[data-theme=noel] .snow i{background:#fff8e0;box-shadow:0 0 6px #ffd36a}
 .ep .epstar{position:absolute;left:50%;top:6%;width:24%;aspect-ratio:1;margin-left:-11%;opacity:0;animation:epStar 1.4s 3.1s cubic-bezier(.2,1.4,.4,1) forwards;z-index:4;filter:drop-shadow(0 0 24px #ffd36a)}
 .ep .glr{position:absolute;inset:-6%;border-radius:50%;background:conic-gradient(from 0deg,#ff4d5e 0 5%,transparent 5% 12.5%,#ffd36a 12.5% 17.5%,transparent 17.5% 25%,#4ade80 25% 30%,transparent 30% 37.5%,#7cc4ff 37.5% 42.5%,transparent 42.5% 50%,#ff4d5e 50% 55%,transparent 55% 62.5%,#ffd36a 62.5% 67.5%,transparent 67.5% 75%,#4ade80 75% 80%,transparent 80% 87.5%,#7cc4ff 87.5% 92.5%,transparent 92.5%);-webkit-mask:radial-gradient(circle,transparent 66%,#000 67%,#000 70%,transparent 71%);mask:radial-gradient(circle,transparent 66%,#000 67%,#000 70%,transparent 71%);opacity:0;animation:epGlr 7s ease forwards,epSpin 6s 3.2s linear infinite;filter:drop-shadow(0 0 6px #fff)}
 .ep .sw i{position:absolute;top:-10px;width:var(--z);height:var(--z);border-radius:50%;background:#fff;opacity:.8;animation:epSnow var(--d) linear var(--dl) infinite}
-@keyframes epBg{0%{opacity:0}4%,93%{opacity:1}100%{opacity:0}}
+@keyframes epBg{0%{opacity:0}4%,100%{opacity:1}}
 @keyframes epDot{from{opacity:0;transform:scale(3)}to{opacity:1;transform:none}}
 @keyframes epLine{to{stroke-dashoffset:0}}
 @keyframes epCrown{0%{opacity:0;transform:translateY(-40px) scale(.6)}100%{opacity:1;transform:none}}
 @keyframes epWave{0%{opacity:.9;transform:scale(.02)}100%{opacity:0;transform:scale(1)}}
 @keyframes epFl{0%{opacity:.9}100%{opacity:0}}
 @keyframes epR{0%{opacity:0;transform:rotate(0)}15%{opacity:1}100%{opacity:.5;transform:rotate(70deg)}}
-@keyframes epRar{0%,46%{opacity:0;transform:translateY(-14px) scaleX(.3)}54%,90%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes epRar{0%,46%{opacity:0;transform:translateY(-14px) scaleX(.3)}54%,100%{opacity:1;transform:none}}
 @keyframes epShine{to{background-position:-200% 0}}
 @keyframes epLet{from{opacity:0;transform:translateY(24px) scale(1.6);filter:blur(6px)}to{opacity:1;transform:none}}
 @keyframes epSub{to{opacity:1}}
 @keyframes epShake{0%,12%{transform:none}16%{transform:rotate(-7deg)}20%{transform:rotate(6deg)}24%{transform:none}40%{transform:none}44%{transform:rotate(-9deg) scale(1.03)}48%{transform:rotate(8deg) scale(1.03)}52%{transform:none}66%{transform:none}70%{transform:rotate(-12deg) scale(1.06)}74%{transform:rotate(11deg) scale(1.06)}78%,100%{transform:scale(1.04)}}
 @keyframes epLid{0%{transform:none}100%{transform:translate(-30vw,-70vh) rotate(-260deg);opacity:0}}
-@keyframes epBeam{0%{transform:scaleY(0);opacity:0}15%{transform:scaleY(1);opacity:1}80%{opacity:.8}100%{opacity:0}}
+@keyframes epBeam{0%{transform:scaleY(0);opacity:0}15%{transform:scaleY(1);opacity:1}100%{opacity:.55;transform:scaleY(1)}}
 @keyframes epStar{0%{opacity:0;transform:translateY(120px) scale(.2) rotate(-90deg)}100%{opacity:1;transform:none}}
-@keyframes epGlr{0%,45%{opacity:0;transform:scale(.6)}55%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes epGlr{0%,45%{opacity:0;transform:scale(.6)}55%,100%{opacity:1;transform:none}}
 @keyframes epSpin{to{rotate:360deg}}
 @keyframes epSnow{to{transform:translate(var(--dx),110vh)}}
 @media(prefers-reduced-motion:reduce){.ep{display:none}}
@@ -2032,7 +2032,7 @@ document.getElementById('nxt')&&(document.getElementById('nxt').onclick=e=>{loca
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button.go[data-a="plant"],button.go[data-a="go"]');if(b&&!b.disabled)uiSfx('timer')},true);
 document.querySelectorAll('.rail a[title]').forEach(a=>{a.dataset.tip=a.title;a.removeAttribute('title')});
 
-function vaultFx(label,force){if(matchMedia('(prefers-reduced-motion:reduce)').matches&&!force)return;const d=document.createElement('div');d.className='vlt';d.setAttribute('aria-hidden','true');d.innerHTML='<span class="glow"></span><div class="door"><span class="ring"></span><span class="spk">'+[0,60,120,180,240,300].map(a=>'<i style="transform:rotate('+a+'deg)"></i>').join('')+'</span><span class="dial"></span><i class="bolt r"></i><i class="bolt t"></i><i class="bolt b"></i></div><span class="lbl">'+(label||'ACCÈS ACCORDÉ')+'</span>';document.body.appendChild(d);uiSfx('vault',1);setTimeout(()=>d.remove(),2700)}
+function vaultFx(label,force){if(matchMedia('(prefers-reduced-motion:reduce)').matches&&!force)return;const d=document.createElement('div');d.className='vlt';d.setAttribute('aria-hidden','true');d.innerHTML='<span class="glow"></span><div class="door"><span class="ring"></span><span class="spk">'+[0,60,120,180,240,300].map(a=>'<i style="transform:rotate('+a+'deg)"></i>').join('')+'</span><span class="dial"></span><i class="bolt r"></i><i class="bolt t"></i><i class="bolt b"></i></div><span class="lbl">'+(label||'ACCÈS ACCORDÉ')+'</span><span class="vh">📸 Capture ta récompense pour la partager · clique pour fermer</span>';d.onclick=()=>{d.style.transition='opacity .3s';d.style.opacity=0;setTimeout(()=>d.remove(),320)};document.body.appendChild(d);uiSfx('vault',1)}
 
 const ADV=[['❄️','Neige sur Monarch','La neige tombe sur l\'appli (case à cocher en haut du calendrier).'],['🎖️','Titre : Lutin du butin',''],['🦌','Titre : Renne du braquage',''],['🍪','Titre : Gourmand des coffres',''],['🧣','Titre : Écharpe dorée',''],['🎁','Titre : Emballeur pro',''],['✨','Étincelles au clic','Chaque clic fait jaillir de petites étincelles dorées (Cosmétiques › Effets).'],['⛄','Titre : Bonhomme de neige',''],['🌟','Titre : Étoile du clan',''],['🕯️','Titre : Veilleur de nuit',''],['🍫','Titre : Chocolatier clandestin',''],['🎅','Titre : Barbe blanche',''],['🛷','Titre : Pilote de traîneau',''],['🌟','Lucioles dorées','De petites lueurs dorées flottent doucement dans l\'appli (Cosmétiques › Effets).'],['🎄','Titre : Sapin d\'or',''],['💎','Titre : Diamant des neiges',''],['🥂','Titre : Bulles et butin',''],['🗝️','Titre : Clé de la cheminée',''],['🧸','Titre : Ourson du coffre',''],['🌌','★ Aurore royale','Une aurore boréale ondule en fond. Effet premium : réservé aux membres royaux.'],['🌌','Titre : Aurore boréale',''],['👑','Titre : Couronne givrée',''],['📜','Titre : Liste du Père Noël',''],['♛','★ Noël royal','Thème premium exclusif réservé aux membres royaux (Nuit royale débloquée). Il arrive avant le 24 !']];
 function advToday(){const d=new Date();return d.getMonth()===11?d.getDate():(d.getMonth()<11?0:32)}
@@ -2068,7 +2068,7 @@ function unlockTrailer(name,cls,force){if(matchMedia('(prefers-reduced-motion:re
  d.innerHTML='<i class="lb t"></i><i class="lb b"></i><span class="rays"></span>'+(noel?noelScene:royalScene)+'<span class="wave"></span><span class="wave" style="--wd:3.15s"></span><span class="flash"></span>'+pts+'<span class="rar">'+(noel?'🎄 ÉDITION LIMITÉE':'♛ LÉGENDAIRE')+'</span><div class="epttl"><b>'+letters+'</b><small>'+(noel?'THÈME EXCLUSIF · CASE DU 24 DÉCEMBRE':'THÈME EXCLUSIF · MEMBRES ROYAUX')+'</small></div><span class="skp">Cliquer pour passer</span>';
  let snd=null;const T=[];const end=()=>{T.forEach(clearTimeout);try{snd&&snd.cancel()}catch(e){}d.style.transition='opacity .35s';d.style.opacity=0;setTimeout(()=>d.remove(),380)};d.onclick=end;document.body.appendChild(d);
  if(AL.vol>0)snd=sfxPlay(noel?'unl_noel':'unl_royal',1);
- T.push(setTimeout(()=>{if(d.isConnected)end()},7000))}
+ T.push(setTimeout(()=>{const k=d.querySelector('.skp');if(k){k.textContent='📸 Capture ta récompense pour la partager · clique pour fermer';k.style.color='#ffe9a8';k.style.fontSize='12px'}},6000))}
 
 function homeChips(){const box=document.getElementById('hChips'),dot=document.getElementById('rrDot');let L=[];['__nxG','__nxL','__nxC'].forEach(f=>{try{if(window[f])L=L.concat(window[f]())}catch(e){}});L.sort((a,b)=>a[0]-b[0]);const rd=L.filter(x=>x[0]<=0).length;if(dot){dot.hidden=!rd;dot.textContent=rd}
  if(!box||box.offsetParent===null)return;const c=[];if(L.length){const [l,ic,n,v]=L[0];c.push('<a class="hchip'+(l<=0?' gold':'')+'" href="#'+v+'">'+ic+' '+esc(n)+' <b>'+(l<=0?(rd>1?rd+' prêts':'Prêt !'):fmtRing(l))+'</b></a>')}else c.push('<a class="hchip" href="#culture">🌿 Aucun minuteur en cours</a>');
