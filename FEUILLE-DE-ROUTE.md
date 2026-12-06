@@ -34,6 +34,7 @@ Déjà prêt en local (pas encore publié) : fenêtre agrandie et mémorisée, M
 - [ ] 19. Classements hebdomadaires, envoyés en silencieux sur #🏆・classement.
 
 ## Lundi (priorité)
+- [ ] Passer à un installateur avec mise à jour automatique complète du lanceur (dernier retéléchargement), en même temps que la connexion Discord.
 - [ ] Connexion Discord (application Discord + relais Cloudflare) : pseudo, avatar, rôles → exclusivités par rôle, titre affiché à côté du pseudo.
 - [ ] Sons par thème, trailers teintés par thème.
 
